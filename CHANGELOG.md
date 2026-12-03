@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.10.0
+
+- New **Mix** choice next to the sound packs: plays the uwu, hitmarker and MLG clips all together, each with its own floating text.
+
 ## 1.9.0
 
 - More emotes get a sound, like `/spit` already does: "rawr~" on `/roar`, giggles on `/laugh`, `/lol` and `/giggle`, "yatta!" on `/cheer` and `/congrats`, "ara ara~" on `/flirt`, "chu~" on `/kiss`, crying on `/cry` and "baka!" on `/no`, from the side the player stands on. The switch under `/uwu` is now called **Sounds on emotes**; test with `/uwu roar`, `/uwu roar left` and so on.

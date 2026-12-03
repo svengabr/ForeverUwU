@@ -45,15 +45,16 @@ local VOLUME_STEP = 20;
 local SMALL_GAP = 0.2;
 local CHANNEL = "Master";
 
--- Sound packs, in the order of the options dropdown. Only one plays at a
--- time (db.pack). Sound lists built before packs existed carry no pack name
--- and belong to the first one.
+-- Sound packs, in the order of the options dropdown. Only the chosen one
+-- plays (db.pack), or all of them with MIX. Sound lists built before packs
+-- existed carry no pack name and belong to the first one.
 local PACKS = {
 	{ id = "uwu", label = "UwU" },
 	{ id = "hitmarker", label = "Hitmarker" },
 	{ id = "mlg", label = "MLG" },
 };
 local DEFAULT_PACK = PACKS[1].id;
+local MIX = "mix";
 
 -- Clips that ship switched off (players found them odd); they stay on the
 -- Sounds page to turn back on. Paths as in Sounds.lua; small uwus are cut from
@@ -76,11 +77,30 @@ local sessionBest;
 
 local function HasSounds(pack)
 	for _, list in ipairs(ns.soundLists or {}) do
-		if (list.pack or DEFAULT_PACK) == pack and (#(list.crit or {}) > 0 or #(list.hurt or {}) > 0) then
+		if (pack == MIX or (list.pack or DEFAULT_PACK) == pack) and (#(list.crit or {}) > 0 or #(list.hurt or {}) > 0) then
 			return true;
 		end
 	end
 	return false;
+end
+
+-- The pack each clip comes from, so a mixed clip shows its own pack's look
+-- and caption. Filled while the pools are built.
+local clipPacks = {};
+
+-- Whether a sound list belongs to the chosen pack (every list in the mix).
+local function Chosen(list)
+	local pack = list.pack or DEFAULT_PACK;
+	for _, path in ipairs(list.crit or {}) do
+		clipPacks[path] = pack;
+	end
+	for _, path in ipairs(list.small or {}) do
+		clipPacks[path] = pack;
+	end
+	for _, path in ipairs(list.hurt or {}) do
+		clipPacks[path] = pack;
+	end
+	return db.pack == MIX or pack == db.pack;
 end
 
 -- Shuffle bag per pool: every clip plays once before any clip repeats,
@@ -91,7 +111,7 @@ local bags = {};
 local function Pool(kind)
 	local pool = {};
 	for _, list in ipairs(ns.soundLists or {}) do
-		if (list.pack or DEFAULT_PACK) == db.pack then
+		if Chosen(list) then
 			for _, path in ipairs(list[kind] or {}) do
 				if not db.muted[path] then
 					pool[#pool + 1] = path;
@@ -130,7 +150,7 @@ end
 -- scale override the clip's caption and the size of the floating text.
 local function PlayPath(kind, path, pack, count, text, scale)
 	if db.bubbles then
-		ns.ShowBubble(kind, db.bubbleX, db.bubbleY, pack or db.pack, db.bubbleCount and count or nil, path, text, scale);
+		ns.ShowBubble(kind, db.bubbleX, db.bubbleY, pack or clipPacks[path or ""] or db.pack, db.bubbleCount and count or nil, path, text, scale);
 	end
 	if path then
 		PlaySoundFile(path:format(db.volume), CHANNEL);
@@ -212,12 +232,26 @@ local MILESTONE_CLIPS = {
 };
 local BIG = 1.4;
 
+-- The named clips of the chosen pack, or of every pack in the mix.
+local function NamedClips(clips)
+	if db.pack ~= MIX then
+		return clips[db.pack];
+	end
+	local all = {};
+	for _, pack in ipairs(PACKS) do
+		for _, name in ipairs(clips[pack.id] or {}) do
+			all[#all + 1] = name;
+		end
+	end
+	return all;
+end
+
 local function IsMilestone(count)
 	return MILESTONES[count] or count % MILESTONE_STEP == 0;
 end
 
 local function PlayMilestone(count)
-	local path = FirstClip("crit", MILESTONE_CLIPS[db.pack]) or NextSound("crit");
+	local path = FirstClip("crit", NamedClips(MILESTONE_CLIPS)) or NextSound("crit");
 	return PlayPath("crit", path, nil, nil, ns.FormatCount(count) .. " CRITS!", BIG);
 end
 
@@ -271,7 +305,7 @@ local function OnDeath(test)
 	end
 	-- A random one of those that are there, so dying doesn't always sound the same.
 	local found = {};
-	for _, name in ipairs(DEATH_CLIPS[db.pack] or {}) do
+	for _, name in ipairs(NamedClips(DEATH_CLIPS) or {}) do
 		found[#found + 1] = FindClip("hurt", name);
 	end
 	local path = found[1] and found[math.random(#found)] or NextSound("hurt");
@@ -729,6 +763,7 @@ local frame = CreateFrame("Frame");
 -- What Options.lua needs.
 ns.DEFAULTS = DEFAULTS;
 ns.PACKS = PACKS;
+ns.MIX = MIX;
 ns.VOLUME_STEP = VOLUME_STEP;
 ns.HasSounds = HasSounds;
 ns.Play = Play;
@@ -745,11 +780,11 @@ function ns.SetPack(pack)
 	bags = {};
 end
 
--- Every clip of a pool in the chosen pack: { path, set }.
+-- Every clip of a pool in the chosen pack (all packs in the mix): { path, set }.
 function ns.Clips(kind)
 	local clips = {};
 	for _, list in ipairs(ns.soundLists or {}) do
-		if (list.pack or DEFAULT_PACK) == db.pack then
+		if Chosen(list) then
 			for _, path in ipairs(list[kind] or {}) do
 				clips[#clips + 1] = { path = path, set = list.set };
 			end

@@ -157,6 +157,7 @@ local PACK_TIPS = {
 	uwu = "Anime uwus, owos and ara aras.",
 	hitmarker = "The hit marker tick of old shooters, and a sniper shot when you get hit hard.",
 	mlg = "Montage parody classics: air horns, \"Damn son!\", \"Oh baby a triple!\", and \"Emotional damage!\" when you get hit hard.",
+	mix = "All packs at once: every sound picks from the clips of every pack, each with its own floating text.",
 };
 
 StaticPopupDialogs.FOREVERUWU_RESET_CRITS = {
@@ -208,6 +209,7 @@ local function BuildGeneral(panel)
 		end
 	end
 	if #installed > 1 then
+		installed[#installed + 1] = { id = ns.MIX, label = "Mix" };
 		local caption = Text(panel, "GameFontHighlight", "Sound pack");
 		caption:SetPoint("TOPLEFT", 14, y - 4);
 		local buttons = {};
@@ -218,15 +220,17 @@ local function BuildGeneral(panel)
 				button:GetFontString():SetTextColor(1, on and 1 or GOLD[2], on and 1 or GOLD[3]);
 			end
 		end };
+		-- Narrow enough that all of them fit left of the preview (x 484); four
+		-- start further left than the other rows' second column.
+		local left = #installed > 3 and 120 or 230;
 		for i, pack in ipairs(installed) do
-			-- Narrow enough that three fit left of the preview (x 484).
 			local button = Button(panel, pack.label, 80, function()
 				ns.SetPack(pack.id);
 				group.Refresh();
 				panel.preview:Refresh();
 			end);
 			button.pack = pack.id;
-			button:SetPoint("TOPLEFT", 230 + (i - 1) * 84, y - 1);
+			button:SetPoint("TOPLEFT", left + (i - 1) * 84, y - 1);
 			Tooltip(button, pack.label, PACK_TIPS[pack.id]);
 			buttons[i] = button;
 		end

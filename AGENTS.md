@@ -99,7 +99,7 @@ Run `python tools/build_sounds.py` after changing raw clips (needs ffmpeg), and 
 `Captions.lua`. It trims silence, makes mono 44.1 kHz, loudness-normalizes and encodes Ogg Vorbis. Without a `small` folder, small uwus are derived from the crit clips.
 
 **Sound packs:** a set holds one list per pack (`pack = "uwu"` / `"hitmarker"` / `"mlg"`, `PACKS` in `build_sounds.py` and
-`ForeverUwU.lua`); only the pack chosen in the options (`db.pack`) plays. The uwu pack keeps the folders above,
+`ForeverUwU.lua`); only the pack chosen in the options (`db.pack`) plays, or every pack with `db.pack = "mix"` (`MIX`, a button after the packs; `clipPacks` maps each clip to its pack so it keeps its own floating look and caption, and milestone / death clips of all packs are tried). The uwu pack keeps the folders above,
 any other pack sits in `raw/<set>/<pack>/<pool>/` and `sounds/[local/]<pack>/<level>/<pool>/`. A pack without
 clips is left out of the Lua file, and the options show the pack dropdown only when two packs have clips.
 `PACK_STYLES` in `Bubble.lua` gives a pack its own floating look (hitmarker: `textures/hitmarker.tga` instead of
