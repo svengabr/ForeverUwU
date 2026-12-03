@@ -63,9 +63,18 @@ END_DB = -24
 PRE_ROLL = 0.02
 POST_ROLL = 0.03
 # Clips with noise as loud as the voice in front of it, which no level threshold
-# can tell apart: raw clip name -> second where the voice starts.
+# can tell apart, and long clips whose best 2.5 s come later: raw clip name ->
+# second to search for the voice from.
 VOICE_START = {
     "uwu-discord-gorl-36357": 2.08,  # fan-like hiss before the uwu
+    "nya-cat-girl": 2.5,
+    "kaguya-o-kawaii-koto": 1.6,
+    "paimon-kawaii-koto": 1.57,
+    "suisei-kawaii": 2.5,
+    "nya-nya-nya-nya": 5.0,
+    "nya-arigato": 5.0,
+    "cute-roar": 2.16,
+    "chu-kawaii": 10.0,
 }
 NORMALIZE = "loudnorm=I=-16:TP=-1.5:LRA=11"
 # A crit uwu must not ring on through the next fight: at most 2.5 s, faded out.

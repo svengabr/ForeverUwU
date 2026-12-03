@@ -14,6 +14,13 @@ The Hatsune Miku clips (Crypton Future Media; voice clips and the SEGA jingle fr
 are short spoken bits as shared on myinstants.com, no song excerpts. The same applies: all rights stay with their
 owners, and the clips are removed on request.
 
+More uwu pack clips from myinstants.com, named as they are there: lines of hololive VTubers (Ouro Kronii, Ceres
+Fauna, Hoshimachi Suisei, Amane Kanata, Usada Pekora, Shirakami Fubuki), Blue Archive (Arona), Honkai: Star Rail
+(The Herta), Genshin Impact (Paimon), Kaguya-sama, Steins;Gate (Mayushii), Doki Doki Literature Club (Natsuki),
+Neon Genesis Evangelion (Asuka), Toradora! (Taiga) and Azur Lane (Hammann), plus short rhythmic bits of at most
+2.5 s from Moe Shop's "Look So Good", Leat'eq's "Tokyo", Kasane Teto and nya / kawaii meme songs. The same applies:
+all rights stay with their owners, and the clips are removed on request.
+
 The Hitmarker sound pack uses the hit marker tick and the Intervention sniper shot from Call of Duty: Modern Warfare 2
 (Activision / Infinity Ward), as shared on myinstants.com. The same applies: all rights stay with their owners, and
 the clips are removed on request.

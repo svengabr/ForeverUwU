@@ -116,7 +116,11 @@ clips from Bill Sussman's MLG voice pack for the PlanetSide 2 Recursion tracker 
 shooter announcer calls (headshot, triple kill, godlike …) from myinstants.
 Only clean, short clips: the voice pack's song snippets (10-37 s) and clips with slurs, profanity or sexual lines
 stay out. Hatsune Miku (decided 2026-11-16) joins the uwu pack the same way: short spoken clips from myinstants
-(`miku-*`), no song excerpts. 23 Freesound clips (CC0 / CC BY) were tried and dropped as not good enough (`raw/unused/freesound/`).
+(`miku-*`), no song excerpts. 38 more myinstants clips joined the uwu pack (decided 2026-12-03, after a
+CurseForge comment asked for more voices since uwu 2 and 3 ship switched off): VTuber / anime lines (moe moe kyun,
+sugoi, kawaii, baka …) and, as a deliberate exception to "no song excerpts", short rhythmic bits with music
+(nya ichi ni san, Moe Shop, Leat'eq "Tokyo" …) in the crit pool; like every clip they are cut to 2.5 s. Long clips
+start at their chosen piece through `VOICE_START` in `build_sounds.py`. 23 Freesound clips (CC0 / CC BY) were tried and dropped as not good enough (`raw/unused/freesound/`).
 No sexually explicit sounds in the public set (CurseForge content rules).
 
 ## Rules

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.11.0
+
+- 38 new clips in the uwu pack, so the uwus switched off by default are more than made up for: "moe moe kyun~" (Kronii, Fauna and more), "sugoi~" (Suisei, Kanata), "o kawaii koto~" (Kaguya, Paimon), Pekora's "peko desu wa~", Mayushii's "tuturu~", Arona's "ehehe~", Herta's "tehe~", more nya~ and uwu~, and short rhythmic bits with music like "nya ichi ni san" and Moe Shop's "Look So Good". New on getting hurt: "BAKA!!" (Natsuki, Taiga), Asuka's "anta baka!?", Hammann's "hmpf!" and Fubuki's "sonna! dame desu!".
+
 ## 1.10.0
 
 - New **Mix** choice next to the sound packs: plays the uwu, hitmarker and MLG clips all together, each with its own floating text.
