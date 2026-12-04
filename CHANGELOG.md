@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.13.0
+
+- New sounds start switched off, as asked for in the comments: clips that a later update adds stay off until you switch them on under `/uwu sounds`, so the clips you sorted out stay as they are. New clips are marked "new" there, and a chat line tells you when there are some. Untick **New sounds start off** on that page to have them play right away. Nothing changes with this update itself: the clips you have now keep their settings.
+
 ## 1.12.0
 
 - 49 more Hololive clips in the uwu pack, as asked for in the comments: Pekora's "konpeko!", "peko~" and "nyahello~", Ayame's "yo dayo!", Korone's "yubi yubi!", Okayu's "mogu mogu~", Marine's "ahoy!", Gura's "oh nyo~" and "shaaaark!", Haato's "HAACHAMA-CHAMA!", Fauna's "love you~", "hi honey" from Fubuki and Fauna, and more from Mumei, Kiara, Aqua, Lamy, Polka, Matsuri, Koyori, Kronii, Biboo, Raora and Zeta. New on getting hurt: Pekora's "oh no!" and "yabai!", Polka's "panik panik!", Suisei's "are you kidding me!?", Kronii's "I'm dying!", Rushia's "it hurts!" and more.
