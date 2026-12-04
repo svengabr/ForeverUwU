@@ -447,9 +447,13 @@ local function BuildSounds(panel)
 	end);
 	allOn:SetPoint("RIGHT", allOff, "LEFT", -4, 0);
 
+	local muteNew = Check(panel, "muteNewClips", "New sounds start off",
+		"Clips that an addon update adds start switched off, so you don't have to go through the list again. They are marked new here until you log out.",
+		-50);
+
 	local hint = Text(panel, "GameFontDisableSmall",
 		"Untick a clip to keep it from playing. Click the arrow to hear it.");
-	hint:SetPoint("TOPLEFT", 8, -56);
+	hint:SetPoint("TOPRIGHT", -8, -56);
 
 	local scroll = CreateFrame("ScrollFrame", nil, panel, "UIPanelScrollFrameTemplate");
 	scroll:SetPoint("TOPLEFT", 0, -74);
@@ -499,6 +503,7 @@ local function BuildSounds(panel)
 			button:SetEnabled(not on);
 			button:GetFontString():SetTextColor(1, on and 1 or GOLD[2], on and 1 or GOLD[3]);
 		end
+		muteNew:Refresh();
 		clips = NameClips(ns.Clips(kind));
 		local on = 0;
 		for i, clip in ipairs(clips) do
@@ -512,6 +517,9 @@ local function BuildSounds(panel)
 			local label = clip.label;
 			if clip.set ~= "public" then
 				label = label .. " |cff808080(" .. clip.set .. ")|r";
+			end
+			if ns.IsNewClip(clip.path) then
+				label = label .. " |cff40ff40new|r";
 			end
 			row.label:SetText(label);
 			row.label:SetAlpha(muted and 0.45 or 1);

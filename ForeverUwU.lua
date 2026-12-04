@@ -34,6 +34,9 @@ local DEFAULTS = {
 	death = true,
 	-- Hawk tuah on /spit, rawr on /roar … when someone nearby uses an emote.
 	emotes = true,
+	-- Clips added by an update start switched off, so a player who sorted the
+	-- Sounds page doesn't have to go through it again.
+	muteNewClips = true,
 };
 
 -- PlaySoundFile has no volume argument, so tools/build_sounds.py renders every
@@ -760,6 +763,39 @@ end
 
 local frame = CreateFrame("Frame");
 
+-- Clips this login sees for the first time (db.knownClips doesn't hold them),
+-- for the "new" tag on the Sounds page. The first login with this feature
+-- only learns the clips: nothing counts as new on a fresh install or for the
+-- clips a player already had. Local clips are the maintainer's own and never
+-- count as new.
+local newClips, newCount = {}, 0;
+
+local function MarkNewClips()
+	local first = db.knownClips == nil;
+	db.knownClips = db.knownClips or {};
+	for _, list in ipairs(ns.soundLists or {}) do
+		if list.set ~= "local" then
+			for _, kind in ipairs({ "crit", "small", "hurt" }) do
+				for _, path in ipairs(list[kind] or {}) do
+					if not db.knownClips[path] then
+						db.knownClips[path] = true;
+						if not first then
+							newClips[path] = true;
+							-- Small uwus are cut from the crit clips.
+							if kind ~= "small" then
+								newCount = newCount + 1;
+							end
+							if db.muteNewClips then
+								db.muted[path] = true;
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+end
+
 -- What Options.lua needs.
 ns.DEFAULTS = DEFAULTS;
 ns.PACKS = PACKS;
@@ -769,6 +805,10 @@ ns.HasSounds = HasSounds;
 ns.Play = Play;
 ns.PlayPath = PlayPath;
 ns.PlayEmote = PlayEmote;
+
+function ns.IsNewClip(path)
+	return newClips[path];
+end
 
 function ns.UpdateEvents()
 	UpdateEvents(frame);
@@ -901,6 +941,7 @@ frame:SetScript("OnEvent", function(self, event, arg1, ...)
 					db.muted[path] = true;
 				end
 			end
+			MarkNewClips();
 			db.critCounts = db.critCounts or {};
 			db.bestCrits = db.bestCrits or {};
 			-- Only the rendered levels exist as files.
@@ -916,5 +957,9 @@ frame:SetScript("OnEvent", function(self, event, arg1, ...)
 	elseif event == "PLAYER_LOGIN" then
 		UpdateEvents(self);
 		ns.UpdateCounter();
+		if newCount > 0 and db.muteNewClips then
+			print(("|cffff80c0Forever UwU|r: %d new sound%s, switched off. Try them under /uwu sounds."):format(
+				newCount, newCount == 1 and "" or "s"));
+		end
 	end
 end);

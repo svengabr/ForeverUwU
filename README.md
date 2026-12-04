@@ -14,7 +14,7 @@ Not in the mood for uwus? Pick the **Hitmarker** sound pack. Your crits then tic
 
 ## Options
 
-Type `/uwu`, or open **Esc > Options > AddOns > Forever UwU**. You can set the volume, pick the sound pack, switch each kind of uwu and the floating text off, and move the text. `/uwu sounds` lets you listen to every clip and switch off the ones you don't like.
+Type `/uwu`, or open **Esc > Options > AddOns > Forever UwU**. You can set the volume, pick the sound pack, switch each kind of uwu and the floating text off, and move the text. `/uwu sounds` lets you listen to every clip and switch off the ones you don't like. Clips that a later update adds start switched off and are marked "new" there, so you don't have to go through the list again (you can turn that off on the same page).
 
 The addon also counts your crits: the options show this session's crits and your character's total, and you can switch on the count under the floating text ("#128") or a small crit counter on screen that you drag wherever you like. Your 100th, 1,000th, 10,000th … crit gets a cheer of its own, and dying gets a sound too. Both can be switched off.
 

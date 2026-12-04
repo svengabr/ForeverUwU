@@ -43,7 +43,10 @@ the player targets themselves the `target` copy of each hit is skipped (`TargetI
 - **Options:** a window of its own in `Options.lua` (`ns.ToggleOptions`, `/uwu`), tabs **General** and
   **Sounds** (`/uwu sounds`: every clip of the chosen pack and pool with a checkbox to switch it off and a button
   to hear it; `db.muted`, keyed by sound path, muted clips stay out of the shuffle bag; `DEFAULT_MUTED` in `ForeverUwU.lua` ships clips switched off, applied once per
-  clip via `db.mutedDefaults` so a player can turn them back on). Esc > Options > AddOns >
+  clip via `db.mutedDefaults` so a player can turn them back on; clips an update adds start muted with
+  `muteNewClips`, default on, a checkbox in the Sounds tab: `MarkNewClips` keeps every public clip path seen in
+  `db.knownClips`, the first login with it only learns them, later unseen paths get muted, tagged "new" for the
+  session and announced once in chat). Esc > Options > AddOns >
   Forever UwU only holds a button that opens the window. SavedVariable `ForeverUwUDB`;
   `/uwu crit|small|hurt|milestone|death` and `/uwu <emote>` play a test sound. `offInParty` / `offInRaid` (default off) silence crit and hurt sounds
   in a group (`IsInGroup` / `IsInRaid`); test sounds still play. The General tab shows a mascot (`textures/girl.tga`, 256×512, from
