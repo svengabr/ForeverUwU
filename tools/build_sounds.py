@@ -75,6 +75,8 @@ VOICE_START = {
     "nya-arigato": 5.0,
     "cute-roar": 2.16,
     "chu-kawaii": 10.0,
+    "koyori-coyote": 3.93,
+    "fauna-hug": 2.5,
 }
 NORMALIZE = "loudnorm=I=-16:TP=-1.5:LRA=11"
 # A crit uwu must not ring on through the next fight: at most 2.5 s, faded out.

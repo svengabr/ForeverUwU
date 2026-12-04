@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.12.0
+
+- 49 more Hololive clips in the uwu pack, as asked for in the comments: Pekora's "konpeko!", "peko~" and "nyahello~", Ayame's "yo dayo!", Korone's "yubi yubi!", Okayu's "mogu mogu~", Marine's "ahoy!", Gura's "oh nyo~" and "shaaaark!", Haato's "HAACHAMA-CHAMA!", Fauna's "love you~", "hi honey" from Fubuki and Fauna, and more from Mumei, Kiara, Aqua, Lamy, Polka, Matsuri, Koyori, Kronii, Biboo, Raora and Zeta. New on getting hurt: Pekora's "oh no!" and "yabai!", Polka's "panik panik!", Suisei's "are you kidding me!?", Kronii's "I'm dying!", Rushia's "it hurts!" and more.
+
 ## 1.11.0
 
 - 38 new clips in the uwu pack, so the uwus switched off by default are more than made up for: "moe moe kyun~" (Kronii, Fauna and more), "sugoi~" (Suisei, Kanata), "o kawaii koto~" (Kaguya, Paimon), Pekora's "peko desu wa~", Mayushii's "tuturu~", Arona's "ehehe~", Herta's "tehe~", more nya~ and uwu~, and short rhythmic bits with music like "nya ichi ni san" and Moe Shop's "Look So Good". New on getting hurt: "BAKA!!" (Natsuki, Taiga), Asuka's "anta baka!?", Hammann's "hmpf!" and Fubuki's "sonna! dame desu!".
