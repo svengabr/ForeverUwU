@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.15.0
+
+- Sounds for tanks: when you dodge or parry an attack, a teasing clip plays: "tehe~", "nice try~", "yare yare nanora~", "PARRY IT!" in the uwu pack, "Sike!", "You're too slow!", "Parry this, you filthy casual" and the ULTRAKILL parry in the MLG pack. The new **Tanking** section in the General tab switches dodge and parry on or off and sets how often they may play (by default every dodge and parry gets one). Pick the clips under `/uwu sounds` > **Tanking**. Test with `/uwu dodge` and `/uwu parry`.
+
 ## 1.14.0
 
 - New **Emotes** tab under `/uwu` (or `/uwu emotes`), as asked for in the comments: switch off single emotes like `/cheer` or `/spit` instead of all of them, and pick which clips each emote plays. Every clip has a button to hear it. The switch for all emote sounds moved there from the General tab. Emote clips that a later update adds start switched off like the other new sounds.
