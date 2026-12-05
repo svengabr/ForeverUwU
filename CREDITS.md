@@ -33,6 +33,13 @@ Recursion stat tracker, itself cut from montage parody memes, and MLG meme clips
 the sad violin …), plus announcer calls from Unreal Tournament, Halo, Quake, Dota 2 and Mobile Legends, the
 "Game over, man!" line from Aliens and the Plants vs. Zombies "no", also from myinstants.com. All rights stay with their owners, and the clips are removed on request.
 
+The dodge and parry sounds reuse clips listed above plus these from myinstants.com, named as they are there:
+"Yozora - Nice Try", "dame yo anime", "Yare yare nanora~" (Himemori Luna, hololive), "ara ara ufufu" and
+"Maelle - PARRY IT!" (Clair Obscur: Expedition 33) in the uwu pack; "Parry ultrakill" and "Nice try! (Ultrakill)"
+(ULTRAKILL), "Parry this you filthy casual" (Dark Souls meme), "Sonic - You're Too Slow" (SEGA), "TF2 Engineer nope"
+(Team Fortress 2, Valve), "Piccolo - DODGE!" (Dragon Ball Z Abridged, TeamFourStar) and "Game of Thrones - Not Today"
+(HBO) in the MLG pack. All rights stay with their owners, and the clips are removed on request.
+
 The "hawk tuah" played on `/spit` is cut from the Hailey Welch street interview meme as shared on myinstants.com,
 only the two words, nothing after them. The crying on `/cry` ("Anime girl crying", "Momonga crying") and the
 "yatta!" on `/cheer` ("yatta! kanade", "Rushia - YATTA!") are from myinstants.com too, named as they are there; the other emote sounds reuse

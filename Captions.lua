@@ -220,6 +220,12 @@ ns.CAPTIONS = {
 		["taiga-baka"] = "baka!",
 		["thats-hurt-senpai"] = "that hurt, senpai!",
 		["uh"] = "uh!",
+		-- Dodge and parry clips.
+		["yozora-nice-try"] = "nice try~",
+		["dame-yo"] = "dame yo~",
+		["luna-yare-yare-nanora"] = "yare yare nanora~",
+		["ara-ara-ufufu"] = "ara ara ufufu~",
+		["maelle-parry-it"] = "PARRY IT!",
 	},
 	mlg = {
 		-- crit / small
@@ -275,5 +281,13 @@ ns.CAPTIONS = {
 		["why-bro"] = "WHY BRO",
 		["you-have-been-slain"] = "SLAIN",
 		["you-werent-even-shooting-me"] = "NOT EVEN SHOOTING ME",
+		-- Dodge and parry clips.
+		["parry-ultrakill"] = "PARRY",
+		["parry-this-you-filthy-casual"] = "PARRY THIS, CASUAL",
+		["too-slow"] = "TOO SLOW",
+		["nice-try-ultrakill"] = "NICE TRY",
+		["nope"] = "NOPE",
+		["piccolo-dodge"] = "DODGE!",
+		["not-today"] = "NOT TODAY",
 	},
 };

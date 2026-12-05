@@ -20,6 +20,7 @@ local TEXTS = {
 	crit = { "uwu~", "UwU", "owo~", "nya~", "uwu!", "^w^" },
 	small = { "uwu", "owo", "uwu~", "nya" },
 	hurt = { "ara ara~", "kyaa!", "itai!", "b-baka!", "UwU!!", "hmph!" },
+	dodge = { "dodged~", "missed me!", "too slow~", "nope!", "hehe~", "parry!" },
 };
 
 -- Text color, overall scale and alpha per kind.
@@ -27,6 +28,7 @@ local STYLES = {
 	crit = { text = { 1, 0.49, 0.76 }, scale = 1, alpha = 1, heart = true },
 	small = { text = { 1, 0.62, 0.84 }, scale = 0.55, alpha = 0.75 },
 	hurt = { text = { 1, 0.35, 0.29 }, scale = 1, alpha = 1 },
+	dodge = { text = { 0.45, 0.85, 1 }, scale = 0.9, alpha = 1 },
 };
 
 -- Sound packs other than the uwu one bring their own look. A style with an
@@ -38,6 +40,7 @@ local PACK_STYLES = {
 		crit = { text = { 1, 1, 1 }, scale = 1, alpha = 1, icon = "hitmarker", lifetime = 0.45, rise = 0 },
 		small = { text = { 1, 1, 1 }, scale = 0.6, alpha = 0.8, icon = "hitmarker", lifetime = 0.35, rise = 0 },
 		hurt = { text = { 1, 0.2, 0.15 }, scale = 1.2, alpha = 1, icon = "hitmarker", lifetime = 0.6, rise = 0 },
+		dodge = { text = { 0.45, 0.85, 1 }, scale = 0.6, alpha = 0.8, icon = "hitmarker", lifetime = 0.35, rise = 0 },
 	},
 	-- Montage parody captions: loud green on a crit, red when the player is hit.
 	mlg = {
@@ -51,6 +54,7 @@ local PACK_STYLES = {
 			text = { 1, 0.25, 0.2 }, scale = 1.1, alpha = 1,
 			texts = { "REKT", "OOF", "WASTED", "BRUH", "2SAD4ME", "GG", "GAME OVER", "SLAIN" },
 		},
+		dodge = { text = { 0.3, 0.8, 1 }, scale = 0.9, alpha = 1, texts = { "SIKE", "MISSED", "NOPE", "TOO SLOW", "DODGED", "PARRY" } },
 	},
 };
 local ICON_FADE = 0.2;

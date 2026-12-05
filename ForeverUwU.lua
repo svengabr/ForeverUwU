@@ -32,6 +32,11 @@ local DEFAULTS = {
 	-- Cheers at crit count milestones and a sound when the player dies.
 	milestones = true,
 	death = true,
+	-- A teasing clip when the player dodges or parries an attack.
+	dodge = true,
+	parry = true,
+	-- 0: every dodge / parry plays.
+	dodgeCooldown = 0,
 	-- Hawk tuah on /spit, rawr on /roar … when someone nearby uses an emote.
 	emotes = true,
 	-- Clips added by an update start switched off, so a player who sorted the
@@ -96,7 +101,7 @@ local RENAMED = {
 };
 
 local db;
-local lastCrit, lastSmall, lastHurt = 0, 0, 0;
+local lastCrit, lastSmall, lastHurt, lastDodge = 0, 0, 0, 0;
 local sessionCrits = 0;
 -- The biggest crit seen this session; only known when the game shows the
 -- amount (in combat it can be a secret value).
@@ -125,6 +130,9 @@ local function Chosen(list)
 		clipPacks[path] = pack;
 	end
 	for _, path in ipairs(list.hurt or {}) do
+		clipPacks[path] = pack;
+	end
+	for _, path in ipairs(list.dodge or {}) do
 		clipPacks[path] = pack;
 	end
 	return db.pack == MIX or pack == db.pack;
@@ -321,6 +329,33 @@ local function OnHurt()
 		lastCrit = now;
 		Play("hurt");
 	end
+end
+
+-- The player dodged or parried: a clip of the dodge pool (it serves both),
+-- else a small uwu (the hitmarker pack has no dodge clips). At most every
+-- db.dodgeCooldown s; even at 0, DODGE_GAP keeps two in the same moment from
+-- stacking.
+local DODGE_GAP = SMALL_GAP;
+
+-- switch: "dodge" or "parry", the option that gates it. test: from
+-- /uwu dodge|parry, ignores the switch and the gap.
+local function OnDodge(switch, test)
+	local now = GetTime();
+	if not test then
+		if not db[switch] or Silenced() or now - lastDodge < math.max(db.dodgeCooldown, DODGE_GAP) then
+			return;
+		end
+	end
+	local kind, path = "dodge", NextSound("dodge");
+	if not path then
+		kind, path = "small", NextSound("small");
+	end
+	if not path then
+		return false;
+	end
+	lastDodge = now;
+	lastSmall = now;
+	return PlayPath(kind, path);
 end
 
 -- The player died: a fitting clip of the hurt pool, after the hurt sound of
@@ -763,6 +798,10 @@ local function OnUnitCombat(unit, event, flags, amount, school)
 			end
 		elseif event == "HEAL" and critical and db.critHeal then
 			OnCritIfMine();
+		elseif event == "DODGE" then
+			OnDodge("dodge");
+		elseif event == "PARRY" then
+			OnDodge("parry");
 		end
 		return;
 	end
@@ -870,13 +909,16 @@ end
 local function MarkNewClips()
 	local first = db.knownClips == nil;
 	db.knownClips = db.knownClips or {};
+	-- The dodge pool came later: its first clips are learned, not new.
+	local firstDodge = first or not db.dodgeClipsKnown;
+	db.dodgeClipsKnown = true;
 	for _, list in ipairs(ns.soundLists or {}) do
 		if list.set ~= "local" then
-			for _, kind in ipairs({ "crit", "small", "hurt" }) do
+			for _, kind in ipairs({ "crit", "small", "hurt", "dodge" }) do
 				for _, path in ipairs(list[kind] or {}) do
 					if not db.knownClips[path] then
 						db.knownClips[path] = true;
-						if not first then
+						if not (first or kind == "dodge" and firstDodge) then
 							newClips[path] = true;
 							-- Small uwus are cut from the crit clips.
 							if kind ~= "small" then
@@ -992,6 +1034,10 @@ SlashCmdList.FOREVERUWU = function(msg)
 		end
 	elseif msg == "death" then
 		OnDeath(true);
+	elseif msg == "dodge" or msg == "parry" then
+		if not OnDodge(msg, true) then
+			print("|cffff80c0Forever UwU|r: no dodge sounds installed, or all of them are off under /uwu sounds.");
+		end
 	elseif msg == "milestone" then
 		PlayMilestone(1000);
 	elseif msg == "emotes" then

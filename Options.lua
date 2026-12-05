@@ -7,7 +7,7 @@
 local _, ns = ...;
 
 -- Wide enough for the mascot to the right of the General tab's controls.
-local WIDTH, HEIGHT = 680, 724;
+local WIDTH, HEIGHT = 680, 814;
 local ROW = 24;
 local GOLD = { 1, 0.82, 0 };
 
@@ -310,6 +310,19 @@ local function BuildGeneral(panel)
 		"An angry uwu plays at most this often.", 0, 10, 0.5, "%.1f s", y));
 	y = y - 8;
 
+	y = Heading(panel, "Tanking", y);
+	local dodge, afterDodge = Check(panel, "dodge", "Sound when I dodge",
+		"Plays a teasing clip (\"tehe~\", \"nice try~\", \"too slow\" in MLG) when you dodge an attack. Pick the clips under Sounds > Tanking. Try /uwu dodge.", y);
+	local parry = Check(panel, "parry", "Sound when I parry",
+		"Plays a clip of the same pool (\"PARRY IT!\", \"PARRY\" in MLG) when you parry an attack. Try /uwu parry.", y);
+	parry:ClearAllPoints();
+	parry:SetPoint("TOPLEFT", 230, y);
+	Add(dodge);
+	y = Add(parry, afterDodge);
+	y = Add(Slider(panel, "dodgeCooldown", "Seconds between tank sounds",
+		"A dodge or parry sound plays at most this often. At 0 every dodge and parry gets one.", 0, 10, 0.5, "%.1f s", y));
+	y = y - 8;
+
 	y = Heading(panel, "Floating text", y);
 	local bubbles, afterBubbles = Check(panel, "bubbles", "Floating uwu text",
 		"Shows a floating uwu over your character with every sound. Only you see it.", y);
@@ -338,6 +351,7 @@ local POOLS = {
 	{ kind = "crit", label = "UwU", tip = "The full uwu on a crit." },
 	{ kind = "small", label = "Small", tip = "The short quiet uwu when crits come faster than the cooldown." },
 	{ kind = "hurt", label = "Ouch", tip = "The angry uwu or ara ara when you get hit hard." },
+	{ kind = "dodge", label = "Tanking", tip = "The teasing clip when you dodge or parry an attack (Tanking in the General tab)." },
 };
 
 -- "sounds\%d\crit\cute-uwu-73482.ogg" -> "cute uwu";
