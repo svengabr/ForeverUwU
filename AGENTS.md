@@ -28,6 +28,13 @@ the player targets themselves the `target` copy of each hit is skipped (`TargetI
 
 - **Pools:** `crit` (full uwu), `small` (short quiet uwu), `hurt` (angry uwu / ara ara). Each pool is a shuffle
   bag: every clip plays once before one repeats.
+- **Clip groups** (`Groups.lua`, decided 2026-12-05: the uwu pack had too many clips that aren't uwu): the uwu
+  pack's public crit / small clips belong to a group by file name rule (`ns.ClipGroup`, first match: `uwu` (says uwu,
+  owo, hewwo; the only one on by default), `music` (explicit list), `miku` (`miku-*`), `hololive` (talent
+  prefix), `nya` (nya, rawr, roar), else `anime`). `db.groupOff[id]` gates the pools on top of `db.muted`; each group
+  gets its default once, players from before the groups are told once in chat. The Sounds tab shows a heading with
+  a checkbox per group. The hurt pool, other packs and local clips have no groups. Clips named uwu / owo that don't say it were renamed
+  after their content (decided 2026-12-05); `RENAMED` in `ForeverUwU.lua` carries `db.muted` / `db.knownClips` over.
 - **Throttle:** a full crit uwu plays at most every `critCooldown` s (default 1.5); crits in between play a small
   uwu, at most every 0.2 s (`SMALL_GAP`). Hurt sounds have their own `hurtCooldown` (default 3 s) and also reset
   the crit cooldown so the two don't talk over each other.

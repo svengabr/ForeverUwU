@@ -429,9 +429,18 @@ local function BuildSounds(panel)
 	local count = Text(panel, "GameFontNormal");
 	count:SetPoint("TOPLEFT", 8, -34);
 
+	-- All on / All off also cover the groups in view, or "All on" would leave
+	-- the clips of a switched-off group quiet.
 	local function SetAll(muted)
+		local groups = {};
 		for _, clip in ipairs(clips) do
 			ns.SetMuted(kind, clip.path, muted);
+			if clip.group then
+				groups[clip.group] = true;
+			end
+		end
+		for group in pairs(groups) do
+			ns.SetGroupOff(group, muted);
 		end
 		panel:Refresh();
 	end
@@ -472,10 +481,27 @@ local function BuildSounds(panel)
 		row.check = CreateFrame("CheckButton", nil, row, "UICheckButtonTemplate");
 		row.check:SetSize(24, 24);
 		row.check:SetPoint("LEFT", 4, 0);
+		-- A row is a clip (row.path) or a group heading (row.group).
 		row.check:SetScript("OnClick", function(self)
-			ns.SetMuted(kind, row.path, not self:GetChecked());
+			if row.group then
+				ns.SetGroupOff(row.group.id, not self:GetChecked());
+			else
+				ns.SetMuted(kind, row.path, not self:GetChecked());
+			end
 			panel:Refresh();
 		end);
+		row.check:SetScript("OnEnter", function(self)
+			if row.group then
+				GameTooltip:SetOwner(self, "ANCHOR_RIGHT");
+				GameTooltip:SetText(row.group.label, 1, 1, 1);
+				GameTooltip:AddLine(row.group.tip, nil, nil, nil, true);
+				GameTooltip:AddLine("Untick it to keep the whole group quiet; the clips below keep their own ticks.", 0.6, 0.6, 0.6, true);
+				GameTooltip:Show();
+			end
+		end);
+		row.check:SetScript("OnLeave", GameTooltip_Hide);
+		row.count = Text(row, "GameFontHighlightSmall");
+		row.count:SetPoint("RIGHT", row, "RIGHT", -8, 0);
 		row.play = CreateFrame("Button", nil, row);
 		row.play:SetSize(20, 20);
 		row.play:SetPoint("LEFT", row.check, "RIGHT", 4, 0);
@@ -501,31 +527,81 @@ local function BuildSounds(panel)
 			button:GetFontString():SetTextColor(1, on and 1 or GOLD[2], on and 1 or GOLD[3]);
 		end
 		muteNew:Refresh();
-		clips = NameClips(ns.Clips(kind));
-		local on = 0;
-		for i, clip in ipairs(clips) do
-			local row = rows[i] or Row(i);
-			row.path = clip.path;
-			local muted = ns.db.muted[clip.path];
-			if not muted then
-				on = on + 1;
+		clips = ns.Clips(kind);
+		-- Clips with a group (Groups.lua) go under a heading per group, in the
+		-- groups' order; the others come first, as a plain list.
+		local plain, byGroup = {}, {};
+		for _, clip in ipairs(clips) do
+			if clip.group then
+				byGroup[clip.group] = byGroup[clip.group] or {};
+				tinsert(byGroup[clip.group], clip);
+			else
+				plain[#plain + 1] = clip;
 			end
-			row.check:SetChecked(not muted);
-			local label = clip.label;
-			if clip.set ~= "public" then
-				label = label .. " |cff808080(" .. clip.set .. ")|r";
-			end
-			if ns.IsNewClip(clip.path) then
-				label = label .. " |cff40ff40new|r";
-			end
-			row.label:SetText(label);
-			row.label:SetAlpha(muted and 0.45 or 1);
-			row:Show();
 		end
-		for i = #clips + 1, #rows do
+		local entries = {};
+		for _, clip in ipairs(NameClips(plain)) do
+			entries[#entries + 1] = { clip = clip };
+		end
+		for _, group in ipairs(ns.CLIP_GROUPS or {}) do
+			local list = byGroup[group.id];
+			if list then
+				local heading = { group = group, total = #list, on = 0 };
+				entries[#entries + 1] = heading;
+				for _, clip in ipairs(NameClips(list)) do
+					entries[#entries + 1] = { clip = clip, heading = heading };
+					if not ns.db.muted[clip.path] then
+						heading.on = heading.on + 1;
+					end
+				end
+			end
+		end
+
+		local on = 0;
+		for i, entry in ipairs(entries) do
+			local row = rows[i] or Row(i);
+			row:Show();
+			if entry.group then
+				local off = ns.db.groupOff[entry.group.id];
+				row.group, row.path = entry.group, nil;
+				row.check:SetPoint("LEFT", 4, 0);
+				row.check:SetChecked(not off);
+				row.play:Hide();
+				row.label:SetPoint("LEFT", row.check, "RIGHT", 4, 0);
+				row.label:SetFontObject("GameFontNormal");
+				row.label:SetText(entry.group.label);
+				row.label:SetAlpha(off and 0.45 or 1);
+				row.count:SetText(off and "off" or ("%d of %d on"):format(entry.on, entry.total));
+				row.count:Show();
+			else
+				local clip = entry.clip;
+				local groupOff = entry.heading and ns.db.groupOff[entry.heading.group.id];
+				local muted = ns.db.muted[clip.path];
+				if not muted and not groupOff then
+					on = on + 1;
+				end
+				row.group, row.path = nil, clip.path;
+				row.check:SetPoint("LEFT", entry.heading and 28 or 4, 0);
+				row.check:SetChecked(not muted);
+				row.play:Show();
+				row.label:SetPoint("LEFT", row.play, "RIGHT", 6, 0);
+				row.label:SetFontObject("GameFontHighlight");
+				local label = clip.label;
+				if clip.set ~= "public" then
+					label = label .. " |cff808080(" .. clip.set .. ")|r";
+				end
+				if ns.IsNewClip(clip.path) then
+					label = label .. " |cff40ff40new|r";
+				end
+				row.label:SetText(label);
+				row.label:SetAlpha((muted or groupOff) and 0.45 or 1);
+				row.count:Hide();
+			end
+		end
+		for i = #entries + 1, #rows do
 			rows[i]:Hide();
 		end
-		content:SetHeight(math.max(1, #clips * ROW));
+		content:SetHeight(math.max(1, #entries * ROW));
 		count:SetText(("%d of %d clips on"):format(on, #clips));
 		allOn:SetEnabled(on < #clips);
 		allOff:SetEnabled(on > 0);

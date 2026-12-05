@@ -66,7 +66,6 @@ POST_ROLL = 0.03
 # can tell apart, and long clips whose best 2.5 s come later: raw clip name ->
 # second to search for the voice from.
 VOICE_START = {
-    "uwu-discord-gorl-36357": 2.08,  # fan-like hiss before the uwu
     "nya-cat-girl": 2.5,
     "kaguya-o-kawaii-koto": 1.6,
     "paimon-kawaii-koto": 1.57,

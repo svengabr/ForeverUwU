@@ -66,10 +66,34 @@ local function ClipPath(pool, name)
 	return "Interface\\AddOns\\ForeverUwU\\sounds\\%d\\" .. pool .. "\\" .. name .. ".ogg";
 end
 local DEFAULT_MUTED = {};
-for _, name in ipairs({ "uwu-2", "uwu-3" }) do
+-- None right now: uwu 2 and uwu 3, the clips this was made for, are gone.
+for _, name in ipairs({}) do
 	tinsert(DEFAULT_MUTED, ClipPath("crit", name));
 	tinsert(DEFAULT_MUTED, ClipPath("small", name));
 end
+
+-- Uwu pack clips renamed after they turned out not to say uwu: old
+-- file name -> new one. A player's tick and "already seen" carry over, so they
+-- don't come back as new sounds.
+local RENAMED = {
+	["uwu-06uIinDR_TE_01"] = "onii-chan-06uIinDR_TE_01",
+	["uwu-Bk6OnzNdUKI_06"] = "ano-Bk6OnzNdUKI_06",
+	["uwu-GtxNLa7uiV0_06"] = "so-cute-GtxNLa7uiV0_06",
+	["uwu-XwxWz1T2lRw_00"] = "ding-XwxWz1T2lRw_00",
+	["uwu-hsaroaBqvkU_07"] = "melody-hsaroaBqvkU_07",
+	["uwu-lBNxZDY3u-U_12"] = "laugh-lBNxZDY3u-U_12",
+	["uwu-mq4_1TIO_Ac_05"] = "sound-mq4_1TIO_Ac_05",
+	["uwu-uDSRfi3PdiQ_18"] = "sound-uDSRfi3PdiQ_18",
+	["uwu-vsLT6h96HmA_01"] = "laugh-vsLT6h96HmA_01",
+	["uwu-vvDVZA_Ui24_25"] = "kisses-vvDVZA_Ui24_25",
+	["uwu-giggle-vsLT6h96HmA_02"] = "giggle-vsLT6h96HmA_02",
+	["uwu-hug"] = "hug",
+	["owo-72478"] = "dududu-72478",
+	["owo-giggle-uDSRfi3PdiQ_10"] = "dah-uDSRfi3PdiQ_10",
+	["miku-miku-uwu"] = "miku-miku",
+	["okay-okay-okay-uwu-vvDVZA_Ui24_23"] = "okay-okay-okay-vvDVZA_Ui24_23",
+	["zeta-uwee"] = "zeta-weee",
+};
 
 local db;
 local lastCrit, lastSmall, lastHurt = 0, 0, 0;
@@ -111,12 +135,18 @@ end
 -- on the Sounds page (db.muted, keyed by path) stay out of the bag.
 local bags = {};
 
+-- Whether a clip's group (Groups.lua) is switched on; clips without a group are.
+local function GroupOn(list, kind, path)
+	local group = ns.ClipGroup and ns.ClipGroup(list, kind, path);
+	return not (group and db.groupOff[group]);
+end
+
 local function Pool(kind)
 	local pool = {};
 	for _, list in ipairs(ns.soundLists or {}) do
 		if Chosen(list) then
 			for _, path in ipairs(list[kind] or {}) do
-				if not db.muted[path] then
+				if not db.muted[path] and GroupOn(list, kind, path) then
 					pool[#pool + 1] = path;
 				end
 			end
@@ -812,6 +842,8 @@ local frame = CreateFrame("Frame");
 -- clips a player already had. Local clips are the maintainer's own and never
 -- count as new.
 local newClips, newCount, newEmoteCount = {}, 0, 0;
+-- Whether this login brought the clip groups to a player who had the addon.
+local groupsIntroduced = false;
 
 -- The same for emote clips, kept apart (db.knownEmoteClips) so the update
 -- that brings the Emotes tab doesn't take every emote clip for new.
@@ -897,13 +929,14 @@ function ns.SetPack(pack)
 	bags = {};
 end
 
--- Every clip of a pool in the chosen pack (all packs in the mix): { path, set }.
+-- Every clip of a pool in the chosen pack (all packs in the mix):
+-- { path, set, group } (group nil for clips without one, see Groups.lua).
 function ns.Clips(kind)
 	local clips = {};
 	for _, list in ipairs(ns.soundLists or {}) do
 		if Chosen(list) then
 			for _, path in ipairs(list[kind] or {}) do
-				clips[#clips + 1] = { path = path, set = list.set };
+				clips[#clips + 1] = { path = path, set = list.set, group = ns.ClipGroup(list, kind, path) };
 			end
 		end
 	end
@@ -939,6 +972,12 @@ function ns.SetMuted(kind, path, muted)
 	db.muted[path] = muted or nil;
 	-- The current round may still hold the clip, or lack it.
 	bags[kind] = nil;
+end
+
+-- A clip group (Groups.lua) switched on or off; it covers crit and small clips.
+function ns.SetGroupOff(group, off)
+	db.groupOff[group] = off and true or false;
+	bags.crit, bags.small = nil, nil;
 end
 
 SLASH_FOREVERUWU1 = "/uwu";
@@ -1023,6 +1062,27 @@ frame:SetScript("OnEvent", function(self, event, arg1, ...)
 					db.muted[path] = true;
 				end
 			end
+			-- Clip groups (Groups.lua) get their default once each, so a later
+			-- group starts as it should and a player's choice sticks. Players
+			-- from before the groups had every clip on and get told once.
+			groupsIntroduced = db.groupOff == nil and db.knownClips ~= nil;
+			db.groupOff = db.groupOff or {};
+			for _, group in ipairs(ns.CLIP_GROUPS or {}) do
+				if db.groupOff[group.id] == nil then
+					db.groupOff[group.id] = not group.on;
+				end
+			end
+			for old, new in pairs(RENAMED) do
+				for _, pool in ipairs({ "crit", "small" }) do
+					local from, to = ClipPath(pool, old), ClipPath(pool, new);
+					for _, saved in ipairs({ db.muted, db.knownClips or {} }) do
+						if saved[from] then
+							saved[to] = saved[from];
+							saved[from] = nil;
+						end
+					end
+				end
+			end
 			MarkNewClips();
 			-- Emotes switched off in the Emotes tab, keyed by clip folder.
 			db.emoteOff = db.emoteOff or {};
@@ -1045,6 +1105,9 @@ frame:SetScript("OnEvent", function(self, event, arg1, ...)
 		if newCount > 0 and db.muteNewClips then
 			print(("|cffff80c0Forever UwU|r: %d new sound%s, switched off. Try them under /uwu sounds."):format(
 				newCount, newCount == 1 and "" or "s"));
+		end
+		if groupsIntroduced and (db.pack == DEFAULT_PACK or db.pack == MIX) then
+			print("|cffff80c0Forever UwU|r: the uwu pack now plays only uwus and owos. Nya, anime lines, Hololive, Miku and music bits are still there: switch them on under /uwu sounds.");
 		end
 		if newEmoteCount > 0 and db.muteNewClips then
 			print(("|cffff80c0Forever UwU|r: %d new emote sound%s, switched off. Try them under /uwu emotes."):format(
