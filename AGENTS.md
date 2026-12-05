@@ -40,8 +40,8 @@ the player targets themselves the `target` copy of each hit is skipped (`TargetI
   `textures/heart.tga` comes from `python tools/build_textures.py`. A font or texture path that doesn't exist is a
   Lua error in the client, not a silent fallback. Values from `UnitHealth` of other units are secret in combat
   and must not be compared.
-- **Options:** a window of its own in `Options.lua` (`ns.ToggleOptions`, `/uwu`), tabs **General** and
-  **Sounds** (`/uwu sounds`: every clip of the chosen pack and pool with a checkbox to switch it off and a button
+- **Options:** a window of its own in `Options.lua` (`ns.ToggleOptions`, `/uwu`), tabs **General**,
+  **Emotes** (see Sounds on emotes) and **Sounds** (`/uwu sounds`: every clip of the chosen pack and pool with a checkbox to switch it off and a button
   to hear it; `db.muted`, keyed by sound path, muted clips stay out of the shuffle bag; `DEFAULT_MUTED` in `ForeverUwU.lua` ships clips switched off, applied once per
   clip via `db.mutedDefaults` so a player can turn them back on; clips an update adds start muted with
   `muteNewClips`, default on, a checkbox in the Sounds tab: `MarkNewClips` keeps every public clip path seen in
@@ -71,6 +71,10 @@ the player targets themselves the `target` copy of each hit is skipped (`TargetI
   `EMOTES` there maps the game's emote names to clip folders). Addons can't play a sound at a world position, so
   `build_sounds.py` renders the emote clips in stereo at five spots (`PANS` / `EMOTE_PANS`: l2 l1 c r1 r2, path holds
   `%d` level and `%s` spot), from `raw/<set>/emote/<emote>/` to `sounds/[local/]emote/<emote>/<level>/<pan>/`. The
+  **Emotes** tab (`BuildEmotes` in `Options.lua`, `/uwu emotes`) holds the `emotes` switch, a switch per emote
+  (`db.emoteOff[emote]`) and every clip with a checkbox (`db.muted`, same as the pools) and a play button; each emote
+  has its own shuffle bag (`NextEmoteClip`), and `/uwu <emote>` respects both switches. New emote clips are tracked
+  apart in `db.knownEmoteClips` (first login only learns them) and start muted with `muteNewClips`. The
   side comes from the sender's nameplate screen x (needs friendly nameplates; only while in view), else for party /
   raid members from `UnitPosition` (north first, then west) and `GetPlayerFacing` (character facing, not camera; nil
   in instances), else the middle. In chat messaging lockdown (dungeon / raid maps, encounters, keystones, PvP

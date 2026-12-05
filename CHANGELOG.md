@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- New **Emotes** tab under `/uwu` (or `/uwu emotes`), as asked for in the comments: switch off single emotes like `/cheer` or `/spit` instead of all of them, and pick which clips each emote plays. Every clip has a button to hear it. The switch for all emote sounds moved there from the General tab. Emote clips that a later update adds start switched off like the other new sounds.
+
 ## 1.13.0
 
 - New sounds start switched off, as asked for in the comments: clips that a later update adds stay off until you switch them on under `/uwu sounds`, so the clips you sorted out stay as they are. New clips are marked "new" there, and a chat line tells you when there are some. Untick **New sounds start off** on that page to have them play right away. Nothing changes with this update itself: the clips you have now keep their settings.

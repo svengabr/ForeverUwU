@@ -482,14 +482,56 @@ local function EmotePan(side)
 	return EMOTE_PANS[math.max(1, math.min(#EMOTE_PANS, spot))];
 end
 
--- emote: a clip folder (spit, roar …); side: -1 far left .. 1 far right,
--- nil for the middle.
+-- One clip of an emote, at a side: -1 far left .. 1 far right, nil for the
+-- middle.
+local function PlayEmotePath(path, side)
+	PlaySoundFile(path:format(db.volume, EmotePan(side)), CHANNEL);
+end
+
+-- Shuffle bag per emote, like the pools: every clip that is switched on in the
+-- Emotes tab plays once before one repeats.
+local emoteBags = {};
+
+local function NextEmoteClip(emote)
+	local bag = emoteBags[emote];
+	if not bag or bag.pos > #bag then
+		local pool = {};
+		for _, path in ipairs(ns.emoteSounds and ns.emoteSounds[emote] or {}) do
+			if not db.muted[path] then
+				pool[#pool + 1] = path;
+			end
+		end
+		if #pool == 0 then
+			return nil;
+		end
+		for i = #pool, 2, -1 do
+			local j = math.random(i);
+			pool[i], pool[j] = pool[j], pool[i];
+		end
+		local previous = bag and bag[#bag];
+		if #pool > 1 and pool[1] == previous then
+			pool[1], pool[#pool] = pool[#pool], pool[1];
+		end
+		pool.pos = 1;
+		emoteBags[emote] = pool;
+		bag = pool;
+	end
+	local path = bag[bag.pos];
+	bag.pos = bag.pos + 1;
+	return path;
+end
+
+-- emote: a clip folder (spit, roar …); side as in PlayEmotePath. Emotes and
+-- clips switched off in the Emotes tab stay quiet, also for /uwu <emote>.
 local function PlayEmote(emote, side)
-	local list = ns.emoteSounds and ns.emoteSounds[emote];
-	if not list or #list == 0 then
+	if db.emoteOff[emote] then
 		return false;
 	end
-	PlaySoundFile(list[math.random(#list)]:format(db.volume, EmotePan(side)), CHANNEL);
+	local path = NextEmoteClip(emote);
+	if not path then
+		return false;
+	end
+	PlayEmotePath(path, side);
 	return true;
 end
 
@@ -514,7 +556,8 @@ local function OnTextEmote(text, name, guid)
 		end
 	end
 	local now = GetTime();
-	if not emote or now - lastEmote < EMOTE_GAP then
+	-- An emote switched off in the Emotes tab doesn't hold up the next one.
+	if not emote or db.emoteOff[emote] or now - lastEmote < EMOTE_GAP then
 		return;
 	end
 	lastEmote = now;
@@ -768,7 +811,29 @@ local frame = CreateFrame("Frame");
 -- only learns the clips: nothing counts as new on a fresh install or for the
 -- clips a player already had. Local clips are the maintainer's own and never
 -- count as new.
-local newClips, newCount = {}, 0;
+local newClips, newCount, newEmoteCount = {}, 0, 0;
+
+-- The same for emote clips, kept apart (db.knownEmoteClips) so the update
+-- that brings the Emotes tab doesn't take every emote clip for new.
+local function MarkNewEmoteClips()
+	local first = db.knownEmoteClips == nil;
+	db.knownEmoteClips = db.knownEmoteClips or {};
+	for _, list in pairs(ns.emoteSounds or {}) do
+		for _, path in ipairs(list) do
+			-- Local clips are the maintainer's own and never count as new.
+			if not db.knownEmoteClips[path] and not path:find("\\sounds\\local\\", 1, true) then
+				db.knownEmoteClips[path] = true;
+				if not first then
+					newClips[path] = true;
+					newEmoteCount = newEmoteCount + 1;
+					if db.muteNewClips then
+						db.muted[path] = true;
+					end
+				end
+			end
+		end
+	end
+end
 
 local function MarkNewClips()
 	local first = db.knownClips == nil;
@@ -805,6 +870,18 @@ ns.HasSounds = HasSounds;
 ns.Play = Play;
 ns.PlayPath = PlayPath;
 ns.PlayEmote = PlayEmote;
+ns.PlayEmotePath = PlayEmotePath;
+
+-- An emote switched on or off as a whole in the Emotes tab.
+function ns.SetEmoteOff(emote, off)
+	db.emoteOff[emote] = off or nil;
+end
+
+-- A single emote clip switched on or off in the Emotes tab.
+function ns.SetEmoteClipMuted(emote, path, muted)
+	db.muted[path] = muted or nil;
+	emoteBags[emote] = nil;
+end
 
 function ns.IsNewClip(path)
 	return newClips[path];
@@ -878,10 +955,15 @@ SlashCmdList.FOREVERUWU = function(msg)
 		OnDeath(true);
 	elseif msg == "milestone" then
 		PlayMilestone(1000);
+	elseif msg == "emotes" then
+		ns.ToggleOptions("emotes");
 	elseif ns.emoteSounds and ns.emoteSounds[strmatch(msg, "^(%a+)")] then
 		-- /uwu spit|roar|… [left|right]; left / right check the stereo spots.
 		local emote, side = strmatch(msg, "^(%a+)%s*(%a*)$");
-		PlayEmote(emote or msg, side == "left" and -1 or side == "right" and 1 or nil);
+		emote = emote or strmatch(msg, "^(%a+)");
+		if not PlayEmote(emote, side == "left" and -1 or side == "right" and 1 or nil) then
+			print("|cffff80c0Forever UwU|r: the " .. emote .. " sounds are off under /uwu emotes.");
+		end
 	elseif msg == "sounds" then
 		ns.ToggleOptions("sounds");
 	else
@@ -942,6 +1024,9 @@ frame:SetScript("OnEvent", function(self, event, arg1, ...)
 				end
 			end
 			MarkNewClips();
+			-- Emotes switched off in the Emotes tab, keyed by clip folder.
+			db.emoteOff = db.emoteOff or {};
+			MarkNewEmoteClips();
 			db.critCounts = db.critCounts or {};
 			db.bestCrits = db.bestCrits or {};
 			-- Only the rendered levels exist as files.
@@ -960,6 +1045,10 @@ frame:SetScript("OnEvent", function(self, event, arg1, ...)
 		if newCount > 0 and db.muteNewClips then
 			print(("|cffff80c0Forever UwU|r: %d new sound%s, switched off. Try them under /uwu sounds."):format(
 				newCount, newCount == 1 and "" or "s"));
+		end
+		if newEmoteCount > 0 and db.muteNewClips then
+			print(("|cffff80c0Forever UwU|r: %d new emote sound%s, switched off. Try them under /uwu emotes."):format(
+				newEmoteCount, newEmoteCount == 1 and "" or "s"));
 		end
 	end
 end);

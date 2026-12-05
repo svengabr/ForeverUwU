@@ -1,7 +1,7 @@
--- The options window ("/uwu"): a movable window of its own with two tabs,
--- "General" (switches, volume, cooldowns, floating text) and "Sounds" (every
+-- The options window ("/uwu"): a movable window of its own with three tabs,
+-- "General" (switches, volume, cooldowns, floating text), "Sounds" (every
 -- clip of the chosen pack with a checkbox to switch it off and a button to
--- hear it). The game's own Options > AddOns page only holds a button that
+-- hear it) and "Emotes" (the same per emote, plus a switch per emote). The game's own Options > AddOns page only holds a button that
 -- opens it. Everything else comes from ForeverUwU.lua through ns.
 
 local _, ns = ...;
@@ -301,11 +301,8 @@ local function BuildGeneral(panel)
 	y = Heading(panel, "When you get hit hard", y);
 	y = Add(Check(panel, "hurt", "Angry uwu when I get hit hard",
 		"Plays an angry uwu or an ara ara when you take a critical hit or a big hit.", y));
-	local death, afterDeath = Check(panel, "death", "Sound when I die",
-		"Plays a sad or dramatic clip when your character dies: \"Wasted\", \"Mission failed\" (MLG), \"that hurt, senpai!\" … Try /uwu death.", y);
-	y = Pair(death, Check(panel, "emotes", "Sounds on emotes",
-		"Plays a clip when you or a player near you uses an emote: \"hawk tuah\" on /spit, \"rawr~\" on /roar, giggles on /laugh and /giggle, \"yatta!\" on /cheer and /congrats, \"ara ara~\" on /flirt, \"chu~\" on /kiss, crying on /cry and \"baka!\" on /no. It comes from the side they stand on: by their nameplate when friendly nameplates are on, else for group members by where they stand next to you. Other players' emotes only work out in the world: in dungeons, raids and PvP the game hides them from addons. Try /uwu roar, /uwu roar left and /uwu roar right.", y),
-		afterDeath, y);
+	y = Add(Check(panel, "death", "Sound when I die",
+		"Plays a sad or dramatic clip when your character dies: \"Wasted\", \"Mission failed\" (MLG), \"that hurt, senpai!\" … Try /uwu death.", y));
 	y = Add(Slider(panel, "hurtPercent", "Big hit threshold",
 		"A single hit that takes at least this share of your maximum health counts as big. In combat the game hides hit amounts, so there only crits count.",
 		5, 100, 5, "%d %%", y));
@@ -535,6 +532,168 @@ local function BuildSounds(panel)
 	end
 end
 
+-- Emotes -------------------------------------------------------------------
+
+-- The emotes in the order of the list, with the commands that trigger them
+-- (tools/build_emotes.py maps the game's emotes to these clip folders).
+local EMOTES = {
+	{ id = "spit", label = "Spit", commands = "/spit" },
+	{ id = "roar", label = "Roar", commands = "/roar, /rawr" },
+	{ id = "laugh", label = "Laugh", commands = "/laugh, /lol, /giggle" },
+	{ id = "cheer", label = "Cheer", commands = "/cheer, /congrats" },
+	{ id = "flirt", label = "Flirt", commands = "/flirt" },
+	{ id = "kiss", label = "Kiss", commands = "/kiss" },
+	{ id = "cry", label = "Cry", commands = "/cry" },
+	{ id = "no", label = "No", commands = "/no" },
+};
+
+local EMOTES_TIP = "Plays a clip when you or a player near you uses an emote. It comes from the side they stand on: by their nameplate when friendly nameplates are on, else for group members by where they stand next to you. Other players' emotes only work out in the world: in dungeons, raids and PvP the game hides them from addons. Try /uwu roar, /uwu roar left and /uwu roar right.";
+
+-- The emotes that have clips, in the order above; any other clip folder after them.
+local function EmoteList()
+	local list, seen = {}, {};
+	local sounds = ns.emoteSounds or {};
+	for _, emote in ipairs(EMOTES) do
+		if sounds[emote.id] and #sounds[emote.id] > 0 then
+			list[#list + 1] = emote;
+			seen[emote.id] = true;
+		end
+	end
+	local rest = {};
+	for id, clips in pairs(sounds) do
+		if not seen[id] and #clips > 0 then
+			rest[#rest + 1] = { id = id, label = id:sub(1, 1):upper() .. id:sub(2), commands = "/" .. id };
+		end
+	end
+	table.sort(rest, function(a, b)
+		return a.id < b.id;
+	end);
+	for _, emote in ipairs(rest) do
+		list[#list + 1] = emote;
+	end
+	return list;
+end
+
+local function BuildEmotes(panel)
+	local master = Check(panel, "emotes", "Sounds on emotes", EMOTES_TIP, -4, function()
+		panel.Refresh();
+	end);
+
+	local hint = Text(panel, "GameFontDisableSmall",
+		"Untick an emote to keep it quiet, or a single clip to keep it out. Click the arrow to hear a clip.");
+	hint:SetPoint("TOPLEFT", 12, -34);
+
+	local scroll = CreateFrame("ScrollFrame", nil, panel, "UIPanelScrollFrameTemplate");
+	scroll:SetPoint("TOPLEFT", 0, -54);
+	scroll:SetPoint("BOTTOMRIGHT", -26, 0);
+	local content = CreateFrame("Frame", nil, scroll);
+	content:SetSize(WIDTH - 60, 1);
+	scroll:SetScrollChild(content);
+
+	-- The emotes and their clips don't change while the game runs, so every
+	-- row is built once: a heading row per emote, then a row per clip.
+	local groups = {};
+	local index = 0;
+	local function NewRow(indent)
+		index = index + 1;
+		local row = CreateFrame("Frame", nil, content);
+		row:SetHeight(ROW);
+		row:SetPoint("TOPLEFT", 0, -(index - 1) * ROW);
+		row:SetPoint("RIGHT", content, "RIGHT");
+		if index % 2 == 0 then
+			local stripe = row:CreateTexture(nil, "BACKGROUND");
+			stripe:SetAllPoints();
+			stripe:SetColorTexture(1, 1, 1, 0.04);
+		end
+		row.check = CreateFrame("CheckButton", nil, row, "UICheckButtonTemplate");
+		row.check:SetSize(24, 24);
+		row.check:SetPoint("LEFT", 4 + indent, 0);
+		return row;
+	end
+
+	for _, emote in ipairs(EmoteList()) do
+		local group = { emote = emote, clips = {} };
+		local head = NewRow(0);
+		head.label = Text(head, "GameFontNormal", emote.label);
+		head.label:SetPoint("LEFT", head.check, "RIGHT", 4, 0);
+		head.commands = Text(head, "GameFontDisableSmall", emote.commands);
+		head.commands:SetPoint("LEFT", head.label, "RIGHT", 8, 0);
+		head.count = Text(head, "GameFontHighlightSmall");
+		head.count:SetPoint("RIGHT", head, "RIGHT", -8, 0);
+		head.check:SetHitRectInsets(0, -(head.label:GetStringWidth() + 8), 0, 0);
+		head.check:SetScript("OnClick", function(self)
+			ns.SetEmoteOff(emote.id, not self:GetChecked());
+			panel.Refresh();
+		end);
+		Tooltip(head.check, emote.label, ("Plays a clip on %s. Untick it to keep this emote quiet."):format(emote.commands));
+		group.head = head;
+
+		local clips = {};
+		for _, path in ipairs(ns.emoteSounds[emote.id]) do
+			clips[#clips + 1] = { path = path };
+		end
+		for _, clip in ipairs(NameClips(clips)) do
+			local row = NewRow(24);
+			row.path = clip.path;
+			row.name = clip.label;
+			row.check:SetScript("OnClick", function(self)
+				ns.SetEmoteClipMuted(emote.id, row.path, not self:GetChecked());
+				panel.Refresh();
+			end);
+			row.play = CreateFrame("Button", nil, row);
+			row.play:SetSize(20, 20);
+			row.play:SetPoint("LEFT", row.check, "RIGHT", 4, 0);
+			row.play:SetNormalTexture("Interface\\Buttons\\UI-SpellbookIcon-NextPage-Up");
+			row.play:SetPushedTexture("Interface\\Buttons\\UI-SpellbookIcon-NextPage-Down");
+			row.play:SetHighlightTexture("Interface\\Buttons\\UI-Common-MouseHilight", "ADD");
+			row.play:SetScript("OnClick", function()
+				ns.PlayEmotePath(row.path);
+			end);
+			row.label = Text(row, "GameFontHighlight");
+			row.label:SetPoint("LEFT", row.play, "RIGHT", 6, 0);
+			row.label:SetPoint("RIGHT", row, "RIGHT", -6, 0);
+			row.label:SetWordWrap(false);
+			group.clips[#group.clips + 1] = row;
+		end
+		groups[#groups + 1] = group;
+	end
+	content:SetHeight(math.max(1, index * ROW));
+
+	local empty = Text(panel, "GameFontDisable", "No emote sounds installed.");
+	empty:SetPoint("TOPLEFT", 12, -60);
+	empty:SetShown(#groups == 0);
+
+	function panel.Refresh()
+		master:Refresh();
+		-- With the switch above off, the list stays usable but looks off.
+		content:SetAlpha(ns.db.emotes and 1 or 0.5);
+		for _, group in ipairs(groups) do
+			local off = ns.db.emoteOff[group.emote.id];
+			group.head.check:SetChecked(not off);
+			group.head.label:SetAlpha(off and 0.45 or 1);
+			local on = 0;
+			for _, row in ipairs(group.clips) do
+				local muted = ns.db.muted[row.path];
+				if not muted then
+					on = on + 1;
+				end
+				row.check:SetChecked(not muted);
+				local label = row.name;
+				if ns.IsNewClip(row.path) then
+					label = label .. " |cff40ff40new|r";
+				end
+				row.label:SetText(label);
+				row.label:SetAlpha((muted or off) and 0.45 or 1);
+			end
+			local count = ("%d of %d clips on"):format(on, #group.clips);
+			if not off and on == 0 then
+				count = "|cffff6060" .. count .. ": silent|r";
+			end
+			group.head.count:SetText(count);
+		end
+	end
+end
+
 -- window -------------------------------------------------------------------
 
 local function SelectTab(key)
@@ -602,6 +761,7 @@ local function Build()
 	for i, def in ipairs({
 		{ key = "general", label = "General", build = BuildGeneral },
 		{ key = "sounds", label = "Sounds", build = BuildSounds },
+		{ key = "emotes", label = "Emotes", build = BuildEmotes },
 	}) do
 		local panel = CreateFrame("Frame", nil, body);
 		panel:SetAllPoints();
@@ -638,7 +798,7 @@ local function Build()
 	end);
 end
 
--- Opens the window, on a given tab ("general", "sounds") or the one shown last;
+-- Opens the window, on a given tab ("general", "sounds", "emotes") or the one shown last;
 -- closes it when it is already open on that tab.
 function ns.ToggleOptions(key)
 	if not window then
