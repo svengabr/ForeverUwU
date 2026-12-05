@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.14.0
 
 - New **Emotes** tab under `/uwu` (or `/uwu emotes`), as asked for in the comments: switch off single emotes like `/cheer` or `/spit` instead of all of them, and pick which clips each emote plays. Every clip has a button to hear it. The switch for all emote sounds moved there from the General tab. Emote clips that a later update adds start switched off like the other new sounds.
 - The uwu pack is uwu again: by default it plays only clips that say uwu, owo or hewwo. The other crit clips are sorted into groups you can switch on under `/uwu sounds`: **Nya & rawr**, **Anime lines**, **Hololive**, **Hatsune Miku** and **Music bits**. If you had the addon before, this update switches those groups off once and says so in chat; switch them back on and they stay on. Your ticks on single clips are kept. Getting hurt still plays every ara ara, baka and kyaa.
