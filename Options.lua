@@ -263,8 +263,11 @@ local function BuildGeneral(panel)
 	y = Pair(critHeal, Check(panel, "milestones", "Milestone cheers",
 		"Your 100th, 500th, 1,000th … crit gets a cheer and a big popup. Try /uwu milestone.", y),
 		afterHeal, y);
-	y = Add(Check(panel, "small", "Small uwus in between",
-		"When crits come faster than the cooldown below, plays short quiet uwus instead of nothing.", y));
+	local small, afterSmall = Check(panel, "small", "Small uwus in between",
+		"When crits come faster than the cooldown below, plays short quiet uwus instead of nothing.", y);
+	y = Pair(small, Check(panel, "killingBlow", "Sound on killing blows",
+		"Plays a triumphant clip (\"PERFECT!\", \"victory!!\", \"Boom headshot\" in MLG) when your hit kills your target. Pick the clips under Sounds > Kills. Without the combat log the addon guesses: a groupmate's kill right after your hit counts too. Try /uwu kill.", y),
+		afterSmall, y);
 	y = Add(Slider(panel, "critCooldown", "Seconds between full uwus",
 		"A full uwu plays at most this often; crits in between get a small uwu.", 0, 30, 0.5, "%.1f s", y));
 	-- The crit count, kept up to date while the window is open.
@@ -352,6 +355,7 @@ local POOLS = {
 	{ kind = "small", label = "Small", tip = "The short quiet uwu when crits come faster than the cooldown." },
 	{ kind = "hurt", label = "Ouch", tip = "The angry uwu or ara ara when you get hit hard." },
 	{ kind = "dodge", label = "Tanking", tip = "The teasing clip when you dodge or parry an attack (Tanking in the General tab)." },
+	{ kind = "kill", label = "Kills", tip = "The clip when your hit kills your target (Sound on killing blows in the General tab)." },
 };
 
 -- "sounds\%d\crit\cute-uwu-73482.ogg" -> "cute uwu";

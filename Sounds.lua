@@ -395,6 +395,16 @@ ns.soundLists[#ns.soundLists + 1] = {
 		"Interface\\AddOns\\ForeverUwU\\sounds\\%d\\dodge\\yozora-nice-try.ogg",
 		"Interface\\AddOns\\ForeverUwU\\sounds\\%d\\dodge\\zeta-weee.ogg",
 	},
+	kill = {
+		"Interface\\AddOns\\ForeverUwU\\sounds\\%d\\kill\\aqua-victory.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\%d\\kill\\kronii-wow-yay.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\%d\\kill\\matsuri-perfect.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\%d\\kill\\pekora-very-nice.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\%d\\kill\\polka-nice.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\%d\\kill\\suisei-amazing.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\%d\\kill\\yay-teto.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\%d\\kill\\yui-yahooo.ogg",
+	},
 };
 ns.soundLists[#ns.soundLists + 1] = {
 	set = "public",
@@ -410,6 +420,8 @@ ns.soundLists[#ns.soundLists + 1] = {
 		"Interface\\AddOns\\ForeverUwU\\sounds\\hitmarker\\%d\\small\\hitmarker_2.ogg",
 	},
 	dodge = {
+	},
+	kill = {
 	},
 };
 ns.soundLists[#ns.soundLists + 1] = {
@@ -518,6 +530,14 @@ ns.soundLists[#ns.soundLists + 1] = {
 		"Interface\\AddOns\\ForeverUwU\\sounds\\mlg\\%d\\dodge\\sike.ogg",
 		"Interface\\AddOns\\ForeverUwU\\sounds\\mlg\\%d\\dodge\\too-slow.ogg",
 		"Interface\\AddOns\\ForeverUwU\\sounds\\mlg\\%d\\dodge\\you-werent-even-shooting-me.ogg",
+	},
+	kill = {
+		"Interface\\AddOns\\ForeverUwU\\sounds\\mlg\\%d\\kill\\boom-headshot.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\mlg\\%d\\kill\\easy-points.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\mlg\\%d\\kill\\get-noscoped.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\mlg\\%d\\kill\\headshot.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\mlg\\%d\\kill\\killing-spree.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\mlg\\%d\\kill\\prepare-to-get-rekt.ogg",
 	},
 };
 ns.emoteSounds = ns.emoteSounds or {};

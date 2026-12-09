@@ -6,7 +6,7 @@ named in a Lua file. Two sets exist:
   public  raw/public/<pool>/*  ->  sounds/<level>/<pool>/*.ogg        + Sounds.lua
   local   raw/local/<pool>/*   ->  sounds/local/<level>/<pool>/*.ogg  + SoundsLocal.lua
 
-Pools are crit, hurt, small and dodge (the clip when the player dodges). The public set ships on CurseForge; the local
+Pools are crit, hurt, small, dodge (the clip when the player dodges) and kill (a killing blow). The public set ships on CurseForge; the local
 set (git-ignored, never packaged) holds clips that may not be redistributed.
 
 A set holds one list per sound pack (PACKS); the player picks the pack in the
@@ -42,7 +42,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-POOLS = ("crit", "hurt", "small", "dodge")
+POOLS = ("crit", "hurt", "small", "dodge", "kill")
 # The first pack is the default one and keeps the folders without a pack name.
 PACKS = ("uwu", "hitmarker", "mlg")
 RAW_EXT = {".wav", ".mp3", ".ogg", ".m4a", ".flac", ".webm", ".opus", ".aac"}

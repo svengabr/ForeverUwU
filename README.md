@@ -16,7 +16,7 @@ Not in the mood for uwus? Pick the **Hitmarker** sound pack. Your crits then tic
 
 Type `/uwu`, or open **Esc > Options > AddOns > Forever UwU**. You can set the volume, pick the sound pack, switch each kind of uwu and the floating text off, and move the text. `/uwu sounds` lets you listen to every clip and switch off the ones you don't like. Out of the box the uwu pack plays only real uwus and owos; nyas, anime lines, Hololive, Hatsune Miku and short music bits wait there as groups you can switch on. Getting hurt plays ara ara out of the box; kyaa, baka and the other hurt sounds wait there as a group too. Clips that a later update adds start switched off and are marked "new" there, so you don't have to go through the list again (you can turn that off on the same page).
 
-The addon also counts your crits: the options show this session's crits and your character's total, and you can switch on the count under the floating text ("#128") or a small crit counter on screen that you drag wherever you like. Your 100th, 1,000th, 10,000th … crit gets a cheer of its own, and dying gets a sound too. Both can be switched off.
+The addon also counts your crits: the options show this session's crits and your character's total, and you can switch on the count under the floating text ("#128") or a small crit counter on screen that you drag wherever you like. Your 100th, 1,000th, 10,000th … crit gets a cheer of its own, a killing blow on your target gets a "PERFECT!" or "victory!!" ("Boom headshot" in MLG, test it with `/uwu kill`), and dying gets a sound too. All three can be switched off.
 
 Emotes get a sound too, when you or someone near you uses them: "hawk tuah" on `/spit`, "rawr~" on `/roar`, giggles on `/laugh` and `/giggle`, "yatta!" on `/cheer` and `/congrats`, "ara ara~" on `/flirt`, "chu~" on `/kiss`, crying on `/cry` and "baka!" on `/no`. The sound comes from the side the player stands on if the addon can tell: by their nameplate when friendly nameplates are on, else for group members by where they stand next to you. Test it with `/uwu roar`, `/uwu roar left` and `/uwu roar right`. Other players' emotes only work out in the world: in dungeons, raids, boss fights and PvP matches the game hides them from addons. Don't like one of them? `/uwu emotes` opens the **Emotes** tab: switch off all emote sounds, single emotes like `/cheer` or `/spit`, or single clips of an emote, and listen to each clip there.
 
@@ -28,6 +28,7 @@ WoW: Forever doesn't let addons read the combat log, so the addon has to guess c
 
 - Crits on mobs other than your target only count with enemy nameplates on (default key V).
 - Crits from damage over time and from your pet stay silent.
+- A killing blow counts when your target dies right after your hit, so now and then a groupmate's kill counts too.
 - Now and then another player's crit slips through. If that bothers you in groups, tick **Off in a party** or **Off in a raid** under `/uwu`.
 
 ## Credits

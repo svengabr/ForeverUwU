@@ -26,7 +26,8 @@ Crit heals on the player count from `UNIT_COMBAT` only (`COMBAT_TEXT_UPDATE` ser
 the player targets themselves the `target` copy of each hit is skipped (`TargetIsPlayer`, `UnitIsUnit` guarded with
 `issecretvalue`), so nothing counts twice.
 
-- **Pools:** `crit` (full uwu), `small` (short quiet uwu), `hurt` (angry uwu / ara ara), `dodge` (teasing clip). Each pool is a shuffle
+- **Pools:** `crit` (full uwu), `small` (short quiet uwu), `hurt` (angry uwu / ara ara), `dodge` (teasing clip), `kill`
+  (killing blow). Each pool is a shuffle
   bag: every clip plays once before one repeats.
 - **Clip groups** (`Groups.lua`, decided 2026-12-05: the uwu pack had too many clips that aren't uwu): the uwu
   pack's public crit / small clips belong to a group by file name rule (`ns.ClipGroup`, first match: `uwu` (says uwu,
@@ -61,7 +62,7 @@ the player targets themselves the `target` copy of each hit is skipped (`TargetI
   `db.knownClips`, the first login with it only learns them, later unseen paths get muted, tagged "new" for the
   session and announced once in chat). Esc > Options > AddOns >
   Forever UwU only holds a button that opens the window. SavedVariable `ForeverUwUDB`;
-  `/uwu crit|small|hurt|milestone|death|dodge|parry` and `/uwu <emote>` play a test sound. `offInParty` / `offInRaid` (default off) silence crit and hurt sounds
+  `/uwu crit|small|hurt|milestone|kill|death|dodge|parry` and `/uwu <emote>` play a test sound. `offInParty` / `offInRaid` (default off) silence crit and hurt sounds
   in a group (`IsInGroup` / `IsInRaid`); test sounds still play. The General tab shows a mascot (`textures/girl.tga`, 256×512, from
   `media/girl.svg` via `python tools/build_girl.py`, needs Chrome/Edge + Pillow) right of the controls; headings
   there stop at x 484 so their rules don't cross her. Above her sits a live preview (`Preview.lua`,
@@ -105,6 +106,18 @@ the player targets themselves the `target` copy of each hit is skipped (`TargetI
   of `DEATH_CLIPS[pack]` from the hurt pool (`death`). These tables name clips by file name; a missing or muted
   clip falls back to the normal pool. Crit streaks with announcer calls were tried and dropped (2026-11-16): the
   maintainer didn't like them.
+- **Killing blows** (`killingBlow`, default on; added 2026-12-09, a CurseForge commenter asked): the target's health
+  is secret in combat, so the last plain `WOUND` on the target waits `KILL_WINDOW` (0.3 s) for `UnitIsDead`, the
+  target vanishing or `CHAT_MSG_COMBAT_XP_GAIN` (`OnKillingBlow`); a following hit clears it. A kill counts as the
+  player's own through the same `IfMine` windows as crits, so a groupmate's kill right after the player's hit counts
+  too. The killing hit never carries the crit flag; when its amount is known, `LooksLikeCrit` (biggest recent hit of
+  the school x 1.3) still counts it as a crit (`OnOwnKill`). It plays a clip of the `kill` pool (its own shuffle bag,
+  a **Kills** button in the Sounds tab, floating look `kill` in `Bubble.lua`, no groups), else a crit clip (the
+  hitmarker pack has no kill clips); a milestone crit keeps its cheer instead. The pool's clips are copies of uwu /
+  MLG crit clips in `raw/public/kill/` and `raw/public/mlg/kill/` ("PERFECT!", "victory!!", "Boom headshot",
+  "Get noscoped" …; captions are shared per pack); the first login with the pool learns them (`db.killClipsKnown`)
+  instead of muting them as new. Hits of unknown (secret) amount still count as killing blows, just never as crits.
+  `/uwu kill` tests it.
 - **Dodge, parry** (`dodge`, `parry`, both default on): `UNIT_COMBAT` for `player` with event `DODGE` / `PARRY` plays
   a clip of the `dodge` pool, which serves both (its own shuffle bag, a **Tanking** button in the Sounds tab, floating look `dodge` in `Bubble.lua`), else a small uwu
   (the hitmarker pack has no dodge clips). The pool's clips are copies of uwu / MLG clips in `raw/public/dodge/` and

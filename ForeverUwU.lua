@@ -32,6 +32,8 @@ local DEFAULTS = {
 	-- Cheers at crit count milestones and a sound when the player dies.
 	milestones = true,
 	death = true,
+	-- A clip when the player's hit kills the target.
+	killingBlow = true,
 	-- A teasing clip when the player dodges or parries an attack.
 	dodge = true,
 	parry = true,
@@ -142,6 +144,9 @@ local function Chosen(list)
 		clipPacks[path] = pack;
 	end
 	for _, path in ipairs(list.dodge or {}) do
+		clipPacks[path] = pack;
+	end
+	for _, path in ipairs(list.kill or {}) do
 		clipPacks[path] = pack;
 	end
 	return db.pack == MIX or pack == db.pack;
@@ -305,8 +310,9 @@ local function PlayMilestone(count)
 	return PlayPath("crit", path, nil, nil, ns.FormatCount(count) .. " CRITS!", BIG);
 end
 
-local function OnOwnCrit(amount)
-	local count = CountCrit(amount);
+-- The crit sound for crit number count: a milestone cheer, a full uwu or a
+-- small one, depending on the cooldowns.
+local function PlayCrit(count)
 	if not db.crit or Silenced() then
 		return;
 	end
@@ -324,6 +330,40 @@ local function OnOwnCrit(amount)
 	elseif db.small and now - lastSmall >= SMALL_GAP then
 		lastSmall = now;
 		Play("small", count);
+	end
+end
+
+local function OnOwnCrit(amount)
+	PlayCrit(CountCrit(amount));
+end
+
+-- The player's hit killed the target: a clip of the kill pool (its own
+-- shuffle bag and Kills button on the Sounds page), else a crit clip (the
+-- hitmarker pack has no kill clips).
+-- count: the crit count to show, when the killing hit was a crit.
+local function PlayKill(count)
+	local kind, path = "kill", NextSound("kill");
+	if not path then
+		kind, path = "crit", NextSound("crit");
+	end
+	if not path then
+		return false;
+	end
+	local now = GetTime();
+	lastCrit = now;
+	lastSmall = now;
+	return PlayPath(kind, path, nil, count);
+end
+
+-- crit: whether the killing hit looks like a crit (it never carries the
+-- flag), amount its damage. A milestone crit keeps its cheer.
+local function OnOwnKill(crit, amount)
+	local count = crit and CountCrit(amount) or nil;
+	local milestone = count and db.crit and db.milestones and IsMilestone(count);
+	if db.killingBlow and not Silenced() and not milestone then
+		PlayKill(count);
+	elseif count then
+		PlayCrit(count);
 	end
 end
 
@@ -663,22 +703,30 @@ local function WasMine(time, onTarget)
 		or (onTarget and time - lastSwing >= -SWING_SLACK and time - lastSwing <= SWING_WINDOW);
 end
 
--- amount: the damage of the crit, when known (not for heals).
-local function OnCritIfMine(time, onTarget, amount)
+-- Runs action when the hit at time lines up with an action of the player;
+-- what names the hit for the debug output.
+local function IfMine(time, onTarget, action, what)
 	time = time or GetTime();
 	if WasMine(time, onTarget) then
-		OnOwnCrit(amount);
+		action();
 		return;
 	end
 	-- The cast event may arrive a moment after the hit it belongs to.
 	C_Timer.After(SWING_SLACK, function()
 		if WasMine(time, onTarget) then
-			OnOwnCrit(amount);
+			action();
 		else
-			Debug(("crit ignored, not mine (%s, swing %+.2f s, cast %+.2f s)"):format(
-				onTarget and "target" or "not target", lastSwing - time, lastCast - time));
+			Debug(("%s ignored, not mine (%s, swing %+.2f s, cast %+.2f s)"):format(
+				what, onTarget and "target" or "not target", lastSwing - time, lastCast - time));
 		end
 	end);
+end
+
+-- amount: the damage of the crit, when known (not for heals).
+local function OnCritIfMine(time, onTarget, amount)
+	IfMine(time, onTarget, function()
+		OnOwnCrit(amount);
+	end, "crit");
 end
 
 -- Enum.PlayerSwingType.Ranged; a missing Enum table would be a hidden Lua error
@@ -729,11 +777,13 @@ local function OnKillingBlow(how)
 	if not hit then
 		return;
 	end
-	local crit = LooksLikeCrit(hit.school, hit.amount);
+	-- Without an amount (a secret value in combat) it can't be told whether
+	-- the killing hit crit.
+	local crit = hit.amount and LooksLikeCrit(hit.school, hit.amount) or false;
 	Debug("kill", hit.amount, "school " .. tostring(hit.school), how, crit and "CRIT" or "");
-	if crit then
-		OnCritIfMine(hit.time, true, hit.amount);
-	end
+	IfMine(hit.time, true, function()
+		OnOwnKill(crit, hit.amount);
+	end, "kill");
 end
 
 -- Mobs other than the target (Swipe, Cleave, multi-dotting) are only seen
@@ -777,7 +827,8 @@ end
 
 local function OnUnitCombat(unit, event, flags, amount, school)
 	-- The amount can be a secret value in combat; comparing it is a Lua error.
-	-- Then it is unknown: only the crit flag counts, no big hit or kill guess.
+	-- Then it is unknown: only the crit flag counts, no big hit or crit guess;
+	-- a killing blow still counts.
 	if issecretvalue and issecretvalue(amount) then
 		amount = nil;
 	end
@@ -823,7 +874,8 @@ local function OnUnitCombat(unit, event, flags, amount, school)
 		QueueCrit(true, event, flags, amount);
 		return;
 	end
-	if event ~= "WOUND" or not amount or amount <= 0 then
+	-- A hit of unknown amount can still be the killing blow.
+	if event ~= "WOUND" or (amount and amount <= 0) then
 		return;
 	end
 	-- The target's health is a secret value in combat, so a killing blow shows
@@ -831,7 +883,7 @@ local function OnUnitCombat(unit, event, flags, amount, school)
 	-- target vanishing (the client clears it when the mob dies) or the XP
 	-- message that follows a kill. Until one of them says so, the hit waits.
 	-- A hit that is followed by another one did not kill.
-	if pendingHit then
+	if pendingHit and pendingHit.amount then
 		Remember(pendingHit.school, pendingHit.amount);
 	end
 	local hit = { school = school, amount = amount, time = GetTime() };
@@ -851,7 +903,9 @@ local function OnUnitCombat(unit, event, flags, amount, school)
 		else
 			pendingHit = nil;
 			Debug(unit, event, amount, "school " .. tostring(school), "alive");
-			Remember(school, amount);
+			if amount then
+				Remember(school, amount);
+			end
 		end
 	end);
 end
@@ -919,20 +973,23 @@ end
 local function MarkNewClips()
 	local first = db.knownClips == nil;
 	db.knownClips = db.knownClips or {};
-	-- The dodge pool came later: its first clips are learned, not new.
+	-- The dodge and kill pools came later: their first clips are learned, not new.
 	local firstDodge = first or not db.dodgeClipsKnown;
 	db.dodgeClipsKnown = true;
+	local firstKill = first or not db.killClipsKnown;
+	db.killClipsKnown = true;
 	-- The ara ara clips added on a player's request (1.16.0) are learned too:
 	-- the Ara ara group is how to hear them, so they don't start muted.
 	local firstAra = first or not db.araClipsKnown;
 	db.araClipsKnown = true;
 	for _, list in ipairs(ns.soundLists or {}) do
 		if list.set ~= "local" then
-			for _, kind in ipairs({ "crit", "small", "hurt", "dodge" }) do
+			for _, kind in ipairs({ "crit", "small", "hurt", "dodge", "kill" }) do
 				for _, path in ipairs(list[kind] or {}) do
 					if not db.knownClips[path] then
 						db.knownClips[path] = true;
 						local learned = first or kind == "dodge" and firstDodge
+							or kind == "kill" and firstKill
 							or kind == "hurt" and firstAra and ns.ClipGroup(list, kind, path) == "ara";
 						if not learned then
 							newClips[path] = true;
@@ -1057,6 +1114,10 @@ SlashCmdList.FOREVERUWU = function(msg)
 		end
 	elseif msg == "milestone" then
 		PlayMilestone(1000);
+	elseif msg == "kill" then
+		if not PlayKill() then
+			print("|cffff80c0Forever UwU|r: no kill sounds installed, or all of them are off under /uwu sounds.");
+		end
 	elseif msg == "emotes" then
 		ns.ToggleOptions("emotes");
 	elseif ns.emoteSounds and ns.emoteSounds[strmatch(msg, "^(%a+)")] then

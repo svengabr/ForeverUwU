@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.17.0
+
+- Killing blows get a sound, as asked for in the comments: when your hit kills your target, the uwu pack plays "PERFECT!", "victory!!", "very nice, sank you!", "nice!", "amazing!", "yay~!", "wow! yay!" or "yahooo~!", the MLG pack "Boom headshot", "Get noscoped", "Easy points", "Prepare to get rekt", "Headshot" or "Killing spree". The hitmarker pack ticks like on a crit. Pick the clips under `/uwu sounds` > **Kills**, or switch it all off with **Sound on killing blows** in the General tab. Test it with `/uwu kill`.
+- WoW: Forever hides the combat log from addons, so the addon guesses: your target dying right after your hit counts, which now and then includes a groupmate's kill. A killing hit that crit still counts as a crit.
+
 ## 1.16.0
 
 - Getting hurt is all ara ara now, as asked for in the comments: 26 new ones (Akeno, Shinobu's "ara ara~ sayonara", Kurumi, Yae Miko, Lisa, Kaguya-sama, Kronii, Fauna, Gura, Zeta, Biboo, Coco, Watame's "bad boy~ ara ara~", Ironmouse and a few mommies), 33 in all. They play right away, unlike other new sounds.
