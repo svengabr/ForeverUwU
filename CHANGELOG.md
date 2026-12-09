@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.16.0
 
 - Getting hurt is all ara ara now, as asked for in the comments: 26 new ones (Akeno, Shinobu's "ara ara~ sayonara", Kurumi, Yae Miko, Lisa, Kaguya-sama, Kronii, Fauna, Gura, Zeta, Biboo, Coco, Watame's "bad boy~ ara ara~", Ironmouse and a few mommies), 33 in all. They play right away, unlike other new sounds.
 - The hurt sounds under `/uwu sounds` come in two groups: **Ara ara** (on) and **Other hurt sounds** (kyaa, baka, itai, screams …), which is off like the non-uwu crit clips. If you had the addon before, this update switches it off once and says so in chat; switch it back on and it stays on. Dying plays an ara ara too while the group is off.
