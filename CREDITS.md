@@ -23,6 +23,12 @@ Neon Genesis Evangelion (Asuka), Toradora! (Taiga) and Azur Lane (Hammann), plus
 2.5 s from Moe Shop's "Look So Good", Leat'eq's "Tokyo", Kasane Teto and nya / kawaii meme songs. The same applies:
 all rights stay with their owners, and the clips are removed on request.
 
+More "ara ara" hurt sounds from myinstants.com (added on a player's request): Akeno (High School DxD), Shinobu
+(Demon Slayer), Kurumi (Date A Live), Yae Miko and Lisa (Genshin Impact), Kaguya-sama, Arashio (KanColle), the
+Haikyuu!! "ara ara gomen", hololive's Ouro Kronii, Ceres Fauna, Gawr Gura, Vestia Zeta, Koseki Bijou, Kiryu Coco and
+Tsunomaki Watame, Ironmouse, Lalabell Lullaby and anonymous "ara ara" / "mommy ara ara" / "ara ara uhuhu" clips. The
+same applies: all rights stay with their owners, and the clips are removed on request.
+
 The Hitmarker sound pack uses the hit marker tick and the Intervention sniper shot from Call of Duty: Modern Warfare 2
 (Activision / Infinity Ward), as shared on myinstants.com. The same applies: all rights stay with their owners, and
 the clips are removed on request.

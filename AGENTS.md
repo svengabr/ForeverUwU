@@ -33,7 +33,13 @@ the player targets themselves the `target` copy of each hit is skipped (`TargetI
   owo, hewwo; the only one on by default), `music` (explicit list), `miku` (`miku-*`), `hololive` (talent
   prefix), `nya` (nya, rawr, roar), else `anime`). `db.groupOff[id]` gates the pools on top of `db.muted`; each group
   gets its default once, players from before the groups are told once in chat. The Sounds tab shows a heading with
-  a checkbox per group. The hurt pool, other packs and local clips have no groups. Clips named uwu / owo that don't say it were renamed
+  a checkbox per group. The uwu pack's public hurt clips have two groups (added 2026-12-08, a CurseForge commenter
+  wanted only ara ara): `ara` (on; file name has "ara" as a word, so not kiara) and `hurtOther` (off by default like
+  the non-uwu crit groups; existing players get it switched off once and a chat line). The ara clips added then are
+  learned once (`db.araClipsKnown`) instead of starting muted as new. Eight old hurt clips named ara-ara that don't
+  say it (checked with Whisper large-v3) were renamed after their content, also in `RENAMED`. With `hurtOther` off,
+  `DEATH_CLIPS` (all non-ara) fall back to a random ara ara. The dodge pool, other packs and local clips have no
+  groups. Clips named uwu / owo that don't say it were renamed
   after their content (decided 2026-12-05); `RENAMED` in `ForeverUwU.lua` carries `db.muted` / `db.knownClips` over.
 - **Throttle:** a full crit uwu plays at most every `critCooldown` s (default 1.5); crits in between play a small
   uwu, at most every 0.2 s (`SMALL_GAP`). Hurt sounds have their own `hurtCooldown` (default 3 s) and also reset

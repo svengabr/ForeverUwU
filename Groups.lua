@@ -1,8 +1,9 @@
--- Clip groups of the uwu pack's crit (and small) clips. Only the real uwus and
--- owos play by default; the other groups are switched on in the Sounds tab
--- (db.groupOff, keyed by group id). A clip belongs to the first group whose
--- rule matches its file name; whatever matches none counts as an anime line.
--- The hurt pool, the other packs and local clips have no groups.
+-- Clip groups of the uwu pack's public clips. Crit (and small) clips: only the
+-- real uwus and owos play by default; the other groups are switched on in the
+-- Sounds tab (db.groupOff, keyed by group id). A clip belongs to the first
+-- group whose rule matches its file name; whatever matches none counts as an
+-- anime line. Hurt clips are either ara ara (on) or other hurt sounds (off).
+-- The dodge pool, the other packs and local clips have no groups.
 
 local _, ns = ...;
 
@@ -20,6 +21,11 @@ ns.CLIP_GROUPS = {
 		tip = "Short spoken Miku clips." },
 	{ id = "music", label = "Music bits",
 		tip = "Short rhythmic bits with music: nya ichi ni san, Moe Shop, Leat'eq's \"Tokyo\", Kasane Teto …" },
+	-- Groups of the hurt pool.
+	{ id = "ara", label = "Ara ara", on = true,
+		tip = "Every clip that says ara ara (or just ara)." },
+	{ id = "hurtOther", label = "Other hurt sounds",
+		tip = "Kyaa, itai, baka, screams, gasps and other angry or scared lines." },
 };
 
 local MUSIC = {
@@ -61,10 +67,24 @@ local function GroupOf(name)
 	return "anime";
 end
 
+-- "ara" as a word of the file name: ara-ara, akeno-ara-ara, biboo-ara, not kiara.
+local function HurtGroupOf(name)
+	if ("-" .. name .. "-"):find("%-ara%-") then
+		return "ara";
+	end
+	return "hurtOther";
+end
+
 -- The group of a clip in a sound list, or nil for clips without groups.
 function ns.ClipGroup(list, kind, path)
-	if (list.pack or "uwu") ~= "uwu" or list.set == "local" or (kind ~= "crit" and kind ~= "small") then
+	if (list.pack or "uwu") ~= "uwu" or list.set == "local" then
 		return nil;
 	end
-	return GroupOf(path:match("([^\\]+)%.ogg$") or path);
+	local name = path:match("([^\\]+)%.ogg$") or path;
+	if kind == "hurt" then
+		return HurtGroupOf(name);
+	elseif kind == "crit" or kind == "small" then
+		return GroupOf(name);
+	end
+	return nil;
 end

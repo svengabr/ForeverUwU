@@ -77,8 +77,8 @@ for _, name in ipairs({}) do
 	tinsert(DEFAULT_MUTED, ClipPath("small", name));
 end
 
--- Uwu pack clips renamed after they turned out not to say uwu: old
--- file name -> new one. A player's tick and "already seen" carry over, so they
+-- Uwu pack clips renamed after they turned out not to say uwu (crit, small)
+-- or ara ara (hurt): old file name -> new one. A player's tick and "already seen" carry over, so they
 -- don't come back as new sounds.
 local RENAMED = {
 	["uwu-06uIinDR_TE_01"] = "onii-chan-06uIinDR_TE_01",
@@ -98,6 +98,15 @@ local RENAMED = {
 	["miku-miku-uwu"] = "miku-miku",
 	["okay-okay-okay-uwu-vvDVZA_Ui24_23"] = "okay-okay-okay-vvDVZA_Ui24_23",
 	["zeta-uwee"] = "zeta-weee",
+	-- hurt (2026-12-08, checked with Whisper)
+	["ara-ara-2PWltC8uJvE_08"] = "are-are-2PWltC8uJvE_08",
+	["ara-ara-FY6cqHz06RI_10"] = "cute-FY6cqHz06RI_10",
+	["ara-ara-e3ayXKcX7CI_17"] = "gospozha-e3ayXKcX7CI_17",
+	["ara-ara-iDQDNjFht2o_45"] = "okaerinasai-iDQDNjFht2o_45",
+	["ara-ara-iDQDNjFht2o_46"] = "onii-sama-iDQDNjFht2o_46",
+	["ara-ara-iDQDNjFht2o_52"] = "iya-iDQDNjFht2o_52",
+	["ara-ara-scream-e3ayXKcX7CI_01"] = "ow-e3ayXKcX7CI_01",
+	["giggle-ara-ara-2PWltC8uJvE_09"] = "fufu-2PWltC8uJvE_09",
 };
 
 local db;
@@ -883,6 +892,7 @@ local frame = CreateFrame("Frame");
 local newClips, newCount, newEmoteCount = {}, 0, 0;
 -- Whether this login brought the clip groups to a player who had the addon.
 local groupsIntroduced = false;
+local hurtGroupsIntroduced = false;
 
 -- The same for emote clips, kept apart (db.knownEmoteClips) so the update
 -- that brings the Emotes tab doesn't take every emote clip for new.
@@ -912,13 +922,19 @@ local function MarkNewClips()
 	-- The dodge pool came later: its first clips are learned, not new.
 	local firstDodge = first or not db.dodgeClipsKnown;
 	db.dodgeClipsKnown = true;
+	-- The ara ara clips added on a player's request (1.16.0) are learned too:
+	-- the Ara ara group is how to hear them, so they don't start muted.
+	local firstAra = first or not db.araClipsKnown;
+	db.araClipsKnown = true;
 	for _, list in ipairs(ns.soundLists or {}) do
 		if list.set ~= "local" then
 			for _, kind in ipairs({ "crit", "small", "hurt", "dodge" }) do
 				for _, path in ipairs(list[kind] or {}) do
 					if not db.knownClips[path] then
 						db.knownClips[path] = true;
-						if not (first or kind == "dodge" and firstDodge) then
+						local learned = first or kind == "dodge" and firstDodge
+							or kind == "hurt" and firstAra and ns.ClipGroup(list, kind, path) == "ara";
+						if not learned then
 							newClips[path] = true;
 							-- Small uwus are cut from the crit clips.
 							if kind ~= "small" then
@@ -1016,10 +1032,11 @@ function ns.SetMuted(kind, path, muted)
 	bags[kind] = nil;
 end
 
--- A clip group (Groups.lua) switched on or off; it covers crit and small clips.
+-- A clip group (Groups.lua) switched on or off; it covers crit and small
+-- clips or hurt clips.
 function ns.SetGroupOff(group, off)
 	db.groupOff[group] = off and true or false;
-	bags.crit, bags.small = nil, nil;
+	bags.crit, bags.small, bags.hurt = nil, nil, nil;
 end
 
 SLASH_FOREVERUWU1 = "/uwu";
@@ -1112,6 +1129,8 @@ frame:SetScript("OnEvent", function(self, event, arg1, ...)
 			-- group starts as it should and a player's choice sticks. Players
 			-- from before the groups had every clip on and get told once.
 			groupsIntroduced = db.groupOff == nil and db.knownClips ~= nil;
+			-- The hurt groups came later (1.16.0) with other hurt sounds off.
+			hurtGroupsIntroduced = (db.groupOff == nil or db.groupOff.hurtOther == nil) and db.knownClips ~= nil;
 			db.groupOff = db.groupOff or {};
 			for _, group in ipairs(ns.CLIP_GROUPS or {}) do
 				if db.groupOff[group.id] == nil then
@@ -1119,7 +1138,7 @@ frame:SetScript("OnEvent", function(self, event, arg1, ...)
 				end
 			end
 			for old, new in pairs(RENAMED) do
-				for _, pool in ipairs({ "crit", "small" }) do
+				for _, pool in ipairs({ "crit", "small", "hurt" }) do
 					local from, to = ClipPath(pool, old), ClipPath(pool, new);
 					for _, saved in ipairs({ db.muted, db.knownClips or {} }) do
 						if saved[from] then
@@ -1154,6 +1173,9 @@ frame:SetScript("OnEvent", function(self, event, arg1, ...)
 		end
 		if groupsIntroduced and (db.pack == DEFAULT_PACK or db.pack == MIX) then
 			print("|cffff80c0Forever UwU|r: the uwu pack now plays only uwus and owos. Nya, anime lines, Hololive, Miku and music bits are still there: switch them on under /uwu sounds.");
+		end
+		if hurtGroupsIntroduced and (db.pack == DEFAULT_PACK or db.pack == MIX) then
+			print("|cffff80c0Forever UwU|r: getting hurt now plays only ara ara, with 26 new ones. Kyaa, baka, itai and the other hurt sounds are still there: switch on Other hurt sounds under /uwu sounds.");
 		end
 		if newEmoteCount > 0 and db.muteNewClips then
 			print(("|cffff80c0Forever UwU|r: %d new emote sound%s, switched off. Try them under /uwu emotes."):format(

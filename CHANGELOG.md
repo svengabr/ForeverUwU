@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Getting hurt is all ara ara now, as asked for in the comments: 26 new ones (Akeno, Shinobu's "ara ara~ sayonara", Kurumi, Yae Miko, Lisa, Kaguya-sama, Kronii, Fauna, Gura, Zeta, Biboo, Coco, Watame's "bad boy~ ara ara~", Ironmouse and a few mommies), 33 in all. They play right away, unlike other new sounds.
+- The hurt sounds under `/uwu sounds` come in two groups: **Ara ara** (on) and **Other hurt sounds** (kyaa, baka, itai, screams …), which is off like the non-uwu crit clips. If you had the addon before, this update switches it off once and says so in chat; switch it back on and it stays on. Dying plays an ara ara too while the group is off.
+- Eight hurt clips named "ara ara" that don't say it got names and captions that match what you hear ("are are", "cute!", "okaerinasai~", "onii-sama?", "ow!", "fufu~" …) and moved to **Other hurt sounds**. What you switched on or off stays that way.
+
 ## 1.15.0
 
 - Sounds for tanks: when you dodge or parry an attack, a teasing clip plays: "tehe~", "nice try~", "yare yare nanora~", "PARRY IT!" in the uwu pack, "Sike!", "You're too slow!", "Parry this, you filthy casual" and the ULTRAKILL parry in the MLG pack. The new **Tanking** section in the General tab switches dodge and parry on or off and sets how often they may play (by default every dodge and parry gets one). Pick the clips under `/uwu sounds` > **Tanking**. Test with `/uwu dodge` and `/uwu parry`.
