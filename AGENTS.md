@@ -167,6 +167,10 @@ sugoi, kawaii, baka …) and, as a deliberate exception to "no song excerpts", s
 (nya ichi ni san, Moe Shop, Leat'eq "Tokyo" …) in the crit pool; like every clip they are cut to 2.5 s. Long clips
 start at their chosen piece through `VOICE_START` in `build_sounds.py`. 49 Hololive clips followed (decided
 2026-12-04, a commenter asked for more): short lines only, nothing with "FAQ", swearing, lewd lines or insults. 23 Freesound clips (CC0 / CC BY) were tried and dropped as not good enough (`raw/unused/freesound/`).
+Western VTubers (decided 2026-12-12, a commenter asked for them): Shylily's purr and Filian's "poggy woggy" from
+myinstants, SmugAlana's "ara ara" cut from a YouTube clip; clips players send from Discord or elsewhere are not
+taken, only public sources that can be credited. A "gachi" pack was asked for and declined: the meme comes from adult
+films and most of its lines are lewd or profane.
 No sexually explicit sounds in the public set (CurseForge content rules).
 
 ## Rules

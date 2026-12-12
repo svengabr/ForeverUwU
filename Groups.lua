@@ -12,7 +12,7 @@ ns.CLIP_GROUPS = {
 	{ id = "uwu", label = "UwU & OwO", on = true,
 		tip = "The real thing: every clip that says uwu, owo or hewwo." },
 	{ id = "nya", label = "Nya & rawr",
-		tip = "Cat girl nyas, nyans and rawrs." },
+		tip = "Cat girl nyas, nyans, rawrs and purrs." },
 	{ id = "anime", label = "Anime lines",
 		tip = "Kawaii, sugoi, senpai, onii-chan, moe moe kyun, giggles and other short anime lines." },
 	{ id = "hololive", label = "Hololive",
@@ -61,7 +61,7 @@ local function GroupOf(name)
 			return "hololive";
 		end
 	end
-	if name:find("nya") or name:find("rawr") or name:find("roar") or name:find("kitten") then
+	if name:find("nya") or name:find("rawr") or name:find("purr") or name:find("roar") or name:find("kitten") then
 		return "nya";
 	end
 	return "anime";

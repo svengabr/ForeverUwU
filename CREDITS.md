@@ -6,7 +6,7 @@ The voice clips are popular anime and meme sound bites as shared on [myinstants.
 YouTube, trimmed, cut to 2.5 s, made mono and leveled to the same loudness for the addon. All rights stay with their
 owners; if you own one of these clips and want it removed, open an issue on GitHub and it will be taken out.
 
-Clips cut from YouTube: Hannah OwO, Pokimane, Ironmouse, Gawr Gura, Kobo Kanaeru, Neuro-sama, Kureiji Ollie,
+Clips cut from YouTube: Hannah OwO, Pokimane, Ironmouse, SmugAlana ("ara ara", from AbLE Clips' "SmugAlana's ARA-ARA Made Filian Go FERAL"), Gawr Gura, Kobo Kanaeru, Neuro-sama, Kureiji Ollie,
 "40 VTubers saying Ara Ara", Love Live! (Nico Nico Nii), Steins;Gate (Tuturu), Non Non Biyori (Nyanpasu),
 Demon Slayer (Shinobu), Kaguya-sama (Chika) and uwu / ara ara meme compilations.
 
@@ -19,7 +19,7 @@ Fubuki, Inugami Korone, Nekomata Okayu, Houshou Marine, Hoshimachi Suisei, Amane
 Yukihana Lamy, Omaru Polka, Akai Haato, Natsuiro Matsuri, Hakui Koyori, Uruha Rushia, Gawr Gura, Takanashi Kiara,
 Ceres Fauna, Ouro Kronii, Nanashi Mumei, Koseki Bijou, Raora Panthera, Vestia Zeta, Kobo Kanaeru), Blue Archive (Arona), Honkai: Star Rail
 (The Herta), Genshin Impact (Paimon), Kaguya-sama, Steins;Gate (Mayushii), Doki Doki Literature Club (Natsuki),
-Neon Genesis Evangelion (Asuka), Toradora! (Taiga) and Azur Lane (Hammann), plus short rhythmic bits of at most
+Neon Genesis Evangelion (Asuka), Toradora! (Taiga), Azur Lane (Hammann) and the VTubers Shylily ("rawr uwu", "purr") and Filian ("poggy woggy"), plus short rhythmic bits of at most
 2.5 s from Moe Shop's "Look So Good", Leat'eq's "Tokyo", Kasane Teto and nya / kawaii meme songs. The same applies:
 all rights stay with their owners, and the clips are removed on request.
 

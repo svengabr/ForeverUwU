@@ -4,7 +4,7 @@
 
 A silly little addon for **World of Warcraft: Forever**: every crit deserves an uwu.
 
-When you crit, a random anime uwu plays and a little "uwu~" pops up over your character. Only you see it. When you get crit or take a big hit, you get an angry uwu, an ara ara or a startled kyaa. Dodge or parry an attack and you get teased: "tehe~", "nice try~", "PARRY IT!" or, in the MLG pack, "Sike!" and "Too slow!" (test it with `/uwu dodge` and `/uwu parry`). Hatsune Miku drops by too. If the crits come fast, the addon plays small, quiet uwus in between so it doesn't turn into a wall of noise.
+When you crit, a random anime uwu plays and a little "uwu~" pops up over your character. Only you see it. When you get crit or take a big hit, you get an angry uwu, an ara ara or a startled kyaa. Dodge or parry an attack and you get teased: "tehe~", "nice try~", "PARRY IT!" or, in the MLG pack, "Sike!" and "Too slow!" (test it with `/uwu dodge` and `/uwu parry`); each of those clips can be set to play on a dodge, a parry or both. Hatsune Miku drops by too. If the crits come fast, the addon plays small, quiet uwus in between so it doesn't turn into a wall of noise.
 
 Not in the mood for uwus? Pick the **Hitmarker** sound pack. Your crits then tick like a hit marker in an old shooter, and a big hit on you cracks like a sniper rifle. Or go full montage parody with the **MLG** pack: air horns, "Damn son!", "Oh baby a triple!", "Headshot!" and "Godlike!" on your crits and "Emotional damage!" when you get hit. Can't decide? **Mix** throws all three packs together.
 

@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Dodge and parry can have their own sounds, as asked for in the comments: under `/uwu sounds` > **Tanking**, the button on the right of each clip picks whether it plays on a dodge, a parry or both. Clips named after a parry ("PARRY IT!", the ULTRAKILL parry, "Parry this, you filthy casual") now play on a parry only; the others still play on both.
+- More western VTubers, as asked for in the comments: Shylily's purr and Filian's "poggy woggy" join the crit clips (the purr under **Nya & rawr**, which now holds purrs too), SmugAlana's "ara ara" joins the **Ara ara** hurt sounds. Shylily's "rawr uwu" was already in.
 
 ## 1.17.0
 
