@@ -60,6 +60,14 @@ local PACK_STYLES = {
 		dodge = { text = { 0.3, 0.8, 1 }, scale = 0.9, alpha = 1, texts = { "SIKE", "MISSED", "NOPE", "TOO SLOW", "DODGED", "PARRY" } },
 		kill = { text = { 1, 0.85, 0.1 }, scale = 1.1, alpha = 1, texts = { "REKT", "GET REKT", "NO SCOPE", "EZ" } },
 	},
+	-- Gachimuchi: leather brown on a crit, red when the player is hit.
+	gachi = {
+		crit = { text = { 0.95, 0.6, 0.3 }, scale = 1, alpha = 1, texts = { "WOO!", "THAT'S POWER", "BOY NEXT DOOR", "DUNGEON MASTER", "MMM YES" } },
+		small = { text = { 0.95, 0.75, 0.5 }, scale = 0.55, alpha = 0.8, texts = { "mmm", "woo", "oh yeah" } },
+		hurt = { text = { 1, 0.25, 0.2 }, scale = 1.1, alpha = 1, texts = { "AAAH!", "OH SHIT", "SORRY" } },
+		dodge = { text = { 0.3, 0.8, 1 }, scale = 0.9, alpha = 1, texts = { "WOO!", "NOPE" } },
+		kill = { text = { 1, 0.85, 0.1 }, scale = 1.1, alpha = 1, texts = { "THANK YOU SIR", "THAT'S POWER" } },
+	},
 };
 local ICON_FADE = 0.2;
 

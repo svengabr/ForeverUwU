@@ -57,14 +57,25 @@ local CHANNEL = "Master";
 
 -- Sound packs, in the order of the options dropdown. Only the chosen one
 -- plays (db.pack), or all of them with MIX. Sound lists built before packs
--- existed carry no pack name and belong to the first one.
+-- existed carry no pack name and belong to the first one. mix: false keeps a
+-- pack out of MIX, so only a player who picks it on purpose hears it.
 local PACKS = {
 	{ id = "uwu", label = "UwU" },
 	{ id = "hitmarker", label = "Hitmarker" },
 	{ id = "mlg", label = "MLG" },
+	{ id = "gachi", label = "Gachi", mix = false },
 };
 local DEFAULT_PACK = PACKS[1].id;
 local MIX = "mix";
+
+local function InMix(pack)
+	for _, entry in ipairs(PACKS) do
+		if entry.id == pack then
+			return entry.mix ~= false;
+		end
+	end
+	return true;
+end
 
 -- Clips that ship switched off (players found them odd); they stay on the
 -- Sounds page to turn back on. Paths as in Sounds.lua; small uwus are cut from
@@ -149,7 +160,7 @@ local function Chosen(list)
 	for _, path in ipairs(list.kill or {}) do
 		clipPacks[path] = pack;
 	end
-	return db.pack == MIX or pack == db.pack;
+	return (db.pack == MIX and InMix(pack)) or pack == db.pack;
 end
 
 -- Shuffle bag per pool: every clip plays once before any clip repeats,
@@ -298,6 +309,7 @@ local MILESTONE_STEP = 10000;
 local MILESTONE_CLIPS = {
 	uwu = { "nico-nico-nii-T4iC52d-fVY_01", "kawaiii-vvDVZA_Ui24_06" },
 	mlg = { "air-horns", "air-horn" },
+	gachi = { "thats-power", "woo" },
 };
 local BIG = 1.4;
 
@@ -308,7 +320,7 @@ local function NamedClips(clips)
 	end
 	local all = {};
 	for _, pack in ipairs(PACKS) do
-		for _, name in ipairs(clips[pack.id] or {}) do
+		for _, name in ipairs(pack.mix ~= false and clips[pack.id] or {}) do
 			all[#all + 1] = name;
 		end
 	end
@@ -426,6 +438,7 @@ end
 local DEATH_CLIPS = {
 	uwu = { "thats-hurt-senpai", "polka-itai-306", "anime-girl-scream-17667" },
 	mlg = { "wasted", "mission-failed", "you-have-been-slain", "game-over" },
+	gachi = { "oh-shit-im-sorry", "aaaahhh" },
 };
 local DEATH_DELAY = 0.8;
 

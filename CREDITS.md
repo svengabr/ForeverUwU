@@ -51,6 +51,10 @@ only the two words, nothing after them. The crying on `/cry` ("Anime girl crying
 "yatta!" on `/cheer` ("yatta! kanade", "Rushia - YATTA!") are from myinstants.com too, named as they are there; the other emote sounds reuse
 clips listed above. All rights stay with their owners, and the clips are removed on request.
 
+The Gachi sound pack uses gachimuchi meme clips as shared on myinstants.com: lines of Billy Herrington and Van
+Darkholme and the remixes made from them ("Woo!", "That's power, son!", "Boy next door", "Dungeon master" …). All
+rights stay with their owners, and the clips are removed on request.
+
 ## Font
 
 The floating text uses [Mochiy Pop One](https://github.com/fontdasu/Mochiypop) by the Mochiypop Project Authors,

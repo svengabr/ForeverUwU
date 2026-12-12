@@ -18,6 +18,7 @@ local SHIFT = -12;
 local SAMPLES = {
 	uwu = { crit = "uwu~", small = "uwu", hurt = "kyaa!" },
 	mlg = { crit = "DAMN SON", small = "+10", hurt = "OOF" },
+	gachi = { crit = "WOO!", small = "mmm", hurt = "AAAH!" },
 };
 
 -- Each part: the option it shows, the options it also needs to show in game,

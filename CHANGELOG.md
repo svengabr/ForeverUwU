@@ -4,6 +4,7 @@
 
 - Dodge and parry can have their own sounds, as asked for in the comments: under `/uwu sounds` > **Tanking**, the button on the right of each clip picks whether it plays on a dodge, a parry or both. Clips named after a parry ("PARRY IT!", the ULTRAKILL parry, "Parry this, you filthy casual") now play on a parry only; the others still play on both.
 - More western VTubers, as asked for in the comments: Shylily's purr and Filian's "poggy woggy" join the crit clips (the purr under **Nya & rawr**, which now holds purrs too), SmugAlana's "ara ara" joins the **Ara ara** hurt sounds. Shylily's "rawr uwu" was already in.
+- New **Gachi** sound pack, as asked for in the comments: "Woo!", "That's power, son!", "Boy next door", "Dungeon master" and more on crits, Billy's screams and "Oh shit, I'm sorry" when you get hit, "Thank you sir!" on killing blows. It has crude and sexual lines, so **Mix** leaves it out: it only plays when you pick it under Sound pack.
 
 ## 1.17.0
 

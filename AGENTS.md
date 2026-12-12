@@ -169,9 +169,12 @@ start at their chosen piece through `VOICE_START` in `build_sounds.py`. 49 Holol
 2026-12-04, a commenter asked for more): short lines only, nothing with "FAQ", swearing, lewd lines or insults. 23 Freesound clips (CC0 / CC BY) were tried and dropped as not good enough (`raw/unused/freesound/`).
 Western VTubers (decided 2026-12-12, a commenter asked for them): Shylily's purr and Filian's "poggy woggy" from
 myinstants, SmugAlana's "ara ara" cut from a YouTube clip; clips players send from Discord or elsewhere are not
-taken, only public sources that can be credited. A "gachi" pack was asked for and declined: the meme comes from adult
-films and most of its lines are lewd or profane.
-No sexually explicit sounds in the public set (CurseForge content rules).
+taken, only public sources that can be credited.
+No sexually explicit sounds in the public set (CurseForge content rules), with one exception: the **Gachi** pack
+(decided 2026-12-12, a commenter asked for it; the maintainer picked every clip and chose to ship the crude and
+sexual lines too, knowing CurseForge may object). Its clips are gachimuchi memes from myinstants
+(`raw/public/gachi/`), it is marked `mix = false` in `PACKS` so Mix never plays it, and its tooltip and the README
+say it has crude and sexual lines.
 
 ## Rules
 

@@ -44,7 +44,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 POOLS = ("crit", "hurt", "small", "dodge", "kill")
 # The first pack is the default one and keeps the folders without a pack name.
-PACKS = ("uwu", "hitmarker", "mlg")
+PACKS = ("uwu", "hitmarker", "mlg", "gachi")
 RAW_EXT = {".wav", ".mp3", ".ogg", ".m4a", ".flac", ".webm", ".opus", ".aac"}
 SETS = {
     "public": (ROOT / "raw" / "public", ROOT / "sounds", ROOT / "Sounds.lua"),
@@ -76,6 +76,7 @@ VOICE_START = {
     "chu-kawaii": 10.0,
     "koyori-coyote": 3.93,
     "fauna-hug": 2.5,
+    "scream": 10.2,
 }
 NORMALIZE = "loudnorm=I=-16:TP=-1.5:LRA=11"
 # A crit uwu must not ring on through the next fight: at most 2.5 s, faded out.
