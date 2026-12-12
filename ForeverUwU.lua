@@ -163,12 +163,26 @@ local function GroupOn(list, kind, path)
 	return not (group and db.groupOff[group]);
 end
 
+-- Whether a clip of the dodge pool plays on a dodge, a parry or both
+-- ("dodge", "parry", "both"). The player's choice in Sounds > Tanking
+-- (db.tankUse, keyed by path) wins; without one, clips named after a parry
+-- play on a parry only.
+local function TankUse(path)
+	return db.tankUse[path] or (strfind(strlower(path), "parry", 1, true) and "parry" or "both");
+end
+
+-- The dodge pool serves two bags: "dodge" and "parry", each with the clips
+-- meant for it.
 local function Pool(kind)
 	local pool = {};
+	local source, skip = kind, nil;
+	if kind == "dodge" or kind == "parry" then
+		source, skip = "dodge", kind == "dodge" and "parry" or "dodge";
+	end
 	for _, list in ipairs(ns.soundLists or {}) do
 		if Chosen(list) then
-			for _, path in ipairs(list[kind] or {}) do
-				if not db.muted[path] and GroupOn(list, kind, path) then
+			for _, path in ipairs(list[source] or {}) do
+				if not db.muted[path] and GroupOn(list, source, path) and not (skip and TankUse(path) == skip) then
 					pool[#pool + 1] = path;
 				end
 			end
@@ -380,8 +394,8 @@ local function OnHurt()
 	end
 end
 
--- The player dodged or parried: a clip of the dodge pool (it serves both),
--- else a small uwu (the hitmarker pack has no dodge clips). At most every
+-- The player dodged or parried: a clip of the dodge pool meant for it
+-- (TankUse), else a small uwu (the hitmarker pack has no dodge clips). At most every
 -- db.dodgeCooldown s; even at 0, DODGE_GAP keeps two in the same moment from
 -- stacking.
 local DODGE_GAP = SMALL_GAP;
@@ -395,7 +409,7 @@ local function OnDodge(switch, test)
 			return;
 		end
 	end
-	local kind, path = "dodge", NextSound("dodge");
+	local kind, path = "dodge", NextSound(switch);
 	if not path then
 		kind, path = "small", NextSound("small");
 	end
@@ -1087,6 +1101,17 @@ function ns.SetMuted(kind, path, muted)
 	db.muted[path] = muted or nil;
 	-- The current round may still hold the clip, or lack it.
 	bags[kind] = nil;
+	if kind == "dodge" then
+		bags.parry = nil;
+	end
+end
+
+ns.TankUse = TankUse;
+
+-- A clip of the dodge pool set to play on a dodge, a parry or both.
+function ns.SetTankUse(path, use)
+	db.tankUse[path] = use;
+	bags.dodge, bags.parry = nil, nil;
 end
 
 -- A clip group (Groups.lua) switched on or off; it covers crit and small
@@ -1177,6 +1202,7 @@ frame:SetScript("OnEvent", function(self, event, arg1, ...)
 			end
 			-- A table can't live in DEFAULTS: the copy would share it.
 			db.muted = db.muted or {};
+			db.tankUse = db.tankUse or {};
 			-- Clips that ship switched off: muted once per clip, so a player
 			-- who turns one back on under /uwu sounds keeps it on.
 			db.mutedDefaults = db.mutedDefaults or {};

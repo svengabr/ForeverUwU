@@ -119,7 +119,11 @@ the player targets themselves the `target` copy of each hit is skipped (`TargetI
   instead of muting them as new. Hits of unknown (secret) amount still count as killing blows, just never as crits.
   `/uwu kill` tests it.
 - **Dodge, parry** (`dodge`, `parry`, both default on): `UNIT_COMBAT` for `player` with event `DODGE` / `PARRY` plays
-  a clip of the `dodge` pool, which serves both (its own shuffle bag, a **Tanking** button in the Sounds tab, floating look `dodge` in `Bubble.lua`), else a small uwu
+  a clip of the `dodge` pool, which serves both through two shuffle bags, `dodge` and `parry` (added 2026-12-09, a
+  CurseForge commenter wanted "PARRY IT!" on parries only): `TankUse` says per clip "dodge", "parry" or "both", the
+  player's pick (`db.tankUse`, keyed by path, a button on each clip row of **Tanking** in the Sounds tab) or, without
+  one, "parry" for file names with "parry" and "both" for the rest. Floating look `dodge` in `Bubble.lua`; with no
+  clip for the event a small uwu plays
   (the hitmarker pack has no dodge clips). The pool's clips are copies of uwu / MLG clips in `raw/public/dodge/` and
   `raw/public/mlg/dodge/` plus myinstants dodge / parry lines (added 2026-12-05: "nice try", "yare yare nanora",
   "PARRY IT!", Ultrakill parry, Sonic "too slow", "not today" …); the first login with the pool learns its clips (`db.dodgeClipsKnown`) instead of muting

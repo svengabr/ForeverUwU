@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Dodge and parry can have their own sounds, as asked for in the comments: under `/uwu sounds` > **Tanking**, the button on the right of each clip picks whether it plays on a dodge, a parry or both. Clips named after a parry ("PARRY IT!", the ULTRAKILL parry, "Parry this, you filthy casual") now play on a parry only; the others still play on both.
+
 ## 1.17.0
 
 - Killing blows get a sound, as asked for in the comments: when your hit kills your target, the uwu pack plays "PERFECT!", "victory!!", "very nice, sank you!", "nice!", "amazing!", "yay~!", "wow! yay!" or "yahooo~!", the MLG pack "Boom headshot", "Get noscoped", "Easy points", "Prepare to get rekt", "Headshot" or "Killing spree". The hitmarker pack ticks like on a crit. Pick the clips under `/uwu sounds` > **Kills**, or switch it all off with **Sound on killing blows** in the General tab. Test it with `/uwu kill`.

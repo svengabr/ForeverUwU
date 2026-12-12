@@ -354,7 +354,7 @@ local POOLS = {
 	{ kind = "crit", label = "UwU", tip = "The full uwu on a crit." },
 	{ kind = "small", label = "Small", tip = "The short quiet uwu when crits come faster than the cooldown." },
 	{ kind = "hurt", label = "Ouch", tip = "The angry uwu or ara ara when you get hit hard." },
-	{ kind = "dodge", label = "Tanking", tip = "The teasing clip when you dodge or parry an attack (Tanking in the General tab)." },
+	{ kind = "dodge", label = "Tanking", tip = "The teasing clip when you dodge or parry an attack (Tanking in the General tab). The button on the right of each clip picks whether it plays on a dodge, a parry or both." },
 	{ kind = "kill", label = "Kills", tip = "The clip when your hit kills your target (Sound on killing blows in the General tab)." },
 };
 
@@ -427,6 +427,10 @@ local function NameClips(clips)
 	end);
 	return clips;
 end
+
+-- The Tanking clips' "plays on" button: the order a click goes through.
+local TANK_NEXT = { both = "dodge", dodge = "parry", parry = "both" };
+local TANK_LABELS = { both = "Both", dodge = "Dodge", parry = "Parry" };
 
 local function BuildSounds(panel)
 	local kind = "crit";
@@ -530,6 +534,15 @@ local function BuildSounds(panel)
 		row.play:SetScript("OnClick", function()
 			ns.PlayPath(kind, row.path);
 		end);
+		-- Tanking only: whether the clip plays on a dodge, a parry or both.
+		row.use = Button(row, "", 64, function()
+			ns.SetTankUse(row.path, TANK_NEXT[ns.TankUse(row.path)]);
+			panel:Refresh();
+		end);
+		row.use:SetHeight(18);
+		row.use:SetPoint("RIGHT", row, "RIGHT", -6, 0);
+		Tooltip(row.use, "Plays on",
+			"Click to switch between both, dodge only and parry only. Clips named after a parry start as parry only.");
 		row.label = Text(row, "GameFontHighlight");
 		row.label:SetPoint("LEFT", row.play, "RIGHT", 6, 0);
 		row.label:SetPoint("RIGHT", row, "RIGHT", -6, 0);
@@ -585,6 +598,7 @@ local function BuildSounds(panel)
 				row.check:SetPoint("LEFT", 4, 0);
 				row.check:SetChecked(not off);
 				row.play:Hide();
+				row.use:Hide();
 				row.label:SetPoint("LEFT", row.check, "RIGHT", 4, 0);
 				row.label:SetFontObject("GameFontNormal");
 				row.label:SetText(entry.group.label);
@@ -614,6 +628,14 @@ local function BuildSounds(panel)
 				row.label:SetText(label);
 				row.label:SetAlpha((muted or groupOff) and 0.45 or 1);
 				row.count:Hide();
+				if kind == "dodge" then
+					row.use:SetText(TANK_LABELS[ns.TankUse(clip.path)]);
+					row.use:Show();
+					row.label:SetPoint("RIGHT", row.use, "LEFT", -6, 0);
+				else
+					row.use:Hide();
+					row.label:SetPoint("RIGHT", row, "RIGHT", -6, 0);
+				end
 			end
 		end
 		for i = #entries + 1, #rows do
