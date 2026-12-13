@@ -6,7 +6,7 @@ named in a Lua file. Two sets exist:
   public  raw/public/<pool>/*  ->  sounds/<level>/<pool>/*.ogg        + Sounds.lua
   local   raw/local/<pool>/*   ->  sounds/local/<level>/<pool>/*.ogg  + SoundsLocal.lua
 
-Pools are crit, hurt, small, dodge (the clip when the player dodges) and kill (a killing blow). The public set ships on CurseForge; the local
+Pools are crit, hurt, small, dodge (the clip when the player dodges), kill (a killing blow) and streak (a song that loops through a crit streak, OIIA pack only, not cut to 2.5 s). The public set ships on CurseForge; the local
 set (git-ignored, never packaged) holds clips that may not be redistributed.
 
 A set holds one list per sound pack (PACKS); the player picks the pack in the
@@ -42,9 +42,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-POOLS = ("crit", "hurt", "small", "dodge", "kill")
+POOLS = ("crit", "hurt", "small", "dodge", "kill", "streak")
 # The first pack is the default one and keeps the folders without a pack name.
-PACKS = ("uwu", "hitmarker", "mlg", "gachi")
+PACKS = ("uwu", "hitmarker", "mlg", "gachi", "oiia")
 RAW_EXT = {".wav", ".mp3", ".ogg", ".m4a", ".flac", ".webm", ".opus", ".aac"}
 SETS = {
     "public": (ROOT / "raw" / "public", ROOT / "sounds", ROOT / "Sounds.lua"),
@@ -81,6 +81,10 @@ VOICE_START = {
 NORMALIZE = "loudnorm=I=-16:TP=-1.5:LRA=11"
 # A crit uwu must not ring on through the next fight: at most 2.5 s, faded out.
 CAP = "atrim=0:2.5,afade=t=out:st=2.1:d=0.4"
+# Streak songs loop while a crit streak lasts (Streak.lua), so they keep their
+# length. A song can be cut to the piece that loops: raw clip name -> (start,
+# length) in seconds.
+LOOP = {}
 # Small uwu: first 0.7 s, faded out, about 12 dB under a full one.
 SMALL = "atrim=0:0.7,afade=t=out:st=0.5:d=0.2,volume=-12dB"
 # Keep in sync with VOLUME_LEVELS in ForeverUwU.lua.
@@ -124,6 +128,16 @@ def trim(src):
     )
 
 
+def master(src, pool):
+    """The ffmpeg filters for a clip's full-volume master."""
+    if pool == "streak":
+        cut = LOOP.get(src.stem)
+        if cut:
+            return f"atrim=start={cut[0]}:duration={cut[1]},asetpts=PTS-STARTPTS,{NORMALIZE}"
+        return f"{trim(src)},{NORMALIZE}"
+    return f"{trim(src)},{CAP},{NORMALIZE}"
+
+
 def build_pack(raw_dir, out_dir):
     """Renders one pack of one set; returns the clip names per pool."""
     work = out_dir / "_full"
@@ -136,7 +150,7 @@ def build_pack(raw_dir, out_dir):
     for pool in POOLS:
         sources = sorted(p for p in (raw_dir / pool).glob("*") if p.suffix.lower() in RAW_EXT)
         for src in sources:
-            ffmpeg(src, work / pool / (src.stem + ".ogg"), f"{trim(src)},{CAP},{NORMALIZE}")
+            ffmpeg(src, work / pool / (src.stem + ".ogg"), master(src, pool))
         names[pool] = [src.stem + ".ogg" for src in sources]
     if not names["small"]:
         for clip in names["crit"]:
