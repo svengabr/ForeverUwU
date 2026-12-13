@@ -145,7 +145,10 @@ the player targets themselves the `target` copy of each hit is skipped (`TargetI
   (+3 fps per crit, max 60), and a clip of the pack's `streak` pool loops (`PlaySoundFile` handle, restarted on
   `SOUNDKIT_FINISHED` or when `C_Sound.IsPlaying` says it ran out, `StopSound` with a 0.3 s fade at the end). It ends 4 s after the last crit, on death, on a
   pack change or when a gate closes (checked every 0.25 s). Over the song the short crit / small clips and the dodge
-  small fallback stay quiet (with every song muted the cat still goes wild and they play); milestone, hurt, kill and death clips play over it, and a killing crit feeds the
+  small fallback stay quiet (with every song muted the cat still goes wild and they play). While the song plays no
+  other clip plays at all (decided 2026-12-13, the maintainer wants the long song uninterrupted): `PlayPath` and
+  `PlayEmotePath` keep quiet and only the floating text shows; dying ends the streak first, so the death clip
+  plays. A killing crit feeds the
   streak. `bubbles` off hides the cat, the song still plays. `/uwu streak` starts a test streak whatever the
   options say (not without a song to play). The song is stopped on `PLAYER_LOGOUT` too, since a reload drops its
   handle. On the Sounds page a streak song plays through `ns.PreviewSong`: one at a time, a second click or closing

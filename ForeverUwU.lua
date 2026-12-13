@@ -255,10 +255,15 @@ end
 -- scale override the clip's caption and the size of the floating text. spot:
 -- where the text shows; it follows the event, not the clip, so a dodge that
 -- falls back to a small uwu still shows at the tanking spot.
+-- While an OIIA streak's song plays (Streak.lua) nothing talks over it: the
+-- floating text still shows, the clip stays quiet.
 local function PlayPath(kind, path, pack, count, text, scale, spot)
 	if db.bubbles then
 		local pos = db.bubblePos[spot or SPOT_OF[kind] or "crit"];
 		ns.ShowBubble(kind, pos.x, pos.y, pack or clipPacks[path or ""] or db.pack, db.bubbleCount and count or nil, path, text, scale);
+	end
+	if path and ns.StreakActive() then
+		return true;
 	end
 	if path then
 		PlaySoundFile(path:format(db.volume), CHANNEL);
@@ -373,7 +378,7 @@ local function PlayCrit(count)
 	end
 	local now = GetTime();
 	-- An OIIA streak (Streak.lua) plays its song instead of the short clips;
-	-- a milestone still cheers over it.
+	-- a milestone still shows its big popup (its clip keeps quiet, PlayPath).
 	local streak = ns.StreakCrit(now);
 	if db.milestones and IsMilestone(count) then
 		lastCrit = now;
@@ -672,6 +677,9 @@ end
 -- One clip of an emote, at a side: -1 far left .. 1 far right, nil for the
 -- middle.
 local function PlayEmotePath(path, side)
+	if ns.StreakActive() then
+		return;
+	end
 	PlaySoundFile(path:format(db.volume, EmotePan(side)), CHANNEL);
 end
 
