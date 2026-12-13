@@ -25,6 +25,10 @@ local SHRINK = 0.3;
 local KICK = 0.15;
 local KICK_DECAY = 6;
 local FADE_OUT_MS = 300;
+-- Like in the meme, the cat stops now and then and stands still facing the
+-- camera (textures/oiia-stand.tga): SPIN_TIME s spinning, STAND_TIME s standing.
+local SPIN_TIME = 2.5;
+local STAND_TIME = 0.8;
 local CHANNEL = "Master";
 
 local recent = {};
@@ -45,9 +49,15 @@ end
 local function OnUpdate(self, elapsed)
 	self.age = self.age + elapsed;
 	self.kick = self.kick * math.max(0, 1 - KICK_DECAY * elapsed);
-	local fps = math.min(MAX_FPS, BASE_FPS + FPS_STEP * extra);
-	self.phase = self.phase + elapsed * fps;
-	ns.SetFlipFrame(self.icon, self.flipbook, math.floor(self.phase));
+	self.cycle = self.cycle + elapsed;
+	local standing = self.cycle % (SPIN_TIME + STAND_TIME) >= SPIN_TIME;
+	self.icon:SetShown(not standing);
+	self.stand:SetShown(standing);
+	if not standing then
+		local fps = math.min(MAX_FPS, BASE_FPS + FPS_STEP * extra);
+		self.phase = self.phase + elapsed * fps;
+		ns.SetFlipFrame(self.icon, self.flipbook, math.floor(self.phase));
+	end
 	-- Floating text switched off mid-streak: the cat goes, the song stays.
 	if not self.leaving and not ns.db.bubbles then
 		self:Hide();
@@ -84,6 +94,10 @@ local function CreateCat()
 	f.icon = f:CreateTexture(nil, "ARTWORK");
 	f.icon:SetAllPoints();
 	f.icon:SetTexture(ns.BUBBLE_MEDIA .. "textures\\oiia");
+	f.stand = f:CreateTexture(nil, "ARTWORK");
+	f.stand:SetAllPoints();
+	f.stand:SetTexture(ns.BUBBLE_MEDIA .. "textures\\oiia-stand");
+	f.stand:Hide();
 	f:SetScript("OnUpdate", OnUpdate);
 	return f;
 end
@@ -95,7 +109,7 @@ local function ShowCat()
 	end
 	cat = cat or CreateCat();
 	cat.flipbook = flipbook;
-	cat.age, cat.phase, cat.kick = 0, 0, 0;
+	cat.age, cat.phase, cat.kick, cat.cycle = 0, 0, 0, 0;
 	cat.leaving = false;
 	cat:Show();
 end
