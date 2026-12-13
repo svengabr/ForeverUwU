@@ -143,7 +143,8 @@ the player targets themselves the `target` copy of each hit is skipped (`TargetI
   (default on, its checkbox shows in the General tab only then), `crit` on and not silenced (`ns.StreakAllowed`),
   3 crits within 5 s start a streak: the cat stays at the crit spot, grows (+0.1 per crit, max 2.5) and spins faster
   (+3 fps per crit, max 60; every 2.5 s of spinning it stands still for 0.5 s facing the camera, like in the meme,
-  `textures/oiia-stand.tga`, frame 70 of the same video, same crop), and a clip of the pack's `streak` pool loops (`PlaySoundFile` handle, restarted on
+  `textures/oiia-stand.tga`, frame 70 of the same video, same crop; 7 s into the streak a disco glow, the same
+  pictures added on top in a smoothly cycling rainbow color, no strobe for photosensitive players), and a clip of the pack's `streak` pool loops (`PlaySoundFile` handle, restarted on
   `SOUNDKIT_FINISHED` or when `C_Sound.IsPlaying` says it ran out, `StopSound` with a 0.3 s fade at the end). It ends 4 s after the last crit, on death, on a
   pack change or when a gate closes (checked every 0.25 s). Over the song the short crit / small clips and the dodge
   small fallback stay quiet (with every song muted the cat still goes wild and they play). While the song plays no

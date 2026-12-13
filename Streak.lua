@@ -29,11 +29,18 @@ local FADE_OUT_MS = 300;
 -- camera (textures/oiia-stand.tga): SPIN_TIME s spinning, STAND_TIME s standing.
 local SPIN_TIME = 2.5;
 local STAND_TIME = 0.5;
+-- Disco: DISCO_AFTER s into a streak a colored glow (the cat drawn again,
+-- added on top) runs through the rainbow, DISCO_SPEED turns a second. Smooth,
+-- no strobe: flashing light can trouble photosensitive players.
+local DISCO_AFTER = 7;
+local DISCO_SPEED = 0.8;
+local DISCO_ALPHA = 0.65;
+local DISCO_FADE_IN = 0.5;
 local CHANNEL = "Master";
 
 local recent = {};
 local active, testing = false, false;
-local extra, lastCrit = 0, 0;
+local extra, lastCrit, startTime = 0, 0, 0;
 local handle, ticker;
 local cat;
 
@@ -44,6 +51,24 @@ end
 
 local function TargetScale()
 	return math.min(MAX_SCALE, 1 + GROW * extra);
+end
+
+-- Hue 0..1 to a full-brightness color.
+local function Rainbow(hue)
+	local h = (hue % 1) * 6;
+	local x = 1 - math.abs(h % 2 - 1);
+	if h < 1 then
+		return 1, x, 0;
+	elseif h < 2 then
+		return x, 1, 0;
+	elseif h < 3 then
+		return 0, 1, x;
+	elseif h < 4 then
+		return 0, x, 1;
+	elseif h < 5 then
+		return x, 0, 1;
+	end
+	return 1, 0, x;
 end
 
 local function OnUpdate(self, elapsed)
@@ -57,6 +82,18 @@ local function OnUpdate(self, elapsed)
 		local fps = math.min(MAX_FPS, BASE_FPS + FPS_STEP * extra);
 		self.phase = self.phase + elapsed * fps;
 		ns.SetFlipFrame(self.icon, self.flipbook, math.floor(self.phase));
+		ns.SetFlipFrame(self.discoSpin, self.flipbook, math.floor(self.phase));
+	end
+	local disco = active and GetTime() - startTime - DISCO_AFTER;
+	if disco and disco >= 0 then
+		local r, g, b = Rainbow(disco * DISCO_SPEED);
+		local glow = (standing and self.discoStand or self.discoSpin);
+		glow:SetVertexColor(r, g, b, DISCO_ALPHA * math.min(1, disco / DISCO_FADE_IN));
+		self.discoSpin:SetShown(not standing);
+		self.discoStand:SetShown(standing);
+	else
+		self.discoSpin:Hide();
+		self.discoStand:Hide();
 	end
 	-- Floating text switched off mid-streak: the cat goes, the song stays.
 	if not self.leaving and not ns.db.bubbles then
@@ -98,6 +135,17 @@ local function CreateCat()
 	f.stand:SetAllPoints();
 	f.stand:SetTexture(ns.BUBBLE_MEDIA .. "textures\\oiia-stand");
 	f.stand:Hide();
+	-- The disco glow: the same pictures again, their color added on top.
+	f.discoSpin = f:CreateTexture(nil, "OVERLAY");
+	f.discoSpin:SetAllPoints();
+	f.discoSpin:SetTexture(ns.BUBBLE_MEDIA .. "textures\\oiia");
+	f.discoSpin:SetBlendMode("ADD");
+	f.discoSpin:Hide();
+	f.discoStand = f:CreateTexture(nil, "OVERLAY");
+	f.discoStand:SetAllPoints();
+	f.discoStand:SetTexture(ns.BUBBLE_MEDIA .. "textures\\oiia-stand");
+	f.discoStand:SetBlendMode("ADD");
+	f.discoStand:Hide();
 	f:SetScript("OnUpdate", OnUpdate);
 	return f;
 end
@@ -161,6 +209,7 @@ local function Start(now, songStarted)
 	active = true;
 	extra = 0;
 	lastCrit = now;
+	startTime = now;
 	wipe(recent);
 	if not songStarted then
 		PlaySong();
