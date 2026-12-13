@@ -22,8 +22,6 @@ local DEFAULTS = {
 	volume = 60,
 	pack = "uwu",
 	bubbles = true,
-	bubbleX = 40,
-	bubbleY = 140,
 	-- The crit count under the floating text, and the counter box on screen.
 	bubbleCount = false,
 	counter = false,
@@ -45,6 +43,13 @@ local DEFAULTS = {
 	-- Sounds page doesn't have to go through it again.
 	muteNewClips = true,
 };
+
+-- The floating text has a spot per kind of event, kept as an offset from the
+-- screen center in db.bubblePos (Placer.lua drags them). Small uwus and
+-- milestones share the crit spot, death the hurt spot.
+local BUBBLE_X, BUBBLE_Y = 40, 140;
+local SPOTS = { "crit", "hurt", "tank", "kill" };
+local SPOT_OF = { crit = "crit", small = "crit", hurt = "hurt", dodge = "tank", kill = "kill" };
 
 -- PlaySoundFile has no volume argument, so tools/build_sounds.py renders every
 -- clip once per level and the sound lists hold a %d for the level.
@@ -227,10 +232,13 @@ local function NextSound(kind)
 end
 
 -- count: the crit count to show under the floating text, if any; text and
--- scale override the clip's caption and the size of the floating text.
-local function PlayPath(kind, path, pack, count, text, scale)
+-- scale override the clip's caption and the size of the floating text. spot:
+-- where the text shows; it follows the event, not the clip, so a dodge that
+-- falls back to a small uwu still shows at the tanking spot.
+local function PlayPath(kind, path, pack, count, text, scale, spot)
 	if db.bubbles then
-		ns.ShowBubble(kind, db.bubbleX, db.bubbleY, pack or clipPacks[path or ""] or db.pack, db.bubbleCount and count or nil, path, text, scale);
+		local pos = db.bubblePos[spot or SPOT_OF[kind] or "crit"];
+		ns.ShowBubble(kind, pos.x, pos.y, pack or clipPacks[path or ""] or db.pack, db.bubbleCount and count or nil, path, text, scale);
 	end
 	if path then
 		PlaySoundFile(path:format(db.volume), CHANNEL);
@@ -378,7 +386,7 @@ local function PlayKill(count)
 	local now = GetTime();
 	lastCrit = now;
 	lastSmall = now;
-	return PlayPath(kind, path, nil, count);
+	return PlayPath(kind, path, nil, count, nil, nil, "kill");
 end
 
 -- crit: whether the killing hit looks like a crit (it never carries the
@@ -430,7 +438,7 @@ local function OnDodge(switch, test)
 	end
 	lastDodge = now;
 	lastSmall = now;
-	return PlayPath(kind, path);
+	return PlayPath(kind, path, nil, nil, nil, nil, "tank");
 end
 
 -- The player died: a fitting clip of the hurt pool, after the hurt sound of
@@ -1045,6 +1053,19 @@ ns.Play = Play;
 ns.PlayPath = PlayPath;
 ns.PlayEmote = PlayEmote;
 ns.PlayEmotePath = PlayEmotePath;
+ns.SPOTS = SPOTS;
+ns.SPOT_LABELS = { crit = "Crit", hurt = "Hurt", tank = "Tanking", kill = "Kill" };
+
+-- The floating text spot of a kind (crit, small, hurt, dodge, kill).
+function ns.SpotOf(kind)
+	return SPOT_OF[kind] or "crit";
+end
+
+function ns.ResetBubblePositions()
+	for _, spot in ipairs(SPOTS) do
+		db.bubblePos[spot] = { x = BUBBLE_X, y = BUBBLE_Y };
+	end
+end
 
 -- An emote switched on or off as a whole in the Emotes tab.
 function ns.SetEmoteOff(emote, off)
@@ -1207,6 +1228,18 @@ frame:SetScript("OnEvent", function(self, event, arg1, ...)
 					db.emotes = db.spit;
 				end
 				db.spit = nil;
+			end
+			-- One text position became one per spot (1.19.0): every spot starts
+			-- where the single text was, so nothing moves on the update.
+			if db.bubblePos == nil then
+				db.bubblePos = {};
+				for _, spot in ipairs(SPOTS) do
+					db.bubblePos[spot] = { x = db.bubbleX or BUBBLE_X, y = db.bubbleY or BUBBLE_Y };
+				end
+			end
+			db.bubbleX, db.bubbleY = nil, nil;
+			for _, spot in ipairs(SPOTS) do
+				db.bubblePos[spot] = db.bubblePos[spot] or { x = BUBBLE_X, y = BUBBLE_Y };
 			end
 			for key, value in pairs(DEFAULTS) do
 				if db[key] == nil then
