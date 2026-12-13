@@ -136,6 +136,11 @@ local function Fill(part, pack)
 		if icon then
 			part.icon:SetTexture(ns.BUBBLE_MEDIA .. "textures\\" .. icon);
 			part.icon:SetVertexColor(unpack(style.text));
+			if style.flipbook then
+				ns.SetFlipFrame(part.icon, style.flipbook, 0);
+			else
+				part.icon:SetTexCoord(0, 1, 0, 1);
+			end
 		end
 	end
 	part.text:SetText(text);

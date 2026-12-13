@@ -33,6 +33,10 @@ local STYLES = {
 	kill = { text = { 1, 0.8, 0.25 }, scale = 1.1, alpha = 1, heart = true },
 };
 
+-- A flipbook icon: frames in a texture of cols columns, read left to right,
+-- top to bottom, shown fps frames a second.
+local OIIA_FLIP = { frames = 16, cols = 4, rows = 4, fps = 30 };
+
 -- Sound packs other than the uwu one bring their own look. A style with an
 -- icon shows that texture instead of a text; lifetime and rise override the
 -- floating of the uwu text. The hitmarker flashes in place like the one in
@@ -60,6 +64,16 @@ local PACK_STYLES = {
 		dodge = { text = { 0.3, 0.8, 1 }, scale = 0.9, alpha = 1, texts = { "SIKE", "MISSED", "NOPE", "TOO SLOW", "DODGED", "PARRY" } },
 		kill = { text = { 1, 0.85, 0.1 }, scale = 1.1, alpha = 1, texts = { "REKT", "GET REKT", "NO SCOPE", "EZ" } },
 	},
+	-- The OIIA OIIA spinning cat (textures/oiia.tga, 16 frames of three turns
+	-- cut from a green-screen video by tools/build_oiia.py) in place of the text,
+	-- in its own colors; red when the player is hit.
+	oiia = {
+		crit = { text = { 1, 1, 1 }, scale = 1, alpha = 1, icon = "oiia", iconSize = 96, flipbook = OIIA_FLIP, lifetime = 1.2, rise = 20 },
+		small = { text = { 1, 1, 1 }, scale = 0.6, alpha = 0.85, icon = "oiia", iconSize = 96, flipbook = OIIA_FLIP, lifetime = 0.8, rise = 10 },
+		hurt = { text = { 1, 0.35, 0.3 }, scale = 1, alpha = 1, icon = "oiia", iconSize = 96, flipbook = OIIA_FLIP, lifetime = 1.2, rise = 20 },
+		dodge = { text = { 1, 1, 1 }, scale = 0.8, alpha = 1, icon = "oiia", iconSize = 96, flipbook = OIIA_FLIP, lifetime = 1, rise = 20 },
+		kill = { text = { 1, 1, 1 }, scale = 1.2, alpha = 1, icon = "oiia", iconSize = 96, flipbook = OIIA_FLIP, lifetime = 1.5, rise = 20 },
+	},
 	-- Gachimuchi: leather brown on a crit, red when the player is hit.
 	gachi = {
 		crit = { text = { 0.95, 0.6, 0.3 }, scale = 1, alpha = 1, texts = { "WOO!", "THAT'S POWER", "BOY NEXT DOOR", "DUNGEON MASTER", "MMM YES" } },
@@ -70,6 +84,14 @@ local PACK_STYLES = {
 	},
 };
 local ICON_FADE = 0.2;
+local ICON_SIZE = 64;
+
+-- Shows frame (counted from 0, wrapping) of a flipbook on a texture.
+function ns.SetFlipFrame(texture, flipbook, frame)
+	local i = frame % flipbook.frames;
+	local col, row = i % flipbook.cols, math.floor(i / flipbook.cols);
+	texture:SetTexCoord(col / flipbook.cols, (col + 1) / flipbook.cols, row / flipbook.rows, (row + 1) / flipbook.rows);
+end
 
 -- The look of a kind in a pack, shared with the options preview.
 function ns.BubbleStyle(pack, kind)
@@ -106,6 +128,9 @@ local function OnUpdate(self, elapsed)
 	local fadeTime = self.showsIcon and ICON_FADE or FADE;
 	local scale = style.scale * self.boost * PopScale(age);
 	local fade = age > lifetime - fadeTime and (lifetime - age) / fadeTime or 1;
+	if self.showsIcon and style.flipbook then
+		ns.SetFlipFrame(self.icon, style.flipbook, math.floor(age * style.flipbook.fps));
+	end
 	self:SetScale(scale);
 	self:SetAlpha(style.alpha * math.min(1, age / 0.08) * fade);
 	-- Offsets are in the frame's own scale, so undo it to keep the spot fixed.
@@ -132,7 +157,7 @@ local function CreatePopup()
 	f.heart:SetPoint("LEFT", f.text, "RIGHT", 5, 8);
 
 	f.icon = f:CreateTexture(nil, "OVERLAY");
-	f.icon:SetSize(64, 64);
+	f.icon:SetSize(ICON_SIZE, ICON_SIZE);
 	f.icon:SetPoint("CENTER");
 
 	f.count = f:CreateFontString(nil, "OVERLAY");
@@ -198,6 +223,10 @@ function ns.ShowBubble(kind, x, y, pack, count, path, text, scale)
 	if icon then
 		f.icon:SetTexture(MEDIA .. "textures\\" .. icon);
 		f.icon:SetVertexColor(unpack(style.text));
+		f.icon:SetSize(style.iconSize or ICON_SIZE, style.iconSize or ICON_SIZE);
+		if not style.flipbook then
+			f.icon:SetTexCoord(0, 1, 0, 1);
+		end
 	else
 		f.text:SetText(text or Caption(texts, pack or "uwu", path));
 		f.text:SetTextColor(unpack(style.text));
