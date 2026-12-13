@@ -1177,6 +1177,8 @@ SlashCmdList.FOREVERUWU = function(msg)
 		if not PlayKill() then
 			print("|cffff80c0Forever UwU|r: no kill sounds installed, or all of them are off under /uwu sounds.");
 		end
+	elseif msg == "move" then
+		ns.StartPlacing();
 	elseif msg == "emotes" then
 		ns.ToggleOptions("emotes");
 	elseif ns.emoteSounds and ns.emoteSounds[strmatch(msg, "^(%a+)")] then

@@ -21,6 +21,7 @@ Groups.lua
 SoundsLocal.lua
 #@end-do-not-package@
 Bubble.lua
+Placer.lua
 ForeverUwU.lua
 Counter.lua
 Preview.lua

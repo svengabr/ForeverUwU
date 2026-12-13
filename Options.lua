@@ -932,6 +932,15 @@ function ns.ToggleOptions(key)
 	SelectTab(window.selected or "general");
 end
 
+-- Hides the window; true when it was open (Placer.lua brings it back).
+function ns.HideOptions()
+	if window and window:IsShown() then
+		window:Hide();
+		return true;
+	end
+	return false;
+end
+
 -- The game's Options > AddOns > Forever UwU page: a button to the window.
 function ns.RegisterOptionsStub()
 	local panel = CreateFrame("Frame");

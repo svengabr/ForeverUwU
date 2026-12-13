@@ -27,6 +27,7 @@ read_globals = {
   "UnitGUID",
   "UnitPosition",
   "CreateFrame",
+  "DONE",
   "Enum",
   "GameTooltip",
   "GameTooltip_Hide",
