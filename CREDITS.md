@@ -55,6 +55,10 @@ The Gachi sound pack uses gachimuchi meme clips as shared on myinstants.com: lin
 Darkholme and the remixes made from them ("Woo!", "That's power, son!", "Boy next door", "Dungeon master" …). All
 rights stay with their owners, and the clips are removed on request.
 
+The spinning cat of the OIIA pack (`textures/oiia.tga`) is cut from the green-screen video "Green Screen Spinning Cat
+Meme | OIIAIOIIIAI Meme" by Yadro Green Screen on YouTube (https://youtu.be/I68Ehtbu84M), itself made from the OIIA
+OIIA spinning cat meme. All rights stay with their owners, and the frames are removed on request.
+
 ## Font
 
 The floating text uses [Mochiy Pop One](https://github.com/fontdasu/Mochiypop) by the Mochiypop Project Authors,
