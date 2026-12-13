@@ -42,6 +42,8 @@ local recent = {};
 local active, testing = false, false;
 local extra, lastCrit, startTime = 0, 0, 0;
 local handle, ticker;
+-- /uwu streak <seconds>: a crit a second, made up, for that long.
+local testTicker;
 local cat;
 
 local function Flipbook()
@@ -181,6 +183,10 @@ local function End()
 		ticker:Cancel();
 		ticker = nil;
 	end
+	if testTicker then
+		testTicker:Cancel();
+		testTicker = nil;
+	end
 	if handle then
 		local stopping = handle;
 		-- Cleared first, so its SOUNDKIT_FINISHED doesn't start it again.
@@ -258,21 +264,33 @@ end
 
 ns.EndStreak = End;
 
--- /uwu streak: starts a streak whatever the options say, or feeds the one that
--- runs. Returns false, and starts nothing, when there is no song to play
--- (a pack without streak songs, or all of them muted).
-function ns.TestStreak()
+-- /uwu streak [seconds]: starts a streak whatever the options say, or feeds the
+-- one that runs. With seconds, a made-up crit every second keeps it going that
+-- long (it ends END_AFTER s later, like a real one). Returns false, and starts
+-- nothing, when there is no song to play (a pack without streak songs, or all
+-- of them muted).
+function ns.TestStreak(seconds)
 	local now = GetTime();
-	if active then
+	if not active then
+		PlaySong();
+		if not handle then
+			return false;
+		end
+		Start(now, true);
+		testing = true;
+	else
 		Feed(now);
-		return true;
 	end
-	PlaySong();
-	if not handle then
-		return false;
+	if seconds and seconds > 0 then
+		if testTicker then
+			testTicker:Cancel();
+		end
+		testTicker = C_Timer.NewTicker(1, function()
+			if active then
+				Feed(GetTime());
+			end
+		end, math.floor(seconds));
 	end
-	Start(now, true);
-	testing = true;
 	return true;
 end
 

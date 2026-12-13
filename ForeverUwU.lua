@@ -1260,8 +1260,10 @@ SlashCmdList.FOREVERUWU = function(msg)
 		end
 	elseif msg == "move" then
 		ns.StartPlacing();
-	elseif msg == "streak" then
-		if not ns.TestStreak() then
+	elseif strmatch(msg, "^streak") then
+		-- /uwu streak [seconds], at most a minute.
+		local seconds = tonumber(strmatch(msg, "^streak%s+(%d+)$"));
+		if not ns.TestStreak(seconds and math.min(seconds, 60)) then
 			print("|cffff80c0Forever UwU|r: no streak song to play. Pick the OIIA pack, and check its songs under /uwu sounds > Streak.");
 		end
 	elseif msg == "emotes" then

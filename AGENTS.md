@@ -152,7 +152,8 @@ the player targets themselves the `target` copy of each hit is skipped (`TargetI
   `PlayEmotePath` keep quiet and only the floating text shows; dying ends the streak first, so the death clip
   plays. A killing crit feeds the
   streak. `bubbles` off hides the cat, the song still plays. `/uwu streak` starts a test streak whatever the
-  options say (not without a song to play). The song is stopped on `PLAYER_LOGOUT` too, since a reload drops its
+  options say (not without a song to play); `/uwu streak 20` keeps it going 20 s (at most 60) with a made-up crit
+  every second. The song is stopped on `PLAYER_LOGOUT` too, since a reload drops its
   handle. On the Sounds page a streak song plays through `ns.PreviewSong`: one at a time, a second click or closing
   the window stops it. Of the eight streak songs only "oiia twisted gallery" of the five kill clips only "oiia oiia" and of the three hurt clips only "oiia psp" are on by default (the death clips, both off, then fall back to it) (`OIIA_MUTED` into `DEFAULT_MUTED`, the maintainer's picks). The `streak` pool is exempt from the 2.5 s cap in `build_sounds.py` and has a **Streak** button in
   the Sounds tab only when the chosen pack has such clips. The pack's clips are learned on the first login that
