@@ -37,6 +37,8 @@ local DEFAULTS = {
 	parry = true,
 	-- 0: every dodge / parry plays.
 	dodgeCooldown = 0,
+	-- With the OIIA pack, a crit streak makes the cat go wild to its song.
+	oiiaStreak = true,
 	-- Hawk tuah on /spit, rawr on /roar … when someone nearby uses an emote.
 	emotes = true,
 	-- Clips added by an update start switched off, so a player who sorted the
@@ -69,6 +71,7 @@ local PACKS = {
 	{ id = "hitmarker", label = "Hitmarker" },
 	{ id = "mlg", label = "MLG" },
 	{ id = "gachi", label = "Gachi", mix = false },
+	{ id = "oiia", label = "OIIA" },
 };
 local DEFAULT_PACK = PACKS[1].id;
 local MIX = "mix";
@@ -163,6 +166,9 @@ local function Chosen(list)
 		clipPacks[path] = pack;
 	end
 	for _, path in ipairs(list.kill or {}) do
+		clipPacks[path] = pack;
+	end
+	for _, path in ipairs(list.streak or {}) do
 		clipPacks[path] = pack;
 	end
 	return (db.pack == MIX and InMix(pack)) or pack == db.pack;
@@ -1017,13 +1023,17 @@ local function MarkNewClips()
 	-- the Ara ara group is how to hear them, so they don't start muted.
 	local firstAra = first or not db.araClipsKnown;
 	db.araClipsKnown = true;
+	-- So are the OIIA pack's (1.19.0): a player who picks the pack hears it.
+	local firstOiia = first or not db.oiiaClipsKnown;
+	db.oiiaClipsKnown = true;
 	for _, list in ipairs(ns.soundLists or {}) do
 		if list.set ~= "local" then
-			for _, kind in ipairs({ "crit", "small", "hurt", "dodge", "kill" }) do
+			for _, kind in ipairs({ "crit", "small", "hurt", "dodge", "kill", "streak" }) do
 				for _, path in ipairs(list[kind] or {}) do
 					if not db.knownClips[path] then
 						db.knownClips[path] = true;
-						local learned = first or kind == "dodge" and firstDodge
+						local learned = first or list.pack == "oiia" and firstOiia
+							or kind == "dodge" and firstDodge
 							or kind == "kill" and firstKill
 							or kind == "hurt" and firstAra and ns.ClipGroup(list, kind, path) == "ara";
 						if not learned then

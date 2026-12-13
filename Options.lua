@@ -158,6 +158,7 @@ local PACK_TIPS = {
 	hitmarker = "The hit marker tick of old shooters, and a sniper shot when you get hit hard.",
 	mlg = "Montage parody classics: air horns, \"Damn son!\", \"Oh baby a triple!\", and \"Emotional damage!\" when you get hit hard.",
 	gachi = "Gachimuchi wrestling memes: \"Woo!\", \"That's power, son!\", \"Boy next door\" and screams when you get hit hard. Contains crude and sexual lines. Not part of the mix.",
+	oiia = "The OIIA OIIA spinning cat: a short \"oiia\" and the cat spinning on every crit. Crit a lot and the cat goes wild while its song plays (OIIA streak music).",
 	mix = "All packs at once: every sound picks from the clips of every pack, each with its own floating text. Gachi only plays when picked on its own.",
 };
 
@@ -223,9 +224,10 @@ local function BuildGeneral(panel)
 		end };
 		-- Narrow enough that all of them fit left of the preview (x 484); four
 		-- start further left than the other rows' second column.
-		local left = #installed > 3 and 120 or 230;
-		-- Five buttons need narrower ones to stay left of the preview.
-		local width = #installed > 4 and 66 or 80;
+		local left = #installed > 5 and 96 or #installed > 3 and 120 or 230;
+		-- Five buttons need narrower ones to stay left of the preview, six
+		-- narrower still, with a smaller font.
+		local width = #installed > 5 and 60 or #installed > 4 and 66 or 80;
 		for i, pack in ipairs(installed) do
 			local button = Button(panel, pack.label, width, function()
 				ns.SetPack(pack.id);
@@ -233,6 +235,9 @@ local function BuildGeneral(panel)
 				panel.preview:Refresh();
 			end);
 			button.pack = pack.id;
+			if width < 66 then
+				button:GetFontString():SetFontObject("GameFontNormalSmall");
+			end
 			button:SetPoint("TOPLEFT", left + (i - 1) * (width + 4), y - 1);
 			Tooltip(button, pack.label, PACK_TIPS[pack.id]);
 			buttons[i] = button;
@@ -362,6 +367,8 @@ local POOLS = {
 	{ kind = "hurt", label = "Ouch", tip = "The angry uwu or ara ara when you get hit hard." },
 	{ kind = "dodge", label = "Tanking", tip = "The teasing clip when you dodge or parry an attack (Tanking in the General tab). The button on the right of each clip picks whether it plays on a dodge, a parry or both." },
 	{ kind = "kill", label = "Kills", tip = "The clip when your hit kills your target (Sound on killing blows in the General tab)." },
+	-- Only packs with streak songs (OIIA) have these; the button shows then.
+	{ kind = "streak", label = "Streak", tip = "The song that loops while you keep critting (OIIA streak music in the General tab).", optional = true },
 };
 
 -- "sounds\%d\crit\cute-uwu-73482.ogg" -> "cute uwu";
@@ -558,6 +565,15 @@ local function BuildSounds(panel)
 	end
 
 	function panel.Refresh()
+		for i, button in ipairs(tabs) do
+			if POOLS[i].optional then
+				local shown = #ns.Clips(button.kind) > 0;
+				button:SetShown(shown);
+				if not shown and kind == button.kind then
+					kind = "crit";
+				end
+			end
+		end
 		for _, button in ipairs(tabs) do
 			local on = button.kind == kind;
 			button:SetEnabled(not on);
