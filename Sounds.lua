@@ -410,6 +410,8 @@ ns.soundLists[#ns.soundLists + 1] = {
 		"Interface\\AddOns\\ForeverUwU\\sounds\\%d\\kill\\yay-teto.ogg",
 		"Interface\\AddOns\\ForeverUwU\\sounds\\%d\\kill\\yui-yahooo.ogg",
 	},
+	streak = {
+	},
 };
 ns.soundLists[#ns.soundLists + 1] = {
 	set = "public",
@@ -427,6 +429,8 @@ ns.soundLists[#ns.soundLists + 1] = {
 	dodge = {
 	},
 	kill = {
+	},
+	streak = {
 	},
 };
 ns.soundLists[#ns.soundLists + 1] = {
@@ -544,6 +548,8 @@ ns.soundLists[#ns.soundLists + 1] = {
 		"Interface\\AddOns\\ForeverUwU\\sounds\\mlg\\%d\\kill\\killing-spree.ogg",
 		"Interface\\AddOns\\ForeverUwU\\sounds\\mlg\\%d\\kill\\prepare-to-get-rekt.ogg",
 	},
+	streak = {
+	},
 };
 ns.soundLists[#ns.soundLists + 1] = {
 	set = "public",
@@ -606,6 +612,50 @@ ns.soundLists[#ns.soundLists + 1] = {
 		"Interface\\AddOns\\ForeverUwU\\sounds\\gachi\\%d\\kill\\thank-you-sir.ogg",
 		"Interface\\AddOns\\ForeverUwU\\sounds\\gachi\\%d\\kill\\thank-you.ogg",
 		"Interface\\AddOns\\ForeverUwU\\sounds\\gachi\\%d\\kill\\thats-power.ogg",
+	},
+	streak = {
+	},
+};
+ns.soundLists[#ns.soundLists + 1] = {
+	set = "public",
+	pack = "oiia",
+	crit = {
+		"Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\crit\\oiia-lizea.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\crit\\oiia-long.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\crit\\oiia-oiia-cat.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\crit\\oiia-short.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\crit\\wu-yi-yi-er-yi.ogg",
+	},
+	hurt = {
+		"Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\hurt\\broken-oiia.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\hurt\\oiia-psp.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\hurt\\viktor-bob.ogg",
+	},
+	small = {
+		"Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\small\\oiia-lizea.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\small\\oiia-long.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\small\\oiia-oiia-cat.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\small\\oiia-short.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\small\\wu-yi-yi-er-yi.ogg",
+	},
+	dodge = {
+	},
+	kill = {
+		"Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\kill\\fraiki-oiia-oiia.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\kill\\im-oiia.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\kill\\oiia-oiia-cat-meme.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\kill\\oiia-oiia.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\kill\\oiiaioiiiai.ogg",
+	},
+	streak = {
+		"Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\streak\\feliz-oiia-cat.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\streak\\oiia-blue.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\streak\\oiia-cat-remix.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\streak\\oiia-twisted-gallery.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\streak\\oiiaoiia-cat.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\streak\\oiiaoiia.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\streak\\oiiaoiiaoi-made-in-romania.ogg",
+		"Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\streak\\slipknot-oiia.ogg",
 	},
 };
 ns.emoteSounds = ns.emoteSounds or {};

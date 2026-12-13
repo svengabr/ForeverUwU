@@ -324,6 +324,7 @@ local MILESTONE_CLIPS = {
 	uwu = { "nico-nico-nii-T4iC52d-fVY_01", "kawaiii-vvDVZA_Ui24_06" },
 	mlg = { "air-horns", "air-horn" },
 	gachi = { "thats-power", "woo" },
+	oiia = { "oiia-long", "oiia-oiia-cat" },
 };
 local BIG = 1.4;
 
@@ -469,6 +470,7 @@ local DEATH_CLIPS = {
 	uwu = { "thats-hurt-senpai", "polka-itai-306", "anime-girl-scream-17667" },
 	mlg = { "wasted", "mission-failed", "you-have-been-slain", "game-over" },
 	gachi = { "oh-shit-im-sorry", "aaaahhh" },
+	oiia = { "broken-oiia", "viktor-bob" },
 };
 local DEATH_DELAY = 0.8;
 

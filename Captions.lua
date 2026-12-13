@@ -353,4 +353,32 @@ ns.CAPTIONS = {
 		["glad-i-came"] = "GLAD I CAME",
 		["im-coming"] = "OH YEAH!",
 	},
+	-- The cat shows instead of text; these show only where text replaces it.
+	oiia = {
+		-- crit / small
+		["oiia-short"] = "oiia~",
+		["oiia-oiia-cat"] = "oiia oiia",
+		["wu-yi-yi-er-yi"] = "wu yi yi",
+		["oiia-long"] = "OIIAAA",
+		["oiia-lizea"] = "oiia!",
+		-- hurt
+		["broken-oiia"] = "oi- ia?!",
+		["oiia-psp"] = "OIIA?!",
+		["viktor-bob"] = "oiia...",
+		-- kill
+		["fraiki-oiia-oiia"] = "OIIA OIIA",
+		["im-oiia"] = "I'M OIIA",
+		["oiiaioiiiai"] = "OIIAIOIIIAI",
+		["oiia-oiia"] = "OIIA OIIA!",
+		["oiia-oiia-cat-meme"] = "OIIA!",
+		-- streak
+		["oiiaoiia"] = "OIIAOIIA",
+		["oiia-cat-remix"] = "OIIA REMIX",
+		["oiiaoiia-cat"] = "OIIAOIIA",
+		["feliz-oiia-cat"] = "FELIZ OIIA",
+		["oiiaoiiaoi-made-in-romania"] = "OIIA IN ROMANIA",
+		["oiia-blue"] = "OIIA BLUE",
+		["oiia-twisted-gallery"] = "TWISTED OIIA",
+		["slipknot-oiia"] = "SLIPKNOT OIIA",
+	},
 };
