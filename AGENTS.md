@@ -48,7 +48,12 @@ the player targets themselves the `target` copy of each hit is skipped (`TargetI
 - **Floating text:** `Bubble.lua` (`ns.ShowBubble`) pops a short text over the screen center (addons can't read the
   character's screen position; the default camera keeps it centered): the clip's own caption from `Captions.lua`
   (`ns.CAPTIONS[pack][file name without .ogg]`, a title rather than a transcript; small uwus share the crit names),
-  else a random text of its pool. Offset `bubbleX` / `bubbleY`. Font
+  else a random text of its pool. Each kind of event has its own spot (added 2026-12-13): `db.bubblePos[spot] =
+  { x, y }` from the screen center for `crit` (also small uwus and milestones), `hurt` (also death), `tank` (dodge,
+  parry) and `kill`; the spot follows the event, not the clip (`PlayPath`'s `spot` argument: a dodge falling back to
+  a small uwu shows at `tank`). Players from before got all four at their old `bubbleX` / `bubbleY`. They are placed
+  by dragging (`Placer.lua`, **Move texts** in the General tab or `/uwu move`: the options window hides, a
+  placeholder per spot in the chosen pack's look, Done or Esc ends it). Font
   `fonts/MochiyPopOne-Regular.ttf` (SIL OFL, `fonts/OFL.txt`), subset to Latin with
   `pyftsubset --unicodes="U+0020-007E,U+00A0-00FF,U+2014,U+2019,U+201C,U+201D,U+2026,U+2661,U+2665,U+FF5E"`.
   `textures/heart.tga` comes from `python tools/build_textures.py`. A font or texture path that doesn't exist is a
@@ -62,7 +67,7 @@ the player targets themselves the `target` copy of each hit is skipped (`TargetI
   `db.knownClips`, the first login with it only learns them, later unseen paths get muted, tagged "new" for the
   session and announced once in chat). Esc > Options > AddOns >
   Forever UwU only holds a button that opens the window. SavedVariable `ForeverUwUDB`;
-  `/uwu crit|small|hurt|milestone|kill|death|dodge|parry` and `/uwu <emote>` play a test sound. `offInParty` / `offInRaid` (default off) silence crit and hurt sounds
+  `/uwu crit|small|hurt|milestone|kill|death|dodge|parry` and `/uwu <emote>` play a test sound, `/uwu move` places the floating texts. `offInParty` / `offInRaid` (default off) silence crit and hurt sounds
   in a group (`IsInGroup` / `IsInRaid`); test sounds still play. The General tab shows a mascot (`textures/girl.tga`, 256×512, from
   `media/girl.svg` via `python tools/build_girl.py`, needs Chrome/Edge + Pillow) right of the controls; headings
   there stop at x 484 so their rules don't cross her. Above her sits a live preview (`Preview.lua`,

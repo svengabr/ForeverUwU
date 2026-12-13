@@ -338,11 +338,14 @@ local function BuildGeneral(panel)
 	bubbleCount:SetPoint("TOPLEFT", 230, y);
 	Add(bubbles);
 	y = Add(bubbleCount, afterBubbles);
-	y = Add(Slider(panel, "bubbleX", "Position: sideways",
-		"Distance of the text from the middle of the screen, where your character stands. Use the test buttons to check.",
-		-600, 600, 10, "%d", y));
-	Add(Slider(panel, "bubbleY", "Position: height",
-		"Height of the text above the middle of the screen. Use the test buttons to check.", -400, 500, 10, "%d", y));
+	local move = Button(panel, "Move texts", 110, ns.StartPlacing);
+	move:SetPoint("TOPLEFT", 14, y - 1);
+	Tooltip(move, "Move texts", "Shows the texts for crits, hits taken, tanking and kills on screen to drag where you want them. Also /uwu move.");
+	local resetSpots = Button(panel, "Reset positions", 130, function()
+		ns.ResetBubblePositions();
+	end);
+	resetSpots:SetPoint("TOPLEFT", 230, y - 1);
+	Tooltip(resetSpots, "Reset positions", "Puts all four texts back to their first spot.");
 
 	function panel.Refresh()
 		for _, control in ipairs(controls) do
