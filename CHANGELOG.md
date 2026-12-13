@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.19.0
+
+- The floating texts for crits, hits taken, tanking and kills can each sit at their own spot. Click **Move texts** in the General tab (or type `/uwu move`), drag them where you want them and press Done or Escape. **Reset positions** puts them all back. They start where your text was before, so nothing moves with the update.
+- New **OIIA** sound pack: the OIIA OIIA spinning cat pops up and spins with a short "oiia" on every crit, turns red when you get hit hard and cheers "OIIA OIIA!" on killing blows. Crit three times in five seconds and the cat goes wild: it stays on screen, grows and spins faster with every crit, stops now and then to stare at you, goes disco after a while, and its song plays until you stop critting. Nothing else talks over the song. Switch the streaks off with **OIIA streak music** in the General tab, and pick more songs and clips under `/uwu sounds` (the new **Streak** button). Try `/uwu streak`, or `/uwu streak 20` for a 20-second streak.
+
 ## 1.18.0
 
 - Dodge and parry can have their own sounds, as asked for in the comments: under `/uwu sounds` > **Tanking**, the button on the right of each clip picks whether it plays on a dodge, a parry or both. Clips named after a parry ("PARRY IT!", the ULTRAKILL parry, "Parry this, you filthy casual") now play on a parry only; the others still play on both.
