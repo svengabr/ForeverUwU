@@ -28,7 +28,7 @@ local FADE_OUT_MS = 300;
 -- Like in the meme, the cat stops now and then and stands still facing the
 -- camera (textures/oiia-stand.tga): SPIN_TIME s spinning, STAND_TIME s standing.
 local SPIN_TIME = 2.5;
-local STAND_TIME = 0.8;
+local STAND_TIME = 0.5;
 local CHANNEL = "Master";
 
 local recent = {};
