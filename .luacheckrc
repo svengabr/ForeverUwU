@@ -21,6 +21,7 @@ read_globals = {
   "ButtonFrameTemplate_HideButtonBar",
   "ButtonFrameTemplate_HidePortrait",
   "C_NamePlate",
+  "C_Sound",
   "C_Timer",
   "GetLocale",
   "GetPlayerFacing",

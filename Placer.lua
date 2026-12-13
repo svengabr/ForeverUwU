@@ -128,7 +128,11 @@ local function CreateBar()
 		end
 		if reopen then
 			reopen = false;
-			ns.ToggleOptions("general");
+			-- Next frame: Escape hides every special frame in one pass, so the
+			-- window shown now would be hidden again by the same key press.
+			C_Timer.After(0, function()
+				ns.ShowOptions("general");
+			end);
 		end
 	end);
 	return f;

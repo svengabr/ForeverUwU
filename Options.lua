@@ -970,6 +970,13 @@ function ns.ToggleOptions(key)
 	SelectTab(window.selected or "general");
 end
 
+-- Opens the window on a tab, or leaves it as it is when it is open.
+function ns.ShowOptions(key)
+	if not (window and window:IsShown()) then
+		ns.ToggleOptions(key);
+	end
+end
+
 -- Hides the window; true when it was open (Placer.lua brings it back).
 function ns.HideOptions()
 	if window and window:IsShown() then

@@ -143,9 +143,9 @@ the player targets themselves the `target` copy of each hit is skipped (`TargetI
   (default on, its checkbox shows in the General tab only then), `crit` on and not silenced (`ns.StreakAllowed`),
   3 crits within 5 s start a streak: the cat stays at the crit spot, grows (+0.1 per crit, max 2.5) and spins faster
   (+3 fps per crit, max 60), and a clip of the pack's `streak` pool loops (`PlaySoundFile` handle, restarted on
-  `SOUNDKIT_FINISHED`, `StopSound` with a 0.3 s fade at the end). It ends 4 s after the last crit, on death, on a
+  `SOUNDKIT_FINISHED` or when `C_Sound.IsPlaying` says it ran out, `StopSound` with a 0.3 s fade at the end). It ends 4 s after the last crit, on death, on a
   pack change or when a gate closes (checked every 0.25 s). Over the song the short crit / small clips and the dodge
-  small fallback stay quiet; milestone, hurt, kill and death clips play over it, and a killing crit feeds the
+  small fallback stay quiet (with every song muted the cat still goes wild and they play); milestone, hurt, kill and death clips play over it, and a killing crit feeds the
   streak. `bubbles` off hides the cat, the song still plays. `/uwu streak` starts a test streak whatever the
   options say. The `streak` pool is exempt from the 2.5 s cap in `build_sounds.py` and has a **Streak** button in
   the Sounds tab only when the chosen pack has such clips. The pack's clips are learned on the first login that

@@ -130,6 +130,10 @@ end
 local function Check()
 	if GetTime() - lastCrit > END_AFTER or not (testing or ns.StreakAllowed()) then
 		End();
+	-- SOUNDKIT_FINISHED may not fire for PlaySoundFile, so a song that ran out
+	-- starts again from here too.
+	elseif handle and not C_Sound.IsPlaying(handle) then
+		PlaySong();
 	end
 end
 
@@ -154,8 +158,9 @@ local function Feed(now)
 	end
 end
 
--- A crit taken as the player's own. Returns whether a streak runs after it, so
--- the short crit clip can stay quiet.
+-- A crit taken as the player's own. Returns whether a streak's song plays after
+-- it, so the short crit clip can stay quiet; with every song muted the cat
+-- still goes wild, but the crits keep their clips.
 function ns.StreakCrit(now)
 	if not ns.StreakAllowed() then
 		End();
@@ -163,21 +168,21 @@ function ns.StreakCrit(now)
 	end
 	if active then
 		Feed(now);
-		return true;
+	else
+		recent[#recent + 1] = now;
+		while recent[1] and now - recent[1] > START_WINDOW do
+			tremove(recent, 1);
+		end
+		if #recent >= START_CRITS then
+			Start(now);
+		end
 	end
-	recent[#recent + 1] = now;
-	while recent[1] and now - recent[1] > START_WINDOW do
-		tremove(recent, 1);
-	end
-	if #recent >= START_CRITS then
-		Start(now);
-		return true;
-	end
-	return false;
+	return active and handle ~= nil;
 end
 
+-- Whether a streak's song plays, so other small clips stay quiet.
 function ns.StreakActive()
-	return active;
+	return active and handle ~= nil;
 end
 
 ns.EndStreak = End;
