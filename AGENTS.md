@@ -147,7 +147,9 @@ the player targets themselves the `target` copy of each hit is skipped (`TargetI
   pack change or when a gate closes (checked every 0.25 s). Over the song the short crit / small clips and the dodge
   small fallback stay quiet (with every song muted the cat still goes wild and they play); milestone, hurt, kill and death clips play over it, and a killing crit feeds the
   streak. `bubbles` off hides the cat, the song still plays. `/uwu streak` starts a test streak whatever the
-  options say. The `streak` pool is exempt from the 2.5 s cap in `build_sounds.py` and has a **Streak** button in
+  options say (not without a song to play). The song is stopped on `PLAYER_LOGOUT` too, since a reload drops its
+  handle. On the Sounds page a streak song plays through `ns.PreviewSong`: one at a time, a second click or closing
+  the window stops it. The `streak` pool is exempt from the 2.5 s cap in `build_sounds.py` and has a **Streak** button in
   the Sounds tab only when the chosen pack has such clips. The pack's clips are learned on the first login that
   sees them (`db.oiiaClipsKnown`), not muted as new.
 

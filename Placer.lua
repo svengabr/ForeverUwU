@@ -158,6 +158,15 @@ function ns.StartPlacing()
 	bar:Show();
 end
 
+-- Puts the placeholders back where the spots are now (after a reset).
+function ns.RefreshPlacing()
+	if ns.IsPlacing() then
+		for _, holder in pairs(holders) do
+			Place(holder);
+		end
+	end
+end
+
 function ns.StopPlacing()
 	if bar then
 		bar:Hide();

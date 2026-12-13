@@ -48,6 +48,11 @@ local function OnUpdate(self, elapsed)
 	local fps = math.min(MAX_FPS, BASE_FPS + FPS_STEP * extra);
 	self.phase = self.phase + elapsed * fps;
 	ns.SetFlipFrame(self.icon, self.flipbook, math.floor(self.phase));
+	-- Floating text switched off mid-streak: the cat goes, the song stays.
+	if not self.leaving and not ns.db.bubbles then
+		self:Hide();
+		return;
+	end
 	local scale;
 	if self.leaving then
 		local t = self.age / SHRINK;
@@ -59,7 +64,7 @@ local function OnUpdate(self, elapsed)
 		self:SetAlpha(1 - t);
 	else
 		local t = math.min(1, self.age / POP_IN);
-		scale = TargetScale() * t + self.kick;
+		scale = math.min(MAX_SCALE, TargetScale() * t + self.kick);
 		self:SetAlpha(math.min(1, t * 2));
 	end
 	scale = math.max(0.01, scale);
@@ -137,12 +142,15 @@ local function Check()
 	end
 end
 
-local function Start(now)
+-- songStarted: the song already plays (TestStreak checks for one first).
+local function Start(now, songStarted)
 	active = true;
 	extra = 0;
 	lastCrit = now;
 	wipe(recent);
-	PlaySong();
+	if not songStarted then
+		PlaySong();
+	end
 	ShowCat();
 	ticker = C_Timer.NewTicker(CHECK_EVERY, Check);
 end
@@ -188,24 +196,36 @@ end
 ns.EndStreak = End;
 
 -- /uwu streak: starts a streak whatever the options say, or feeds the one that
--- runs. Returns false when there is no song to play.
+-- runs. Returns false, and starts nothing, when there is no song to play
+-- (a pack without streak songs, or all of them muted).
 function ns.TestStreak()
 	local now = GetTime();
 	if active then
 		Feed(now);
 		return true;
 	end
-	Start(now);
+	PlaySong();
+	if not handle then
+		return false;
+	end
+	Start(now, true);
 	testing = true;
-	return handle ~= nil;
+	return true;
 end
 
 -- The song ended on its own: play it (or the next one) again while the streak
 -- runs. A stopped song's handle was cleared already.
+-- A reload mid-streak drops the handle, and the song would play on to its end.
 local events = CreateFrame("Frame");
 events:RegisterEvent("SOUNDKIT_FINISHED");
-events:SetScript("OnEvent", function(_, _, soundHandle)
-	if active and handle and soundHandle == handle then
+events:RegisterEvent("PLAYER_LOGOUT");
+events:SetScript("OnEvent", function(_, event, soundHandle)
+	if event == "PLAYER_LOGOUT" then
+		if handle then
+			StopSound(handle);
+			handle = nil;
+		end
+	elseif active and handle and soundHandle == handle then
 		PlaySong();
 	end
 end);

@@ -367,6 +367,7 @@ local function BuildGeneral(panel)
 	Tooltip(move, "Move texts", "Shows the texts for crits, hits taken, tanking and kills on screen to drag where you want them. Also /uwu move.");
 	local resetSpots = Button(panel, "Reset positions", 130, function()
 		ns.ResetBubblePositions();
+		ns.RefreshPlacing();
 	end);
 	resetSpots:SetPoint("TOPLEFT", 230, y - 1);
 	Tooltip(resetSpots, "Reset positions", "Puts all four texts back to their first spot.");
@@ -564,7 +565,12 @@ local function BuildSounds(panel)
 		row.play:SetPushedTexture("Interface\\Buttons\\UI-SpellbookIcon-NextPage-Down");
 		row.play:SetHighlightTexture("Interface\\Buttons\\UI-Common-MouseHilight", "ADD");
 		row.play:SetScript("OnClick", function()
-			ns.PlayPath(kind, row.path);
+			-- Songs are long: one at a time, and a second click stops it.
+			if kind == "streak" then
+				ns.PreviewSong(row.path);
+			else
+				ns.PlayPath(kind, row.path);
+			end
 		end);
 		-- Tanking only: whether the clip plays on a dodge, a parry or both.
 		row.use = Button(row, "", 64, function()
@@ -952,6 +958,9 @@ local function Build()
 
 	window:SetScript("OnShow", function(self)
 		SelectTab(self.selected or "general");
+	end);
+	window:SetScript("OnHide", function()
+		ns.PreviewSong(nil);
 	end);
 end
 

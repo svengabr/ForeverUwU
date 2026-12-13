@@ -1092,6 +1092,24 @@ end
 function ns.NextStreakSong()
 	return NextSound("streak");
 end
+
+-- A streak song played from the Sounds page: the one before it stops, and the
+-- same song again stops it. nil only stops.
+local previewHandle, previewPath;
+function ns.PreviewSong(path)
+	local same = path and path == previewPath and previewHandle and C_Sound.IsPlaying(previewHandle);
+	if previewHandle then
+		StopSound(previewHandle);
+	end
+	previewHandle, previewPath = nil, nil;
+	if not path or same then
+		return;
+	end
+	local willPlay, soundHandle = PlaySoundFile(path:format(db.volume), CHANNEL);
+	if willPlay then
+		previewHandle, previewPath = soundHandle, path;
+	end
+end
 ns.SPOT_LABELS = { crit = "Crit", hurt = "Hurt", tank = "Tanking", kill = "Kill" };
 
 -- The floating text spot of a kind (crit, small, hurt, dodge, kill).
