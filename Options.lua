@@ -236,7 +236,10 @@ local function BuildGeneral(panel)
 			end);
 			button.pack = pack.id;
 			if width < 66 then
-				button:GetFontString():SetFontObject("GameFontNormalSmall");
+				-- All three, or the button switches back on enable / disable.
+				button:SetNormalFontObject("GameFontNormalSmall");
+				button:SetHighlightFontObject("GameFontHighlightSmall");
+				button:SetDisabledFontObject("GameFontDisableSmall");
 			end
 			button:SetPoint("TOPLEFT", left + (i - 1) * (width + 4), y - 1);
 			Tooltip(button, pack.label, PACK_TIPS[pack.id]);
