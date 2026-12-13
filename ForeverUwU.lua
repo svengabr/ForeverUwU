@@ -97,11 +97,18 @@ for _, name in ipairs({}) do
 	tinsert(DEFAULT_MUTED, ClipPath("crit", name));
 	tinsert(DEFAULT_MUTED, ClipPath("small", name));
 end
--- OIIA streak songs: only "oiia twisted gallery" plays out of the box (the
--- maintainer's pick, 2026-12-13); the others wait under Sounds > Streak.
-for _, name in ipairs({ "feliz-oiia-cat", "oiia-blue", "oiia-cat-remix", "oiiaoiia", "oiiaoiia-cat",
-	"oiiaoiiaoi-made-in-romania", "slipknot-oiia" }) do
-	tinsert(DEFAULT_MUTED, "Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\streak\\" .. name .. ".ogg");
+-- OIIA pack: only "oiia twisted gallery" plays as streak song and "oiia oiia"
+-- on kills out of the box (the maintainer's picks, 2026-12-13); the others
+-- wait on the Sounds page.
+local OIIA_MUTED = {
+	streak = { "feliz-oiia-cat", "oiia-blue", "oiia-cat-remix", "oiiaoiia", "oiiaoiia-cat",
+		"oiiaoiiaoi-made-in-romania", "slipknot-oiia" },
+	kill = { "fraiki-oiia-oiia", "im-oiia", "oiia-oiia-cat-meme", "oiiaioiiiai" },
+};
+for pool, names in pairs(OIIA_MUTED) do
+	for _, name in ipairs(names) do
+		tinsert(DEFAULT_MUTED, "Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\" .. pool .. "\\" .. name .. ".ogg");
+	end
 end
 
 -- Uwu pack clips renamed after they turned out not to say uwu (crit, small)
