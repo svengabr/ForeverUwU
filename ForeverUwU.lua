@@ -97,13 +97,14 @@ for _, name in ipairs({}) do
 	tinsert(DEFAULT_MUTED, ClipPath("crit", name));
 	tinsert(DEFAULT_MUTED, ClipPath("small", name));
 end
--- OIIA pack: only "oiia twisted gallery" plays as streak song and "oiia oiia"
--- on kills out of the box (the maintainer's picks, 2026-12-13); the others
+-- OIIA pack: only "oiia twisted gallery" plays as streak song, "oiia oiia" on
+-- kills and "oiia psp" when hurt out of the box (the maintainer's picks, 2026-12-13); the others
 -- wait on the Sounds page.
 local OIIA_MUTED = {
 	streak = { "feliz-oiia-cat", "oiia-blue", "oiia-cat-remix", "oiiaoiia", "oiiaoiia-cat",
 		"oiiaoiiaoi-made-in-romania", "slipknot-oiia" },
 	kill = { "fraiki-oiia-oiia", "im-oiia", "oiia-oiia-cat-meme", "oiiaioiiiai" },
+	hurt = { "broken-oiia", "viktor-bob" },
 };
 for pool, names in pairs(OIIA_MUTED) do
 	for _, name in ipairs(names) do
