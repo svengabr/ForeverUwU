@@ -97,6 +97,12 @@ for _, name in ipairs({}) do
 	tinsert(DEFAULT_MUTED, ClipPath("crit", name));
 	tinsert(DEFAULT_MUTED, ClipPath("small", name));
 end
+-- OIIA streak songs: only "oiia twisted gallery" plays out of the box (the
+-- maintainer's pick, 2026-12-13); the others wait under Sounds > Streak.
+for _, name in ipairs({ "feliz-oiia-cat", "oiia-blue", "oiia-cat-remix", "oiiaoiia", "oiiaoiia-cat",
+	"oiiaoiiaoi-made-in-romania", "slipknot-oiia" }) do
+	tinsert(DEFAULT_MUTED, "Interface\\AddOns\\ForeverUwU\\sounds\\oiia\\%d\\streak\\" .. name .. ".ogg");
+end
 
 -- Uwu pack clips renamed after they turned out not to say uwu (crit, small)
 -- or ara ara (hurt): old file name -> new one. A player's tick and "already seen" carry over, so they
