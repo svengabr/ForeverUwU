@@ -357,10 +357,18 @@ local function PlayCrit(count)
 		return;
 	end
 	local now = GetTime();
+	-- An OIIA streak (Streak.lua) plays its song instead of the short clips;
+	-- a milestone still cheers over it.
+	local streak = ns.StreakCrit(now);
 	if db.milestones and IsMilestone(count) then
 		lastCrit = now;
 		lastSmall = now;
 		PlayMilestone(count);
+		return;
+	end
+	if streak then
+		lastCrit = now;
+		lastSmall = now;
 		return;
 	end
 	if now - lastCrit >= db.critCooldown then
@@ -401,6 +409,10 @@ local function OnOwnKill(crit, amount)
 	local count = crit and CountCrit(amount) or nil;
 	local milestone = count and db.crit and db.milestones and IsMilestone(count);
 	if db.killingBlow and not Silenced() and not milestone then
+		-- A killing crit feeds a streak too; the kill clip plays over the song.
+		if count and db.crit then
+			ns.StreakCrit(GetTime());
+		end
 		PlayKill(count);
 	elseif count then
 		PlayCrit(count);
@@ -437,6 +449,10 @@ local function OnDodge(switch, test)
 	end
 	local kind, path = "dodge", NextSound(switch);
 	if not path then
+		-- The small fallback stays quiet over a streak's song.
+		if ns.StreakActive() and not test then
+			return false;
+		end
 		kind, path = "small", NextSound("small");
 	end
 	if not path then
@@ -1064,6 +1080,16 @@ ns.PlayPath = PlayPath;
 ns.PlayEmote = PlayEmote;
 ns.PlayEmotePath = PlayEmotePath;
 ns.SPOTS = SPOTS;
+
+-- Streak.lua's gates: OIIA chosen on its own, its switch and crit sounds on,
+-- not silenced in a group.
+function ns.StreakAllowed()
+	return db.enabled and db.pack == "oiia" and db.oiiaStreak and db.crit and not Silenced();
+end
+
+function ns.NextStreakSong()
+	return NextSound("streak");
+end
 ns.SPOT_LABELS = { crit = "Crit", hurt = "Hurt", tank = "Tanking", kill = "Kill" };
 
 -- The floating text spot of a kind (crit, small, hurt, dodge, kill).
@@ -1098,6 +1124,9 @@ end
 
 function ns.SetPack(pack)
 	db.pack = pack;
+	if pack ~= "oiia" then
+		ns.EndStreak();
+	end
 	-- The bags still hold clips of the old pack.
 	bags = {};
 end
@@ -1189,6 +1218,10 @@ SlashCmdList.FOREVERUWU = function(msg)
 		end
 	elseif msg == "move" then
 		ns.StartPlacing();
+	elseif msg == "streak" then
+		if not ns.TestStreak() then
+			print("|cffff80c0Forever UwU|r: no streak song to play. Pick the OIIA pack, and check its songs under /uwu sounds > Streak.");
+		end
 	elseif msg == "emotes" then
 		ns.ToggleOptions("emotes");
 	elseif ns.emoteSounds and ns.emoteSounds[strmatch(msg, "^(%a+)")] then
@@ -1217,6 +1250,7 @@ frame:SetScript("OnEvent", function(self, event, arg1, ...)
 	elseif event == "PLAYER_SWING" then
 		OnSwing(...);
 	elseif event == "PLAYER_DEAD" then
+		ns.EndStreak();
 		OnDeath();
 	elseif event == "CHAT_MSG_TEXT_EMOTE" then
 		-- text, sender, then the sender's GUID as the 12th argument.

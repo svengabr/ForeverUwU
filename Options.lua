@@ -231,7 +231,7 @@ local function BuildGeneral(panel)
 		for i, pack in ipairs(installed) do
 			local button = Button(panel, pack.label, width, function()
 				ns.SetPack(pack.id);
-				group.Refresh();
+				panel.Refresh();
 				panel.preview:Refresh();
 			end);
 			button.pack = pack.id;
@@ -268,7 +268,23 @@ local function BuildGeneral(panel)
 		Add(left);
 		return Add(right, below);
 	end
-	y = Add(Check(panel, "crit", "UwU on my crits", "Plays a random uwu when you land a critical hit.", y));
+	local crit, afterCrit = Check(panel, "crit", "UwU on my crits", "Plays a random uwu when you land a critical hit.", y);
+	-- Only there while the OIIA pack is chosen, in a row's free right side.
+	local oiiaStreak = Check(panel, "oiiaStreak", "OIIA streak music",
+		"With the OIIA pack, 3 crits in 5 seconds make the cat go wild and play its song until you stop critting. Try /uwu streak.", y,
+		function()
+			if not ns.db.oiiaStreak then
+				ns.EndStreak();
+			end
+		end);
+	local refreshStreak = oiiaStreak.Refresh;
+	function oiiaStreak:Refresh()
+		refreshStreak(self);
+		local shown = ns.db.pack == "oiia";
+		self:SetShown(shown);
+		self.Label:SetShown(shown);
+	end
+	y = Pair(crit, oiiaStreak, afterCrit, y);
 	local critHeal, afterHeal = Check(panel, "critHeal", "Also on my crit heals",
 		"Plays an uwu when one of your heals crits on you or your target. Needs \"UwU on my crits\".", y);
 	y = Pair(critHeal, Check(panel, "milestones", "Milestone cheers",

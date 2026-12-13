@@ -135,6 +135,21 @@ the player targets themselves the `target` copy of each hit is skipped (`TargetI
   them as new. At most every `dodgeCooldown` s (default 0: every dodge plays,
   decided 2026-12-05); `DODGE_GAP` (= `SMALL_GAP`, 0.2 s) keeps simultaneous dodges from stacking. Both sit in a
   **Tanking** section of the General tab (window height 814 for it). `/uwu dodge` and `/uwu parry` test it. Block and miss are left out.
+- **OIIA pack, crit streaks** (added 2026-12-13, the maintainer wanted the spinning cat): the `oiia` pack's look
+  (`PACK_STYLES.oiia` in `Bubble.lua`) is the OIIA OIIA spinning cat instead of text, a flipbook icon
+  (`flipbook = { frames, cols, rows, fps }`, `ns.SetFlipFrame`) from `textures/oiia.tga`: 16 frames (three turns at
+  the source's 30 fps, loops cleanly) cut from a green-screen YouTube video by `python tools/build_oiia.py <video>`
+  (ffmpeg chromakey + Pillow). Hurt tints it red. `Streak.lua`: with OIIA chosen on its own (not in Mix), `oiiaStreak`
+  (default on, its checkbox shows in the General tab only then), `crit` on and not silenced (`ns.StreakAllowed`),
+  3 crits within 5 s start a streak: the cat stays at the crit spot, grows (+0.1 per crit, max 2.5) and spins faster
+  (+3 fps per crit, max 60), and a clip of the pack's `streak` pool loops (`PlaySoundFile` handle, restarted on
+  `SOUNDKIT_FINISHED`, `StopSound` with a 0.3 s fade at the end). It ends 4 s after the last crit, on death, on a
+  pack change or when a gate closes (checked every 0.25 s). Over the song the short crit / small clips and the dodge
+  small fallback stay quiet; milestone, hurt, kill and death clips play over it, and a killing crit feeds the
+  streak. `bubbles` off hides the cat, the song still plays. `/uwu streak` starts a test streak whatever the
+  options say. The `streak` pool is exempt from the 2.5 s cap in `build_sounds.py` and has a **Streak** button in
+  the Sounds tab only when the chosen pack has such clips. The pack's clips are learned on the first login that
+  sees them (`db.oiiaClipsKnown`), not muted as new.
 
 ## Sounds
 
@@ -180,6 +195,9 @@ No sexually explicit sounds in the public set (CurseForge content rules), with o
 sexual lines too, knowing CurseForge may object). Its clips are gachimuchi memes from myinstants
 (`raw/public/gachi/`), it is marked `mix = false` in `PACKS` so Mix never plays it, and its tooltip and the README
 say it has crude and sexual lines.
+The **OIIA** pack (decided 2026-12-13) ships myinstants OIIA OIIA clips the maintainer picked (`raw/public/oiia/`)
+and, by the maintainer's choice, frames of the meme cat cut from a green-screen YouTube video instead of a drawing
+of our own: like the meme clips not freely licensed, credited in `CREDITS.md` and removed on request.
 
 ## Rules
 

@@ -1,0 +1,206 @@
+-- OIIA crit streaks: 3 crits within 5 s make the spinning cat stay on screen at
+-- the crit spot, grow with every further crit and spin faster, while a song of
+-- the pack's streak pool loops. 4 s without a crit (or dying, or anything that
+-- switches it off) ends it: the song stops and the cat shrinks away.
+-- ForeverUwU.lua feeds the crits and supplies the gates (ns.StreakAllowed) and
+-- the songs (ns.NextStreakSong).
+
+local _, ns = ...;
+
+local START_CRITS = 3;
+local START_WINDOW = 5;
+local END_AFTER = 4;
+local CHECK_EVERY = 0.25;
+-- The cat grows by GROW per crit after the start, up to MAX_SCALE, and spins
+-- FPS_STEP frames a second faster per crit; BASE_FPS is the source's speed.
+local GROW = 0.1;
+local MAX_SCALE = 2.5;
+local BASE_FPS = 30;
+local FPS_STEP = 3;
+local MAX_FPS = 60;
+local CAT_SIZE = 128;
+local POP_IN = 0.25;
+local SHRINK = 0.3;
+-- Each crit kicks the cat a little bigger for a moment.
+local KICK = 0.15;
+local KICK_DECAY = 6;
+local FADE_OUT_MS = 300;
+local CHANNEL = "Master";
+
+local recent = {};
+local active, testing = false, false;
+local extra, lastCrit = 0, 0;
+local handle, ticker;
+local cat;
+
+local function Flipbook()
+	local style = ns.BubbleStyle("oiia", "crit");
+	return style and style.flipbook;
+end
+
+local function TargetScale()
+	return math.min(MAX_SCALE, 1 + GROW * extra);
+end
+
+local function OnUpdate(self, elapsed)
+	self.age = self.age + elapsed;
+	self.kick = self.kick * math.max(0, 1 - KICK_DECAY * elapsed);
+	local fps = math.min(MAX_FPS, BASE_FPS + FPS_STEP * extra);
+	self.phase = self.phase + elapsed * fps;
+	ns.SetFlipFrame(self.icon, self.flipbook, math.floor(self.phase));
+	local scale;
+	if self.leaving then
+		local t = self.age / SHRINK;
+		if t >= 1 then
+			self:Hide();
+			return;
+		end
+		scale = self.from * (1 - t);
+		self:SetAlpha(1 - t);
+	else
+		local t = math.min(1, self.age / POP_IN);
+		scale = TargetScale() * t + self.kick;
+		self:SetAlpha(math.min(1, t * 2));
+	end
+	scale = math.max(0.01, scale);
+	self.scale = scale;
+	local pos = ns.db.bubblePos.crit;
+	self:SetScale(scale);
+	-- Offsets are in the frame's own scale, so undo it to keep the spot fixed.
+	self:ClearAllPoints();
+	self:SetPoint("CENTER", UIParent, "CENTER", pos.x / scale, pos.y / scale);
+end
+
+local function CreateCat()
+	local f = CreateFrame("Frame", nil, UIParent);
+	f:SetFrameStrata("HIGH");
+	f:SetSize(CAT_SIZE, CAT_SIZE);
+	f:Hide();
+	f.icon = f:CreateTexture(nil, "ARTWORK");
+	f.icon:SetAllPoints();
+	f.icon:SetTexture(ns.BUBBLE_MEDIA .. "textures\\oiia");
+	f:SetScript("OnUpdate", OnUpdate);
+	return f;
+end
+
+local function ShowCat()
+	local flipbook = Flipbook();
+	if not ns.db.bubbles or not flipbook then
+		return;
+	end
+	cat = cat or CreateCat();
+	cat.flipbook = flipbook;
+	cat.age, cat.phase, cat.kick = 0, 0, 0;
+	cat.leaving = false;
+	cat:Show();
+end
+
+local function PlaySong()
+	local path = ns.NextStreakSong and ns.NextStreakSong();
+	if not path then
+		handle = nil;
+		return;
+	end
+	local willPlay, soundHandle = PlaySoundFile(path:format(ns.db.volume), CHANNEL);
+	handle = willPlay and soundHandle or nil;
+end
+
+local function End()
+	if not active then
+		return;
+	end
+	active, testing = false, false;
+	if ticker then
+		ticker:Cancel();
+		ticker = nil;
+	end
+	if handle then
+		local stopping = handle;
+		-- Cleared first, so its SOUNDKIT_FINISHED doesn't start it again.
+		handle = nil;
+		StopSound(stopping, FADE_OUT_MS);
+	end
+	if cat and cat:IsShown() and not cat.leaving then
+		cat.leaving = true;
+		cat.from = cat.scale or TargetScale();
+		cat.age = 0;
+	end
+end
+
+local function Check()
+	if GetTime() - lastCrit > END_AFTER or not (testing or ns.StreakAllowed()) then
+		End();
+	end
+end
+
+local function Start(now)
+	active = true;
+	extra = 0;
+	lastCrit = now;
+	wipe(recent);
+	PlaySong();
+	ShowCat();
+	ticker = C_Timer.NewTicker(CHECK_EVERY, Check);
+end
+
+local function Feed(now)
+	extra = extra + 1;
+	lastCrit = now;
+	if cat and cat:IsShown() and not cat.leaving then
+		cat.kick = KICK;
+	elseif ns.db.bubbles then
+		-- Floating text switched back on mid-streak.
+		ShowCat();
+	end
+end
+
+-- A crit taken as the player's own. Returns whether a streak runs after it, so
+-- the short crit clip can stay quiet.
+function ns.StreakCrit(now)
+	if not ns.StreakAllowed() then
+		End();
+		return false;
+	end
+	if active then
+		Feed(now);
+		return true;
+	end
+	recent[#recent + 1] = now;
+	while recent[1] and now - recent[1] > START_WINDOW do
+		tremove(recent, 1);
+	end
+	if #recent >= START_CRITS then
+		Start(now);
+		return true;
+	end
+	return false;
+end
+
+function ns.StreakActive()
+	return active;
+end
+
+ns.EndStreak = End;
+
+-- /uwu streak: starts a streak whatever the options say, or feeds the one that
+-- runs. Returns false when there is no song to play.
+function ns.TestStreak()
+	local now = GetTime();
+	if active then
+		Feed(now);
+		return true;
+	end
+	Start(now);
+	testing = true;
+	return handle ~= nil;
+end
+
+-- The song ended on its own: play it (or the next one) again while the streak
+-- runs. A stopped song's handle was cleared already.
+local events = CreateFrame("Frame");
+events:RegisterEvent("SOUNDKIT_FINISHED");
+events:SetScript("OnEvent", function(_, _, soundHandle)
+	if active and handle and soundHandle == handle then
+		PlaySong();
+	end
+end);
