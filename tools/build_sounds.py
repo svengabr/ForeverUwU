@@ -44,7 +44,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 POOLS = ("crit", "hurt", "small", "dodge", "kill", "streak")
 # The first pack is the default one and keeps the folders without a pack name.
-PACKS = ("uwu", "hitmarker", "mlg", "gachi", "oiia")
+PACKS = ("uwu", "hitmarker", "mlg", "gachi", "oiia", "chiikawa")
 RAW_EXT = {".wav", ".mp3", ".ogg", ".m4a", ".flac", ".webm", ".opus", ".aac"}
 SETS = {
     "public": (ROOT / "raw" / "public", ROOT / "sounds", ROOT / "Sounds.lua"),

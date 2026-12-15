@@ -206,6 +206,10 @@ say it has crude and sexual lines.
 The **OIIA** pack (decided 2026-12-13) ships myinstants OIIA OIIA clips the maintainer picked (`raw/public/oiia/`)
 and, by the maintainer's choice, frames of the meme cat cut from a green-screen YouTube video instead of a drawing
 of our own: like the meme clips not freely licensed, credited in `CREDITS.md` and removed on request.
+The **Chiikawa** pack (decided 2026-12-15, a commenter asked for it) ships 39 myinstants clips of the anime
+(`raw/public/chiikawa/`); the maintainer listened and sorted each into crit, hurt, kill or dodge. It plays in Mix, and
+its clips are learned on the first login that has them (`db.chiikawaClipsKnown`), not muted as new. With it there are
+seven pack buttons in the General tab: from seven on, each is as wide as its label needs (`BuildGeneral`).
 
 ## Rules
 

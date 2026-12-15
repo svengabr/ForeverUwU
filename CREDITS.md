@@ -59,6 +59,10 @@ The OIIA pack's sounds are OIIA OIIA spinning cat meme clips and remixes as shar
 are there ("oiia short", "broken oiia", "OIIAIOIIIAI", "oiia cat remix", "OIIAOIIAOI made in Romania", "slipknot oiia",
 "oiia twisted gallery" …). All rights stay with their owners, and the clips are removed on request.
 
+The Chiikawa sound pack uses short clips of Usagi, Hachiware, Chiikawa and Momonga from the anime Chiikawa (by Nagano)
+as shared on myinstants.com ("Wula!", "Unayaha", "Haiyaha!", "Zen zen waganai", "Hachiware - Oi", "chiikawa_yada",
+"Momonga ushya ushya ushya!" …). All rights stay with their owners, and the clips are removed on request.
+
 The spinning cat of the OIIA pack (`textures/oiia.tga`) is cut from the green-screen video "Green Screen Spinning Cat
 Meme | OIIAIOIIIAI Meme" by Yadro Green Screen on YouTube (https://youtu.be/I68Ehtbu84M), itself made from the OIIA
 OIIA spinning cat meme. All rights stay with their owners, and the frames are removed on request.

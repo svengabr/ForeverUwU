@@ -74,6 +74,14 @@ local PACK_STYLES = {
 		dodge = { text = { 1, 1, 1 }, scale = 0.8, alpha = 1, icon = "oiia", iconSize = 96, flipbook = OIIA_FLIP, lifetime = 1, rise = 20 },
 		kill = { text = { 1, 1, 1 }, scale = 1.2, alpha = 1, icon = "oiia", iconSize = 96, flipbook = OIIA_FLIP, lifetime = 1.5, rise = 20 },
 	},
+	-- Chiikawa: soft yellow like Usagi on a crit, Hachiware's blue on a dodge.
+	chiikawa = {
+		crit = { text = { 1, 0.9, 0.55 }, scale = 1, alpha = 1, heart = true, texts = { "wula!", "una!", "haiyaha!", "yaha!" } },
+		small = { text = { 1, 0.95, 0.75 }, scale = 0.55, alpha = 0.8, texts = { "una", "wula", "yaha" } },
+		hurt = { text = { 1, 0.45, 0.45 }, scale = 1, alpha = 1, texts = { "haaa?!", "waaah!", "yada!" } },
+		dodge = { text = { 0.5, 0.75, 1 }, scale = 0.9, alpha = 1, texts = { "haiyaha!", "yiha!" } },
+		kill = { text = { 1, 0.7, 0.8 }, scale = 1.1, alpha = 1, heart = true, texts = { "USHA USHA!", "YAHAAA!" } },
+	},
 	-- Gachimuchi: leather brown on a crit, red when the player is hit.
 	gachi = {
 		crit = { text = { 0.95, 0.6, 0.3 }, scale = 1, alpha = 1, texts = { "WOO!", "THAT'S POWER", "BOY NEXT DOOR", "DUNGEON MASTER", "MMM YES" } },

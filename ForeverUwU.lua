@@ -72,6 +72,7 @@ local PACKS = {
 	{ id = "mlg", label = "MLG" },
 	{ id = "gachi", label = "Gachi", mix = false },
 	{ id = "oiia", label = "OIIA" },
+	{ id = "chiikawa", label = "Chiikawa" },
 };
 local DEFAULT_PACK = PACKS[1].id;
 local MIX = "mix";
@@ -344,6 +345,7 @@ local MILESTONE_CLIPS = {
 	mlg = { "air-horns", "air-horn" },
 	gachi = { "thats-power", "woo" },
 	oiia = { "oiia-long", "oiia-oiia-cat" },
+	chiikawa = { "yaaahaaa", "birthday-spell" },
 };
 local BIG = 1.4;
 
@@ -490,6 +492,7 @@ local DEATH_CLIPS = {
 	mlg = { "wasted", "mission-failed", "you-have-been-slain", "game-over" },
 	gachi = { "oh-shit-im-sorry", "aaaahhh" },
 	oiia = { "broken-oiia", "viktor-bob" },
+	chiikawa = { "momonga-crying", "momonga-embuuu" },
 };
 local DEATH_DELAY = 0.8;
 
@@ -1066,13 +1069,19 @@ local function MarkNewClips()
 	-- So are the OIIA pack's (1.19.0): a player who picks the pack hears it.
 	local firstOiia = first or not db.oiiaClipsKnown;
 	db.oiiaClipsKnown = true;
+	-- And the Chiikawa pack's, on the first login that has its clips.
+	local firstChiikawa = first or not db.chiikawaClipsKnown;
 	for _, list in ipairs(ns.soundLists or {}) do
+		if list.pack == "chiikawa" and list.set ~= "local" then
+			db.chiikawaClipsKnown = true;
+		end
 		if list.set ~= "local" then
 			for _, kind in ipairs({ "crit", "small", "hurt", "dodge", "kill", "streak" }) do
 				for _, path in ipairs(list[kind] or {}) do
 					if not db.knownClips[path] then
 						db.knownClips[path] = true;
 						local learned = first or list.pack == "oiia" and firstOiia
+							or list.pack == "chiikawa" and firstChiikawa
 							or kind == "dodge" and firstDodge
 							or kind == "kill" and firstKill
 							or kind == "hurt" and firstAra and ns.ClipGroup(list, kind, path) == "ara";

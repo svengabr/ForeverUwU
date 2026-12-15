@@ -159,6 +159,7 @@ local PACK_TIPS = {
 	mlg = "Montage parody classics: air horns, \"Damn son!\", \"Oh baby a triple!\", and \"Emotional damage!\" when you get hit hard.",
 	gachi = "Gachimuchi wrestling memes: \"Woo!\", \"That's power, son!\", \"Boy next door\" and screams when you get hit hard. Contains crude and sexual lines. Not part of the mix.",
 	oiia = "The OIIA OIIA spinning cat: a short \"oiia\" and the cat spinning on every crit. Crit a lot and the cat goes wild while its song plays (OIIA streak music).",
+	chiikawa = "Chiikawa, Hachiware, Usagi and Momonga: \"wula!\", \"una!\" and \"yahaaa!\" on your crits, an indignant \"haaa?!\" when you get hit hard, and \"haiyaha!\" when you dodge.",
 	mix = "All packs at once: every sound picks from the clips of every pack, each with its own floating text. Gachi only plays when picked on its own.",
 };
 
@@ -244,6 +245,22 @@ local function BuildGeneral(panel)
 			button:SetPoint("TOPLEFT", left + (i - 1) * (width + 4), y - 1);
 			Tooltip(button, pack.label, PACK_TIPS[pack.id]);
 			buttons[i] = button;
+		end
+		-- Seven don't fit at one width: each gets its label's, and they share
+		-- what is left up to the preview.
+		if #buttons > 6 then
+			local labels = 0;
+			for _, button in ipairs(buttons) do
+				labels = labels + button:GetTextWidth();
+			end
+			local pad = math.floor((484 - left - (#buttons - 1) * 4 - labels) / #buttons);
+			for i, button in ipairs(buttons) do
+				button:SetWidth(button:GetTextWidth() + pad);
+				if i > 1 then
+					button:ClearAllPoints();
+					button:SetPoint("LEFT", buttons[i - 1], "RIGHT", 4, 0);
+				end
+			end
 		end
 		controls[#controls + 1] = group;
 		y = y - ROW - 6;
