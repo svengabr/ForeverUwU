@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.20.0
+
+- New **Chiikawa** sound pack, as asked for in the comments: Usagi's "wula!", "una!", "unayaha!" and "yahaaa!", Hachiware's "zenzen wakannai!" and more on your crits, "haaa?!", "oi!", "yada!" and a crying Momonga when you get hit, "usha usha usha!" on killing blows and "haiyaha!" when you dodge or parry. 39 clips in all. Pick it under Sound pack in the General tab, or hear it in **Mix**. Every clip can be switched off under `/uwu sounds`.
+
 ## 1.19.0
 
 - The floating texts for crits, hits taken, tanking and kills can each sit at their own spot. Click **Move texts** in the General tab (or type `/uwu move`), drag them where you want them and press Done or Escape. **Reset positions** puts them all back. They start where your text was before, so nothing moves with the update.
