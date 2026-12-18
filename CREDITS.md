@@ -61,7 +61,9 @@ are there ("oiia short", "broken oiia", "OIIAIOIIIAI", "oiia cat remix", "OIIAOI
 
 The Chiikawa sound pack uses short clips of Usagi, Hachiware, Chiikawa and Momonga from the anime Chiikawa (by Nagano)
 as shared on myinstants.com ("Wula!", "Unayaha", "Haiyaha!", "Zen zen waganai", "Hachiware - Oi", "chiikawa_yada",
-"Momonga ushya ushya ushya!" …). All rights stay with their owners, and the clips are removed on request.
+"Momonga ushya ushya ushya!" …), plus three lines cut from YouTube videos: Chiikawa's "unsho"
+(https://youtu.be/WqVZozT9yEA), Chiikawa singing "ya ya unpa pa" (https://youtu.be/s-EKv6Po3xs) and Hachiware's
+"nantoka nare" (https://youtu.be/Wy7y5umGTb8). All rights stay with their owners, and the clips are removed on request.
 
 The spinning cat of the OIIA pack (`textures/oiia.tga`) is cut from the green-screen video "Green Screen Spinning Cat
 Meme | OIIAIOIIIAI Meme" by Yadro Green Screen on YouTube (https://youtu.be/I68Ehtbu84M), itself made from the OIIA

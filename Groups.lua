@@ -2,7 +2,9 @@
 -- real uwus and owos play by default; the other groups are switched on in the
 -- Sounds tab (db.groupOff, keyed by group id). A clip belongs to the first
 -- group whose rule matches its file name; whatever matches none counts as an
--- anime line. Hurt clips are either ara ara (on) or other hurt sounds (off).
+-- anime line. The ara ara hurt clips are rendered as crit clips too, in a
+-- group of their own (off). Hurt clips are either ara ara (on) or other hurt
+-- sounds (off).
 -- The dodge pool, the other packs and local clips have no groups.
 
 local _, ns = ...;
@@ -11,6 +13,8 @@ local _, ns = ...;
 ns.CLIP_GROUPS = {
 	{ id = "uwu", label = "UwU & OwO", on = true,
 		tip = "The real thing: every clip that says uwu, owo or hewwo." },
+	{ id = "critAra", label = "Ara ara",
+		tip = "The ara ara clips from Ouch, on your crits. Untick the other groups to hear nothing but ara ara." },
 	{ id = "nya", label = "Nya & rawr",
 		tip = "Cat girl nyas, nyans, rawrs and purrs." },
 	{ id = "anime", label = "Anime lines",
@@ -45,7 +49,16 @@ local HOLOLIVE = {
 	"kronii", "lamy", "marine", "matsuri", "mumei", "okayu", "pekora", "polka", "raora", "suisei", "zeta",
 };
 
+-- "ara" as a word of the file name: ara-ara, akeno-ara-ara, biboo-ara, not kiara.
+-- tools/build_sounds.py picks the hurt clips for the crit pool by the same rule.
+local function SaysAra(name)
+	return ("-" .. name .. "-"):find("%-ara%-") ~= nil;
+end
+
 local function GroupOf(name)
+	if SaysAra(name) then
+		return "critAra";
+	end
 	if name:find("uwu") or name:find("owo") or name:find("hewwo") then
 		return "uwu";
 	end
@@ -67,12 +80,8 @@ local function GroupOf(name)
 	return "anime";
 end
 
--- "ara" as a word of the file name: ara-ara, akeno-ara-ara, biboo-ara, not kiara.
 local function HurtGroupOf(name)
-	if ("-" .. name .. "-"):find("%-ara%-") then
-		return "ara";
-	end
-	return "hurtOther";
+	return SaysAra(name) and "ara" or "hurtOther";
 end
 
 -- The group of a clip in a sound list, or nil for clips without groups.

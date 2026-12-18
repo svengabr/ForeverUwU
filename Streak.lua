@@ -1,7 +1,8 @@
 -- OIIA crit streaks: 3 crits within 5 s make the spinning cat stay on screen at
 -- the crit spot, grow with every further crit and spin faster, while a song of
 -- the pack's streak pool loops. 4 s without a crit (or dying, or anything that
--- switches it off) ends it: the song stops and the cat shrinks away.
+-- switches it off) ends it: the song stops and the cat shrinks away. The longer
+-- it lasts, the more small cats of different sizes join around the big one.
 -- ForeverUwU.lua feeds the crits and supplies the gates (ns.StreakAllowed) and
 -- the songs (ns.NextStreakSong).
 
@@ -36,6 +37,19 @@ local DISCO_AFTER = 7;
 local DISCO_SPEED = 0.8;
 local DISCO_ALPHA = 0.65;
 local DISCO_FADE_IN = 0.5;
+-- Small cats that join a long streak: after = seconds into it, x / y = offset
+-- from the big cat's spot, size = its share of CAT_SIZE. They keep clear of the
+-- big cat at its largest (MAX_SCALE) and of each other.
+local KITTENS = {
+	{ after = 5, x = -210, y = -20, size = 0.6 },
+	{ after = 8, x = 215, y = 30, size = 0.5 },
+	{ after = 11, x = 180, y = -165, size = 0.8 },
+	{ after = 14, x = -170, y = -170, size = 0.45 },
+	{ after = 18, x = -300, y = 90, size = 0.35 },
+	{ after = 22, x = 310, y = -60, size = 0.65 },
+	{ after = 26, x = -330, y = -110, size = 0.75 },
+	{ after = 30, x = 300, y = 140, size = 0.4 },
+};
 local CHANNEL = "Master";
 
 local recent = {};
@@ -71,6 +85,66 @@ local function Rainbow(hue)
 		return x, 0, 1;
 	end
 	return 1, 0, x;
+end
+
+-- The small cats' frames, made when the first streak gets long enough.
+local kittens = {};
+
+local function CreateKitten(i)
+	local def = KITTENS[i];
+	local f = CreateFrame("Frame", nil, UIParent);
+	f:SetFrameStrata("HIGH");
+	f:SetSize(CAT_SIZE * def.size, CAT_SIZE * def.size);
+	f:Hide();
+	f.icon = f:CreateTexture(nil, "ARTWORK");
+	f.icon:SetAllPoints();
+	f.icon:SetTexture(ns.BUBBLE_MEDIA .. "textures\\oiia");
+	f.stand = f:CreateTexture(nil, "ARTWORK");
+	f.stand:SetAllPoints();
+	f.stand:SetTexture(ns.BUBBLE_MEDIA .. "textures\\oiia-stand");
+	f.stand:Hide();
+	kittens[i] = f;
+	return f;
+end
+
+-- Runs from the big cat's OnUpdate, so they come and go with it. fade: 1, down
+-- to 0 while the cat shrinks away.
+local function UpdateKittens(big, fade)
+	local since = GetTime() - startTime;
+	local pos = ns.db.bubblePos.crit;
+	for i, def in ipairs(KITTENS) do
+		local f = kittens[i];
+		-- A streak that is over brings no new ones; those there shrink away.
+		local shown;
+		if big.leaving then
+			shown = f and f:IsShown();
+		else
+			shown = since >= def.after;
+		end
+		if shown then
+			f = f or CreateKitten(i);
+			-- Each one turns a bit apart from the others, so they don't all
+			-- stop and stare at once.
+			local standing = (big.cycle + i * 0.7) % (SPIN_TIME + STAND_TIME) >= SPIN_TIME;
+			f.icon:SetShown(not standing);
+			f.stand:SetShown(standing);
+			ns.SetFlipFrame(f.icon, big.flipbook, math.floor(big.phase) + i * 5);
+			local scale = math.max(0.01, math.min(1, (since - def.after) / POP_IN) * fade);
+			f:SetAlpha(fade);
+			f:SetScale(scale);
+			f:ClearAllPoints();
+			f:SetPoint("CENTER", UIParent, "CENTER", (pos.x + def.x) / scale, (pos.y + def.y) / scale);
+			f:Show();
+		elseif f then
+			f:Hide();
+		end
+	end
+end
+
+local function HideKittens()
+	for _, f in pairs(kittens) do
+		f:Hide();
+	end
 end
 
 local function OnUpdate(self, elapsed)
@@ -111,10 +185,12 @@ local function OnUpdate(self, elapsed)
 		end
 		scale = self.from * (1 - t);
 		self:SetAlpha(1 - t);
+		UpdateKittens(self, 1 - t);
 	else
 		local t = math.min(1, self.age / POP_IN);
 		scale = math.min(MAX_SCALE, TargetScale() * t + self.kick);
 		self:SetAlpha(math.min(1, t * 2));
+		UpdateKittens(self, 1);
 	end
 	scale = math.max(0.01, scale);
 	self.scale = scale;
@@ -149,6 +225,7 @@ local function CreateCat()
 	f.discoStand:SetBlendMode("ADD");
 	f.discoStand:Hide();
 	f:SetScript("OnUpdate", OnUpdate);
+	f:SetScript("OnHide", HideKittens);
 	return f;
 end
 
@@ -257,12 +334,32 @@ function ns.StreakCrit(now)
 	return active and handle ~= nil;
 end
 
+-- Whether a streak runs, with or without a song.
+function ns.StreakRunning()
+	return active;
+end
+
 -- Whether a streak's song plays, so other small clips stay quiet.
 function ns.StreakActive()
 	return active and handle ~= nil;
 end
 
 ns.EndStreak = End;
+
+-- Another song was picked (ns.CycleStreakSong): a running streak changes to it
+-- right away. Returns whether one runs.
+function ns.RestartStreakSong()
+	if not active then
+		return false;
+	end
+	if handle then
+		local stopping = handle;
+		handle = nil;
+		StopSound(stopping, FADE_OUT_MS);
+	end
+	PlaySong();
+	return true;
+end
 
 -- /uwu streak [seconds]: starts a streak whatever the options say, or feeds the
 -- one that runs. With seconds, a made-up crit every second keeps it going that

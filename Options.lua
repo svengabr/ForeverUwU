@@ -294,12 +294,31 @@ local function BuildGeneral(panel)
 				ns.EndStreak();
 			end
 		end);
+	-- The song picker right of it, up to the preview (x 484): a click steps
+	-- through shuffle and every song, and plays the new one.
+	local song = Button(panel, "", 100, function(_, mouse)
+		ns.CycleStreakSong(mouse == "RightButton" and -1 or 1);
+		ns.RefreshStreakSong();
+		-- A running streak plays the new song already.
+		ns.PreviewSong(not ns.StreakRunning() and ns.StreakSong() or nil);
+	end);
+	song:RegisterForClicks("LeftButtonUp", "RightButtonUp");
+	song:SetNormalFontObject("GameFontNormalSmall");
+	song:SetHighlightFontObject("GameFontHighlightSmall");
+	song:SetPoint("TOPRIGHT", panel, "TOPLEFT", 484, y - 1);
+	Tooltip(song, "Streak song",
+		"The song of a crit streak. Click for the next one, right-click for the one before. Shuffle plays the songs ticked under Sounds > Streak. Also: /uwu song, even mid-streak.");
+	function ns.RefreshStreakSong()
+		song:SetText(ns.StreakSongLabel());
+	end
 	local refreshStreak = oiiaStreak.Refresh;
 	function oiiaStreak:Refresh()
 		refreshStreak(self);
 		local shown = ns.db.pack == "oiia";
 		self:SetShown(shown);
 		self.Label:SetShown(shown);
+		song:SetShown(shown);
+		ns.RefreshStreakSong();
 	end
 	y = Pair(crit, oiiaStreak, afterCrit, y);
 	local critHeal, afterHeal = Check(panel, "critHeal", "Also on my crit heals",

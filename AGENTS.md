@@ -39,7 +39,11 @@ the player targets themselves the `target` copy of each hit is skipped (`TargetI
   the non-uwu crit groups; existing players get it switched off once and a chat line). The ara clips added then are
   learned once (`db.araClipsKnown`) instead of starting muted as new. Eight old hurt clips named ara-ara that don't
   say it (checked with Whisper large-v3) were renamed after their content, also in `RENAMED`. With `hurtOther` off,
-  `DEATH_CLIPS` (all non-ara) fall back to a random ara ara. The dodge pool, other packs and local clips have no
+  `DEATH_CLIPS` (all non-ara) fall back to a random ara ara. The same ara clips are also rendered into the crit and
+  small pools (added 2026-12-18, two commenters wanted ara ara on crits): group `critAra`, off by default, learned
+  once (`db.critAraClipsKnown`). `build_sounds.py` takes them from `raw/public/hurt/` (`ARA`, the same file name rule
+  as `SaysAra` in `Groups.lua`), so a new ara clip goes into `hurt` only; as files of their own, their ticks are
+  independent of the Ouch ones. The dodge pool, other packs and local clips have no
   groups. Clips named uwu / owo that don't say it were renamed
   after their content (decided 2026-12-05); `RENAMED` in `ForeverUwU.lua` carries `db.muted` / `db.knownClips` over.
 - **Throttle:** a full crit uwu plays at most every `critCooldown` s (default 1.5); crits in between play a small
@@ -151,7 +155,12 @@ the player targets themselves the `target` copy of each hit is skipped (`TargetI
   other clip plays at all (decided 2026-12-13, the maintainer wants the long song uninterrupted): `PlayPath` and
   `PlayEmotePath` keep quiet and only the floating text shows; dying ends the streak first, so the death clip
   plays. A killing crit feeds the
-  streak. `bubbles` off hides the cat, the song still plays. `/uwu streak` starts a test streak whatever the
+  streak. Small cats join a long streak (added 2026-12-18, a CurseForge commenter asked): `KITTENS` in
+  `Streak.lua` lists up to eight with their second, offset from the crit spot and size; they are drawn from the big
+  cat's `OnUpdate`, clear of it at `MAX_SCALE`, without the disco glow, and shrink away with it. `db.streakSong` (a
+  path, nil = shuffle through the ticked songs) is the song picked with the button next to `oiiaStreak` or
+  `/uwu song` (`ns.CycleStreakSong`); a picked song plays even when it is unticked, and a running streak changes to
+  it at once. `bubbles` off hides the cats, the song still plays. `/uwu streak` starts a test streak whatever the
   options say (not without a song to play); `/uwu streak 20` keeps it going 20 s (at most 60) with a made-up crit
   every second. The song is stopped on `PLAYER_LOGOUT` too, since a reload drops its
   handle. On the Sounds page a streak song plays through `ns.PreviewSong`: one at a time, a second click or closing
@@ -207,7 +216,8 @@ The **OIIA** pack (decided 2026-12-13) ships myinstants OIIA OIIA clips the main
 and, by the maintainer's choice, frames of the meme cat cut from a green-screen YouTube video instead of a drawing
 of our own: like the meme clips not freely licensed, credited in `CREDITS.md` and removed on request.
 The **Chiikawa** pack (decided 2026-12-15, a commenter asked for it) ships 39 myinstants clips of the anime
-(`raw/public/chiikawa/`); the maintainer listened and sorted each into crit, hurt, kill or dodge. It plays in Mix, and
+(`raw/public/chiikawa/`); the maintainer listened and sorted each into crit, hurt, kill or dodge. Three crit clips cut
+from YouTube videos followed on a commenter's request (2026-12-18). It plays in Mix, and
 its clips are learned on the first login that has them (`db.chiikawaClipsKnown`), not muted as new. With it there are
 seven pack buttons in the General tab: from seven on, each is as wide as its label needs (`BuildGeneral`).
 

@@ -1066,6 +1066,10 @@ local function MarkNewClips()
 	-- the Ara ara group is how to hear them, so they don't start muted.
 	local firstAra = first or not db.araClipsKnown;
 	db.araClipsKnown = true;
+	-- The same clips on crits (1.21.0): their group is off until a player wants
+	-- them, and then it should play.
+	local firstCritAra = first or not db.critAraClipsKnown;
+	db.critAraClipsKnown = true;
 	-- So are the OIIA pack's (1.19.0): a player who picks the pack hears it.
 	local firstOiia = first or not db.oiiaClipsKnown;
 	db.oiiaClipsKnown = true;
@@ -1084,7 +1088,8 @@ local function MarkNewClips()
 							or list.pack == "chiikawa" and firstChiikawa
 							or kind == "dodge" and firstDodge
 							or kind == "kill" and firstKill
-							or kind == "hurt" and firstAra and ns.ClipGroup(list, kind, path) == "ara";
+							or kind == "hurt" and firstAra and ns.ClipGroup(list, kind, path) == "ara"
+							or firstCritAra and ns.ClipGroup(list, kind, path) == "critAra";
 						if not learned then
 							newClips[path] = true;
 							-- Small uwus are cut from the crit clips.
@@ -1120,8 +1125,50 @@ function ns.StreakAllowed()
 	return db.enabled and db.pack == "oiia" and db.oiiaStreak and db.crit and not Silenced();
 end
 
+-- The streak song picked with the song button or /uwu song (db.streakSong, a
+-- path), or nil for a shuffle through the songs ticked under Sounds > Streak.
+-- A picked song plays whether it is ticked or not.
+function ns.StreakSong()
+	for _, clip in ipairs(db.streakSong and ns.Clips("streak") or {}) do
+		if clip.path == db.streakSong then
+			return db.streakSong;
+		end
+	end
+end
+
 function ns.NextStreakSong()
-	return NextSound("streak");
+	return ns.StreakSong() or NextSound("streak");
+end
+
+function ns.StreakSongLabel()
+	local path = ns.StreakSong();
+	if not path then
+		return "Shuffle";
+	end
+	local name = path:match("([^\\]+)%.ogg$") or path;
+	local captions = ns.CAPTIONS[clipPacks[path] or db.pack];
+	return captions and captions[name] or name;
+end
+
+-- Steps through shuffle and every song of the pack (step 1 or -1). A running
+-- streak changes its song at once. Returns false when the pack has no songs.
+function ns.CycleStreakSong(step)
+	local clips = ns.Clips("streak");
+	if #clips == 0 then
+		return false;
+	end
+	local current = ns.StreakSong();
+	-- 0 is the shuffle.
+	local at = 0;
+	for i, clip in ipairs(clips) do
+		if clip.path == current then
+			at = i;
+		end
+	end
+	at = (at + step) % (#clips + 1);
+	db.streakSong = at > 0 and clips[at].path or nil;
+	ns.RestartStreakSong();
+	return true;
 end
 
 -- A streak song played from the Sounds page: the one before it stops, and the
@@ -1274,6 +1321,15 @@ SlashCmdList.FOREVERUWU = function(msg)
 		local seconds = tonumber(strmatch(msg, "^streak%s+(%d+)$"));
 		if not ns.TestStreak(seconds and math.min(seconds, 60)) then
 			print("|cffff80c0Forever UwU|r: no streak song to play. Pick the OIIA pack, and check its songs under /uwu sounds > Streak.");
+		end
+	elseif msg == "song" then
+		if ns.CycleStreakSong(1) then
+			print("|cffff80c0Forever UwU|r: streak song: " .. ns.StreakSongLabel());
+			if ns.RefreshStreakSong then
+				ns.RefreshStreakSong();
+			end
+		else
+			print("|cffff80c0Forever UwU|r: no streak songs in this sound pack. Pick the OIIA pack.");
 		end
 	elseif msg == "emotes" then
 		ns.ToggleOptions("emotes");

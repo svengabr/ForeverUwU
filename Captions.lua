@@ -376,6 +376,9 @@ ns.CAPTIONS = {
 		["pajama-party"] = "pajama party~",
 		["uriri"] = "uriri",
 		["sniffing-melon"] = "sniff sniff",
+		["chiikawa-unsho"] = "unsho!",
+		["chiikawa-yaya-unpapa"] = "ya ya unpa pa~",
+		["hachiware-nantoka-nare"] = "nantoka nare!",
 		-- hurt
 		["nani-nani"] = "nani nani?",
 		["hachiware-oi"] = "oi!",
@@ -419,7 +422,7 @@ ns.CAPTIONS = {
 		-- streak
 		["oiiaoiia"] = "OIIAOIIA",
 		["oiia-cat-remix"] = "OIIA REMIX",
-		["oiiaoiia-cat"] = "OIIAOIIA",
+		["oiiaoiia-cat"] = "OIIAOIIA CAT",
 		["feliz-oiia-cat"] = "FELIZ OIIA",
 		["oiiaoiiaoi-made-in-romania"] = "OIIA IN ROMANIA",
 		["oiia-blue"] = "OIIA BLUE",
