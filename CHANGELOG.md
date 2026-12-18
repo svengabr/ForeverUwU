@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.21.0
+
+- Ara ara on your crits, as asked for in the comments: tick the new group **Ara ara** under `/uwu sounds` > **UwU** and all 34 ara ara clips join your crits. Untick **UwU & OwO** there as well and your crits are nothing but ara ara. It is off until you switch it on.
+- More cats, as asked for in the comments: in the **OIIA** pack, a long crit streak now brings friends. After 5 seconds a small cat joins the big one, then more of them in different sizes, up to eight after half a minute. They leave together when the streak ends. Try `/uwu streak 40`.
+- Pick the beat, as asked for in the comments: the new button next to **OIIA streak music** in the General tab steps through the pack's eight songs and plays each one; right-click goes back. `/uwu song` does the same, even in the middle of a streak. On **Shuffle**, as before, the songs ticked under `/uwu sounds` > **Streak** take turns.
+- Three more lines for the **Chiikawa** pack, as asked for in the comments: Chiikawa's "unsho!", Chiikawa singing "ya ya unpa pa" and Hachiware's "nantoka nare!" on your crits. Like all new clips they start switched off if you already had the addon: tick them under `/uwu sounds`.
+
 ## 1.20.0
 
 - New **Chiikawa** sound pack, as asked for in the comments: Usagi's "wula!", "una!", "unayaha!" and "yahaaa!", Hachiware's "zenzen wakannai!" and more on your crits, "haaa?!", "oi!", "yada!" and a crying Momonga when you get hit, "usha usha usha!" on killing blows and "haiyaha!" when you dodge or parry. 39 clips in all. Pick it under Sound pack in the General tab, or hear it in **Mix**. Every clip can be switched off under `/uwu sounds`.
