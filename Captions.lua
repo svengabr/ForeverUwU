@@ -49,6 +49,7 @@ ns.CAPTIONS = {
 		["giggle-2"] = "hehe~",
 		["giggle"] = "hehe~",
 		["girl-uwu-43540"] = UWU,
+		["fuwamoco-bau-bau"] = "BAU BAU!",
 		["gura-cute-and-funny"] = "cute and funny~",
 		["gura-dodon"] = "dodon ga dondondon~",
 		["gura-im-cute"] = "I'm cute~",

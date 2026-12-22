@@ -45,7 +45,7 @@ local MUSIC = {
 };
 
 local HOLOLIVE = {
-	"aqua", "ayame", "biboo", "fauna", "fubuki", "gura", "haato", "kanata", "kiara", "korone", "koyori",
+	"aqua", "ayame", "biboo", "fauna", "fubuki", "fuwamoco", "gura", "haato", "kanata", "kiara", "korone", "koyori",
 	"kronii", "lamy", "marine", "matsuri", "mumei", "okayu", "pekora", "polka", "raora", "suisei", "zeta",
 };
 

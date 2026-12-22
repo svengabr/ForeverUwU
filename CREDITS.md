@@ -17,7 +17,7 @@ owners, and the clips are removed on request.
 More uwu pack clips from myinstants.com, named as they are there: lines of hololive VTubers (Usada Pekora, Shirakami
 Fubuki, Inugami Korone, Nekomata Okayu, Houshou Marine, Hoshimachi Suisei, Amane Kanata, Nakiri Ayame, Minato Aqua,
 Yukihana Lamy, Omaru Polka, Akai Haato, Natsuiro Matsuri, Hakui Koyori, Uruha Rushia, Gawr Gura, Takanashi Kiara,
-Ceres Fauna, Ouro Kronii, Nanashi Mumei, Koseki Bijou, Raora Panthera, Vestia Zeta, Kobo Kanaeru), Blue Archive (Arona), Honkai: Star Rail
+Ceres Fauna, Ouro Kronii, Nanashi Mumei, Koseki Bijou, Raora Panthera, Vestia Zeta, Kobo Kanaeru, FUWAMOCO), Blue Archive (Arona), Honkai: Star Rail
 (The Herta), Genshin Impact (Paimon), Kaguya-sama, Steins;Gate (Mayushii), Doki Doki Literature Club (Natsuki),
 Neon Genesis Evangelion (Asuka), Toradora! (Taiga), Azur Lane (Hammann) and the VTubers Shylily ("rawr uwu", "purr") and Filian ("poggy woggy"), plus short rhythmic bits of at most
 2.5 s from Moe Shop's "Look So Good", Leat'eq's "Tokyo", Kasane Teto and nya / kawaii meme songs. The same applies:
