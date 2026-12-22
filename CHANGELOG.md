@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.22.0
+
+- FUWAMOCO's "BAU BAU!" joins the **Hololive** group of the uwu pack, as asked for by a player. Hear it under `/uwu sounds`: the group is off by default, and like all new clips this one starts switched off if you already had the addon, so tick both.
+
 ## 1.21.0
 
 - Ara ara on your crits, as asked for in the comments: tick the new group **Ara ara** under `/uwu sounds` > **UwU** and all 34 ara ara clips join your crits. Untick **UwU & OwO** there as well and your crits are nothing but ara ara. It is off until you switch it on.
