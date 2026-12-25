@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.23.0
+
+- Yandere lines, as asked for in the comments: "you're mine~", "look only at me~", "I'll find you~", "why are you hiding~?", a giggle, a laugh and more, 12 clips in all. Tick the new group **Yandere** under `/uwu sounds` > **UwU** and they join your crits. It is off until you switch it on.
+
 ## 1.22.0
 
 - FUWAMOCO's "BAU BAU!" joins the **Hololive** group of the uwu pack, as asked for by a player. Hear it under `/uwu sounds`: the group is off by default, and like all new clips this one starts switched off if you already had the addon, so tick both.
