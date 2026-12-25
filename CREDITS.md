@@ -29,6 +29,10 @@ Haikyuu!! "ara ara gomen", hololive's Ouro Kronii, Ceres Fauna, Gawr Gura, Vesti
 Tsunomaki Watame, Ironmouse, Lalabell Lullaby and anonymous "ara ara" / "mommy ara ara" / "ara ara uhuhu" clips. The
 same applies: all rights stay with their owners, and the clips are removed on request.
 
+The yandere lines of the uwu pack are from the [Free Yandere Voice Pack](https://maskedintrovert.itch.io/free-yandere-voice-pack)
+by MaskedIntrovert, free for individual and commercial use in games and other projects. The clips may not be resold or
+used on their own.
+
 The Hitmarker sound pack uses the hit marker tick and the Intervention sniper shot from Call of Duty: Modern Warfare 2
 (Activision / Infinity Ward), as shared on myinstants.com. The same applies: all rights stay with their owners, and
 the clips are removed on request.

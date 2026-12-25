@@ -32,7 +32,7 @@ the player targets themselves the `target` copy of each hit is skipped (`TargetI
 - **Clip groups** (`Groups.lua`, decided 2026-12-05: the uwu pack had too many clips that aren't uwu): the uwu
   pack's public crit / small clips belong to a group by file name rule (`ns.ClipGroup`, first match: `uwu` (says uwu,
   owo, hewwo; the only one on by default), `music` (explicit list), `miku` (`miku-*`), `hololive` (talent
-  prefix), `nya` (nya, rawr, roar), else `anime`). `db.groupOff[id]` gates the pools on top of `db.muted`; each group
+  prefix), `yandere` (`yandere-*`, off by default, learned once through `db.yandereClipsKnown`), `nya` (nya, rawr, roar), else `anime`). `db.groupOff[id]` gates the pools on top of `db.muted`; each group
   gets its default once, players from before the groups are told once in chat. The Sounds tab shows a heading with
   a checkbox per group. The uwu pack's public hurt clips have two groups (added 2026-12-08, a CurseForge commenter
   wanted only ara ara): `ara` (on; file name has "ara" as a word, so not kiara) and `hurtOther` (off by default like
@@ -207,6 +207,9 @@ start at their chosen piece through `VOICE_START` in `build_sounds.py`. 49 Holol
 Western VTubers (decided 2026-12-12, a commenter asked for them): Shylily's purr and Filian's "poggy woggy" from
 myinstants, SmugAlana's "ara ara" cut from a YouTube clip; clips players send from Discord or elsewhere are not
 taken, only public sources that can be credited.
+12 yandere lines (decided 2026-12-25, a commenter asked for them) come from MaskedIntrovert's Free Yandere Voice Pack on
+itch.io, licensed for use in games but not for resale or stand-alone use. The same commenter's OIIA x Kylie Minogue
+song was left out: a commercial song is not shipped.
 No sexually explicit sounds in the public set (CurseForge content rules), with one exception: the **Gachi** pack
 (decided 2026-12-12, a commenter asked for it; the maintainer picked every clip and chose to ship the crude and
 sexual lines too, knowing CurseForge may object). Its clips are gachimuchi memes from myinstants

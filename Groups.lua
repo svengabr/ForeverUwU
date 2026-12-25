@@ -21,6 +21,8 @@ ns.CLIP_GROUPS = {
 		tip = "Kawaii, sugoi, senpai, onii-chan, moe moe kyun, giggles and other short anime lines." },
 	{ id = "hololive", label = "Hololive",
 		tip = "Short lines of Hololive VTubers: Pekora's konpeko, Gura's shaaark, Ayame's yo dayo …" },
+	{ id = "yandere", label = "Yandere",
+		tip = "Sweet, possessive lines: \"you're mine\", \"look only at me\", \"I'll find you\", a giggle and a laugh." },
 	{ id = "miku", label = "Hatsune Miku",
 		tip = "Short spoken Miku clips." },
 	{ id = "music", label = "Music bits",
@@ -58,6 +60,9 @@ end
 local function GroupOf(name)
 	if SaysAra(name) then
 		return "critAra";
+	end
+	if name:find("^yandere%-") then
+		return "yandere";
 	end
 	if name:find("uwu") or name:find("owo") or name:find("hewwo") then
 		return "uwu";

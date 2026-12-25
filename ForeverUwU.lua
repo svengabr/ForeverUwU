@@ -1070,6 +1070,9 @@ local function MarkNewClips()
 	-- them, and then it should play.
 	local firstCritAra = first or not db.critAraClipsKnown;
 	db.critAraClipsKnown = true;
+	-- And the yandere lines: their group is off, too, until a player wants them.
+	local firstYandere = first or not db.yandereClipsKnown;
+	db.yandereClipsKnown = true;
 	-- So are the OIIA pack's (1.19.0): a player who picks the pack hears it.
 	local firstOiia = first or not db.oiiaClipsKnown;
 	db.oiiaClipsKnown = true;
@@ -1089,7 +1092,8 @@ local function MarkNewClips()
 							or kind == "dodge" and firstDodge
 							or kind == "kill" and firstKill
 							or kind == "hurt" and firstAra and ns.ClipGroup(list, kind, path) == "ara"
-							or firstCritAra and ns.ClipGroup(list, kind, path) == "critAra";
+							or firstCritAra and ns.ClipGroup(list, kind, path) == "critAra"
+							or firstYandere and ns.ClipGroup(list, kind, path) == "yandere";
 						if not learned then
 							newClips[path] = true;
 							-- Small uwus are cut from the crit clips.
