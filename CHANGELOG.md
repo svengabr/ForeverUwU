@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.0
+
+- Forever UwU now runs on **retail** World of Warcraft (12.1.7) too, with the same options and sounds. Retail doesn't tell addons when you swing your weapon, so auto attack crits work a little differently there: alone, every crit on your target counts while auto attack is on; in a group, they only count right after one of your spells.
+- Emote sounds know retail's emote texts in every language.
+- Tsundere lines on your crits, as asked for in the comments: tick the new group **Tsundere** under `/uwu sounds` > **UwU** and your crits earn you a "baka!" or a "hmph!". It is off until you switch it on.
+
 ## 1.23.0
 
 - Yandere lines, as asked for in the comments: "you're mine~", "look only at me~", "I'll find you~", "why are you hiding~?", a giggle, a laugh and more, 12 clips in all. Tick the new group **Yandere** under `/uwu sounds` > **UwU** and they join your crits. It is off until you switch it on.
