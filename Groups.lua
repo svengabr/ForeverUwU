@@ -2,8 +2,8 @@
 -- real uwus and owos play by default; the other groups are switched on in the
 -- Sounds tab (db.groupOff, keyed by group id). A clip belongs to the first
 -- group whose rule matches its file name; whatever matches none counts as an
--- anime line. The ara ara hurt clips are rendered as crit clips too, in a
--- group of their own (off). Hurt clips are either ara ara (on) or other hurt
+-- anime line. The ara ara and the tsundere (baka, hmph) hurt clips are rendered
+-- as crit clips too, each in a group of their own (off). Hurt clips are either ara ara (on) or other hurt
 -- sounds (off).
 -- The dodge pool, the other packs and local clips have no groups.
 
@@ -23,6 +23,8 @@ ns.CLIP_GROUPS = {
 		tip = "Short lines of Hololive VTubers: Pekora's konpeko, Gura's shaaark, Ayame's yo dayo …" },
 	{ id = "yandere", label = "Yandere",
 		tip = "Sweet, possessive lines: \"you're mine\", \"look only at me\", \"I'll find you\", a giggle and a laugh." },
+	{ id = "tsundere", label = "Tsundere",
+		tip = "Your crits earn you nothing but scorn: every \"baka!\" and \"hmph!\" from Ouch." },
 	{ id = "miku", label = "Hatsune Miku",
 		tip = "Short spoken Miku clips." },
 	{ id = "music", label = "Music bits",
@@ -57,9 +59,20 @@ local function SaysAra(name)
 	return ("-" .. name .. "-"):find("%-ara%-") ~= nil;
 end
 
+-- The scornful hurt clips: "baka" or "hmpf" as a word of the file name, and one
+-- hmph whose name doesn't say so. The same rule as TSUNDERE in build_sounds.py.
+local function IsTsundere(name)
+	local words = "-" .. name .. "-";
+	return words:find("%-baka%-") ~= nil or words:find("%-hmpf%-") ~= nil
+		or name:find("^angry%-anime%-girl%-") ~= nil;
+end
+
 local function GroupOf(name)
 	if SaysAra(name) then
 		return "critAra";
+	end
+	if IsTsundere(name) then
+		return "tsundere";
 	end
 	if name:find("^yandere%-") then
 		return "yandere";

@@ -781,10 +781,18 @@ local CAST_WINDOW = 1.5;
 local lastSwing, lastCast = -100, -100;
 local channeling = false;
 
+-- Retail has no PLAYER_SWING, and registering an unknown event is a Lua error.
+-- There, auto attack being switched on vouches for crits on the target instead.
+-- That says nothing about whose hit it was, so it only counts outside groups;
+-- in a group a crit needs a spell of the player (WasMine's other windows).
+local HAS_SWING_EVENT = C_EventUtils.IsEventValid("PLAYER_SWING");
+local autoAttacking = false;
+
 local function WasMine(time, onTarget)
 	return channeling
 		or (time - lastCast >= -SWING_SLACK and time - lastCast <= CAST_WINDOW)
-		or (onTarget and time - lastSwing >= -SWING_SLACK and time - lastSwing <= SWING_WINDOW);
+		or (onTarget and time - lastSwing >= -SWING_SLACK and time - lastSwing <= SWING_WINDOW)
+		or (onTarget and autoAttacking and not IsInGroup());
 end
 
 -- Runs action when the hit at time lines up with an action of the player;
@@ -937,6 +945,10 @@ local function OnUnitCombat(unit, event, flags, amount, school)
 		Debug(unit, event, flags, amount, critical and "CRIT" or "");
 		if event == "WOUND" then
 			local maxHealth = UnitHealthMax("player");
+			-- Can be a secret value on restricted maps, like the amount.
+			if not Usable(maxHealth) then
+				maxHealth = 0;
+			end
 			if critical or (amount and maxHealth > 0 and amount >= maxHealth * db.hurtPercent / 100) then
 				OnHurt();
 			end
@@ -1000,23 +1012,36 @@ local function UpdateEvents(frame)
 		frame:RegisterEvent("UNIT_COMBAT");
 		frame:RegisterEvent("COMBAT_TEXT_UPDATE");
 		frame:RegisterEvent("CHAT_MSG_COMBAT_XP_GAIN");
-		frame:RegisterEvent("PLAYER_SWING");
+		if HAS_SWING_EVENT then
+			frame:RegisterEvent("PLAYER_SWING");
+		else
+			frame:RegisterEvent("PLAYER_ENTER_COMBAT");
+			frame:RegisterEvent("PLAYER_LEAVE_COMBAT");
+		end
 		frame:RegisterEvent("PLAYER_DEAD");
 		frame:RegisterEvent("CHAT_MSG_TEXT_EMOTE");
 		frame:RegisterUnitEvent("UNIT_SPELLCAST_SUCCEEDED", "player");
 		frame:RegisterUnitEvent("UNIT_SPELLCAST_CHANNEL_START", "player");
 		frame:RegisterUnitEvent("UNIT_SPELLCAST_CHANNEL_STOP", "player");
+		frame:RegisterUnitEvent("UNIT_SPELLCAST_EMPOWER_STOP", "player");
 	else
 		frame:UnregisterEvent("UNIT_COMBAT");
 		frame:UnregisterEvent("COMBAT_TEXT_UPDATE");
 		frame:UnregisterEvent("CHAT_MSG_COMBAT_XP_GAIN");
-		frame:UnregisterEvent("PLAYER_SWING");
+		if HAS_SWING_EVENT then
+			frame:UnregisterEvent("PLAYER_SWING");
+		else
+			frame:UnregisterEvent("PLAYER_ENTER_COMBAT");
+			frame:UnregisterEvent("PLAYER_LEAVE_COMBAT");
+		end
 		frame:UnregisterEvent("PLAYER_DEAD");
 		frame:UnregisterEvent("CHAT_MSG_TEXT_EMOTE");
 		frame:UnregisterEvent("UNIT_SPELLCAST_SUCCEEDED");
 		frame:UnregisterEvent("UNIT_SPELLCAST_CHANNEL_START");
 		frame:UnregisterEvent("UNIT_SPELLCAST_CHANNEL_STOP");
+		frame:UnregisterEvent("UNIT_SPELLCAST_EMPOWER_STOP");
 		channeling = false;
+		autoAttacking = false;
 	end
 end
 
@@ -1073,6 +1098,9 @@ local function MarkNewClips()
 	-- And the yandere lines: their group is off, too, until a player wants them.
 	local firstYandere = first or not db.yandereClipsKnown;
 	db.yandereClipsKnown = true;
+	-- The same goes for the tsundere clips.
+	local firstTsundere = first or not db.tsundereClipsKnown;
+	db.tsundereClipsKnown = true;
 	-- So are the OIIA pack's (1.19.0): a player who picks the pack hears it.
 	local firstOiia = first or not db.oiiaClipsKnown;
 	db.oiiaClipsKnown = true;
@@ -1093,7 +1121,8 @@ local function MarkNewClips()
 							or kind == "kill" and firstKill
 							or kind == "hurt" and firstAra and ns.ClipGroup(list, kind, path) == "ara"
 							or firstCritAra and ns.ClipGroup(list, kind, path) == "critAra"
-							or firstYandere and ns.ClipGroup(list, kind, path) == "yandere";
+							or firstYandere and ns.ClipGroup(list, kind, path) == "yandere"
+							or firstTsundere and ns.ClipGroup(list, kind, path) == "tsundere";
 						if not learned then
 							newClips[path] = true;
 							-- Small uwus are cut from the crit clips.
@@ -1362,13 +1391,19 @@ frame:SetScript("OnEvent", function(self, event, arg1, ...)
 		OnKillingBlow("xp");
 	elseif event == "PLAYER_SWING" then
 		OnSwing(...);
+	elseif event == "PLAYER_ENTER_COMBAT" then
+		-- Auto attack on / off, not the start of a fight.
+		autoAttacking = true;
+	elseif event == "PLAYER_LEAVE_COMBAT" then
+		autoAttacking = false;
 	elseif event == "PLAYER_DEAD" then
 		ns.EndStreak();
 		OnDeath();
 	elseif event == "CHAT_MSG_TEXT_EMOTE" then
 		-- text, sender, then the sender's GUID as the 12th argument.
 		OnTextEmote(arg1, (...), (select(11, ...)));
-	elseif event == "UNIT_SPELLCAST_SUCCEEDED" then
+	elseif event == "UNIT_SPELLCAST_SUCCEEDED" or event == "UNIT_SPELLCAST_EMPOWER_STOP" then
+		-- An empowered spell (Evokers, retail) goes off when it is released.
 		lastCast = GetTime();
 	elseif event == "UNIT_SPELLCAST_CHANNEL_START" then
 		channeling = true;

@@ -20,6 +20,7 @@ read_globals = {
   "BackdropTemplateMixin",
   "ButtonFrameTemplate_HideButtonBar",
   "ButtonFrameTemplate_HidePortrait",
+  "C_EventUtils",
   "C_NamePlate",
   "C_Sound",
   "C_Timer",

@@ -1,4 +1,4 @@
-## Interface: 16001
+## Interface: 16001, 120107
 ## Title: Forever UwU
 ## Notes: Plays a random anime uwu with a speech bubble when you crit, and an angry uwu or ara ara when you get crit or take a big hit. Options under Options > AddOns, test with /uwu crit or /uwu hurt.
 ## Author: Ashtar Senior

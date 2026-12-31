@@ -82,6 +82,8 @@ VOICE_START = {
 # The uwu pack's ara ara hurt clips also go into its crit (and small) pool, as
 # a group that is off by default (Groups.lua: SaysAra, the same rule).
 ARA = re.compile(r"(^|-)ara(-|$)")
+# So do its scornful ones, baka and hmph (Groups.lua: IsTsundere, the same rule).
+TSUNDERE = re.compile(r"(^|-)(baka|hmpf)(-|$)|^angry-anime-girl-")
 NORMALIZE = "loudnorm=I=-16:TP=-1.5:LRA=11"
 # A crit uwu must not ring on through the next fight: at most 2.5 s, faded out.
 CAP = "atrim=0:2.5,afade=t=out:st=2.1:d=0.4"
@@ -142,7 +144,7 @@ def master(src, pool):
     return f"{trim(src)},{CAP},{NORMALIZE}"
 
 
-def build_pack(raw_dir, out_dir, ara_crits=False):
+def build_pack(raw_dir, out_dir, hurt_crits=False):
     """Renders one pack of one set; returns the clip names per pool."""
     work = out_dir / "_full"
     for level in LEVELS:
@@ -153,9 +155,9 @@ def build_pack(raw_dir, out_dir, ara_crits=False):
     names = {}
     for pool in POOLS:
         sources = sorted(p for p in (raw_dir / pool).glob("*") if p.suffix.lower() in RAW_EXT)
-        if pool == "crit" and ara_crits:
+        if pool == "crit" and hurt_crits:
             sources += sorted(p for p in (raw_dir / "hurt").glob("*")
-                              if p.suffix.lower() in RAW_EXT and ARA.search(p.stem))
+                              if p.suffix.lower() in RAW_EXT and (ARA.search(p.stem) or TSUNDERE.search(p.stem)))
         for src in sources:
             ffmpeg(src, work / pool / (src.stem + ".ogg"), master(src, pool))
         names[pool] = [src.stem + ".ogg" for src in sources]
@@ -209,7 +211,7 @@ def build(name):
         default = pack == PACKS[0]
         raw_dir = set_raw if default else set_raw / pack
         out_dir = set_out if default else set_out / pack
-        names = build_pack(raw_dir, out_dir, ara_crits=default and name == "public")
+        names = build_pack(raw_dir, out_dir, hurt_crits=default and name == "public")
         if not default and not any(names.values()):
             shutil.rmtree(out_dir, ignore_errors=True)
             continue
